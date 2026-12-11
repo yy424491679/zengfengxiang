@@ -1,5 +1,6 @@
 """供编辑器识别公共分类及其函数。运行时由同目录的 __init__.py 按需加载。"""
 
+from . import CSV as CSV
 from . import html as html
 from . import http as http
 from . import json as json
@@ -9,6 +10,7 @@ from . import playwright as playwright
 from . import 元组 as 元组
 from . import 公共API as 公共API
 from . import 列表 as 列表
+from . import 压缩包 as 压缩包
 from . import 多线程 as 多线程
 from . import 多进程 as 多进程
 from . import 字典 as 字典
@@ -34,6 +36,7 @@ from . import 邮件POP3 as 邮件POP3
 from . import 配置文件 as 配置文件
 
 __all__ = [
+    "CSV",
     "html",
     "http",
     "json",
@@ -42,6 +45,7 @@ __all__ = [
     "元组",
     "公共API",
     "列表",
+    "压缩包",
     "多线程",
     "多进程",
     "字典",

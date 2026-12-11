@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 # 编辑器查看源码时也能识别分类；运行时按下方规则加载。
 if _TYPE_CHECKING:
+    from . import CSV as CSV
     from . import html as html
     from . import http as http
     from . import json as json
@@ -14,6 +15,7 @@ if _TYPE_CHECKING:
     from . import 元组 as 元组
     from . import 公共API as 公共API
     from . import 列表 as 列表
+    from . import 压缩包 as 压缩包
     from . import 多线程 as 多线程
     from . import 多进程 as 多进程
     from . import 字典 as 字典
@@ -40,6 +42,7 @@ if _TYPE_CHECKING:
 
 # 保留原有通配导入范围。Playwright 可用独立的可选依赖安装。
 __all__ = [
+    "CSV",
     "html",
     "http",
     "json",
@@ -48,6 +51,7 @@ __all__ = [
     "元组",
     "公共API",
     "列表",
+    "压缩包",
     "多线程",
     "多进程",
     "字典",
