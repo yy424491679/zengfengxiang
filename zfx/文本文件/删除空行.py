@@ -1,12 +1,21 @@
+from pathlib import Path
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+
+
 def 删除空行(文件路径):
     """
     删除文本文件中的空行。
 
     功能说明:
-        - 读取 UTF-8 文本文件的全部行；
+        - 逐行读取 UTF-8 文本；
         - 移除 strip() 后为空的行；
         - 将剩余内容写回原文件；
         - 操作成功返回 True，失败返回 False。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -25,17 +34,8 @@ def 删除空行(文件路径):
         - 空白字符组成的行也会被视为空行。
     """
     try:
-        # 打开文件读取所有行
-        with open(文件路径, 'r', encoding='utf-8') as file:
-            lines = file.readlines()
-
-        # 过滤掉空行
-        non_empty_lines = [line for line in lines if line.strip()]
-
-        # 将非空行写回文件
-        with open(文件路径, 'w', encoding='utf-8') as file:
-            file.writelines(non_empty_lines)
-
+        with 原子文本写入(文件路径, "utf-8") as 输出, open(文件路径, encoding="utf-8") as 输入:
+            输出.writelines(行 for 行 in 输入 if 行.strip())
         return True
     except Exception:
         return False

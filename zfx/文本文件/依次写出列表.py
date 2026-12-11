@@ -2,6 +2,13 @@ from pathlib import Path
 from typing import Any, List
 
 
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+
+
 def 依次写出列表(文件路径: str, 列表数据: List[Any]) -> bool:
     """将列表中的每个成员依次按一行一个写出到文本文件。
 
@@ -11,6 +18,7 @@ def 依次写出列表(文件路径: str, 列表数据: List[Any]) -> bool:
         - 写入顺序与列表中元素的原有顺序保持一致。
         - 常用于把处理结果、账号列表、链接列表、关键词列表、任务列表等写入文件。
         - 写入时会覆盖原文件内容；如果文件不存在，会自动创建文件。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式写入，不限制文件后缀。
@@ -41,7 +49,7 @@ def 依次写出列表(文件路径: str, 列表数据: List[Any]) -> bool:
         if 输出路径.parent != Path("."):
             输出路径.parent.mkdir(parents=True, exist_ok=True)
 
-        with open(输出路径, "w", encoding="utf-8") as 文件对象:
+        with 原子文本写入(输出路径, "utf-8") as 文件对象:
             for 元素 in 列表数据:
                 文件对象.write(str(元素))
                 文件对象.write("\n")

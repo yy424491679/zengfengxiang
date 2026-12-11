@@ -1,6 +1,7 @@
 from .依次写出列表 import 依次写出列表 as 依次写出列表
 from .保存列表到文本 import 保存列表到文本 as 保存列表到文本
 from .修改指定行内容 import 修改指定行内容 as 修改指定行内容
+from .分批读取 import 分批读取 as 分批读取
 from .删除包含关键词的行 import 删除包含关键词的行 as 删除包含关键词的行
 from .删除指定行 import 删除指定行 as 删除指定行
 from .删除空行 import 删除空行 as 删除空行
@@ -22,12 +23,16 @@ from .取文件最后一行 import 取文件最后一行 as 取文件最后一�
 from .取行数 import 取行数 as 取行数
 from .取首行无标记文本 import 取首行无标记文本 as 取首行无标记文本
 from .取首行无标记文本S import 取首行无标记文本S as 取首行无标记文本S
+from .合并文本文件 import 合并文本文件 as 合并文本文件
 from .截取文本指定行范围 import 截取文本指定行范围 as 截取文本指定行范围
 from .指定行插入内容 import 指定行插入内容 as 指定行插入内容
+from .按行数拆分文件 import 按行数拆分文件 as 按行数拆分文件
 from .文本按行去重 import 文本按行去重 as 文本按行去重
 from .替换包含关键词的整行 import 替换包含关键词的整行 as 替换包含关键词的整行
 from .替换指定内容 import 替换指定内容 as 替换指定内容
+from .查找匹配行 import 查找匹配行 as 查找匹配行
 from .清空文本文件 import 清空文本文件 as 清空文本文件
+from .筛选行到文件 import 筛选行到文件 as 筛选行到文件
 from .给每一行添加前缀 import 给每一行添加前缀 as 给每一行添加前缀
 from .给每一行追加后缀 import 给每一行追加后缀 as 给每一行追加后缀
 from .统计关键词所在行数量 import 统计关键词所在行数量 as 统计关键词所在行数量
@@ -37,6 +42,9 @@ from .读入全部内容 import 读入全部内容 as 读入全部内容
 from .读取文本为列表 import 读取文本为列表 as 读取文本为列表
 from .读取随机一行 import 读取随机一行 as 读取随机一行
 from .读运行目录文件 import 读运行目录文件 as 读运行目录文件
+from .转换文本编码 import 转换文本编码 as 转换文本编码
 from .追加一行内容 import 追加一行内容 as 追加一行内容
+from .追加不重复行 import 追加不重复行 as 追加不重复行
 from .追加内容 import 追加内容 as 追加内容
+from .逐行读取 import 逐行读取 as 逐行读取
 from .重写内容 import 重写内容 as 重写内容

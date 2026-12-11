@@ -1,3 +1,11 @@
+from pathlib import Path
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+
+
 def 删除包含关键词的行(文件路径: str, 关键词: str) -> bool:
     """删除文本文件中所有包含指定关键词的行。
 
@@ -6,6 +14,7 @@ def 删除包含关键词的行(文件路径: str, 关键词: str) -> bool:
         - 文件会按行读取，只要某一行里包含关键词，这一行就不会再写回文件。
         - 常用于清理失败记录、无效账号、重复标记、过期链接等文本数据。
         - 删除后会直接覆盖原文件内容，请确认关键词写对后再使用。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -19,17 +28,10 @@ def 删除包含关键词的行(文件路径: str, 关键词: str) -> bool:
         删除处理成功返回 ``True``；失败时返回 ``False``。
     """
     try:
-        if not isinstance(关键词, str) or 关键词 == "":
+        if not isinstance(关键词, str) or not 关键词:
             return False
-
-        with open(文件路径, "r", encoding="utf-8") as 文件对象:
-            行列表 = 文件对象.readlines()
-
-        保留行列表 = [行 for 行 in 行列表 if 关键词 not in 行]
-
-        with open(文件路径, "w", encoding="utf-8") as 文件对象:
-            文件对象.writelines(保留行列表)
-
+        with 原子文本写入(文件路径, "utf-8") as 输出, open(文件路径, encoding="utf-8") as 输入:
+            输出.writelines(行 for 行 in 输入 if 关键词 not in 行)
         return True
     except Exception:
         return False

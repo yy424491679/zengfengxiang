@@ -8,6 +8,7 @@ if _TYPE_CHECKING:
     from . import html as html
     from . import http as http
     from . import json as json
+    from . import mysql as mysql
     from . import mysqlx as mysqlx
     from . import playwright as playwright
     from . import 元组 as 元组
@@ -20,6 +21,7 @@ if _TYPE_CHECKING:
     from . import 打印 as 打印
     from . import 数学 as 数学
     from . import 文件 as 文件
+    from . import 文本 as 文本
     from . import 文本处理 as 文本处理
     from . import 文本文件 as 文本文件
     from . import 时间 as 时间
@@ -40,6 +42,7 @@ __all__ = [
     "html",
     "http",
     "json",
+    "mysql",
     "mysqlx",
     "元组",
     "公共API",
@@ -51,6 +54,7 @@ __all__ = [
     "打印",
     "数学",
     "文件",
+    "文本",
     "文本处理",
     "文本文件",
     "时间",

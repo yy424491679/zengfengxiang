@@ -23,13 +23,13 @@ def 读取随机一行(文件路径: str) -> Optional[str]:
         成功时返回随机取出的一行文本；失败或文件为空时返回 ``None``。
     """
     try:
-        with open(文件路径, "r", encoding="utf-8") as 文件对象:
-            行列表 = 文件对象.readlines()
-
-        if not 行列表:
-            return None
-
-        return random.choice(行列表).rstrip("\n").rstrip("\r")
+        选中行 = None
+        with open(文件路径, encoding="utf-8") as 文件:
+            for 行数, 行 in enumerate(文件, start=1):
+                # 第 n 行以 1/n 的概率取代之前的候选行，最终每行机会相等。
+                if random.randrange(行数) == 0:
+                    选中行 = 行.removesuffix("\n")
+        return 选中行
     except Exception:
         return None
 

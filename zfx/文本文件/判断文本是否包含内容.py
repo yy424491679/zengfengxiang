@@ -19,11 +19,18 @@ def 判断文本是否包含内容(文件路径: str, 内容: str) -> bool:
         包含时返回 ``True``；不包含或失败时返回 ``False``。
     """
     try:
-        if not isinstance(内容, str) or 内容 == "":
+        if not isinstance(内容, str) or not 内容:
             return False
-
-        with open(文件路径, "r", encoding="utf-8") as 文件对象:
-            return 内容 in 文件对象.read()
+        块大小 = max(64 * 1024, len(内容))
+        重叠长度 = len(内容) - 1
+        尾段 = ""
+        with open(文件路径, encoding="utf-8") as 文件:
+            for 块 in iter(lambda: 文件.read(块大小), ""):
+                当前 = 尾段 + 块
+                if 内容 in 当前:
+                    return True
+                尾段 = 当前[-重叠长度:] if 重叠长度 else ""
+        return False
     except Exception:
         return False
 

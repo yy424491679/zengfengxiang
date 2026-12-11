@@ -1,6 +1,13 @@
 from pathlib import Path
 
 
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+
+
 def 清空文本文件(文件路径: str) -> bool:
     """清空文本文件中的全部内容。
 
@@ -9,6 +16,7 @@ def 清空文本文件(文件路径: str) -> bool:
         - 如果文件已经存在，会把文件内容清空为空字符串。
         - 如果文件不存在，会自动创建一个空文件。
         - 常用于重置日志文件、清空临时结果、重新开始写入任务数据。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -28,7 +36,7 @@ def 清空文本文件(文件路径: str) -> bool:
         if 输出路径.parent != Path("."):
             输出路径.parent.mkdir(parents=True, exist_ok=True)
 
-        with open(输出路径, "w", encoding="utf-8") as 文件对象:
+        with 原子文本写入(输出路径, "utf-8") as 文件对象:
             文件对象.write("")
 
         return True

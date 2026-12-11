@@ -1,3 +1,7 @@
+from itertools import islice
+from operator import index
+
+
 def 取指定行内容_分割(文件路径, 行号, 分隔符):
     """
     读取指定行内容，并按分隔符切分为列表。
@@ -28,16 +32,14 @@ def 取指定行内容_分割(文件路径, 行号, 分隔符):
         - 分隔符不存在时，返回仅包含原行内容的列表。
     """
     try:
-        # 以读取模式打开文件，使用 UTF-8 编码
-        with open(文件路径, 'r', encoding='utf-8') as file:
-            行内容 = file.readlines()
-
-        # 检查行号是否有效
-        if 行号 < 1 or 行号 > len(行内容):
+        位置 = index(行号)
+        if 位置 < 1:
             return None
-
-        # 获取指定行并去除行尾的换行符
-        指定行内容 = 行内容[行号 - 1].rstrip('\n')
+        with open(文件路径, encoding="utf-8") as 文件:
+            指定行内容 = next(islice(文件, 位置 - 1, None), None)
+        if 指定行内容 is None:
+            return None
+        指定行内容 = 指定行内容.removesuffix("\n")
 
         # 根据分隔符分割行内容，并去除每个分割项的前后空格
         分割内容列表 = [item.strip() for item in 指定行内容.split(分隔符)]

@@ -1,95 +1,61 @@
 from __future__ import annotations
-from typing import Any, Dict, Optional, Union
+
 import requests
 
+if not __package__:
+    import sys
+    from pathlib import Path
 
-def GET(
-    url: str,
-    params: Optional[Dict[str, Any]] = None,
-    headers: Optional[Dict[str, str]] = None,
-    cookies: Optional[Dict[str, str]] = None,
-    timeout: Union[int, float] = 10,
-    allow_redirects: bool = True,
-    verify: bool = True,
-    proxies: Optional[Dict[str, str]] = None,
-) -> Optional[requests.Response]:
-    """
-    功能说明:
-        发送 HTTP GET 请求并返回响应对象（requests.Response）。
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "zfx.http"
 
-    本函数面向“工具库”场景设计，强调稳定与可控：
-        - 成功返回 requests.Response
-        - 任意异常（网络错误/超时/参数错误等）返回 None
-        - 函数内部不抛出异常
+from .._HTTP传输 import 执行请求
+
+
+def GET(网址: str, **选项) -> requests.Response:
+    """功能说明:
+        从网址取得数据，返回可读取 .text、.content 或 .json() 的响应。
 
     参数：
-        url (str): 目标 URL，例如 "https://example.com/api".
-        params (Optional[Dict[str, Any]]): Query 参数字典，会自动拼接到 URL 上。
-        headers (Optional[Dict[str, str]]): 请求头字典，例如 {"User-Agent": "..."}。
-        cookies (Optional[Dict[str, str]]): Cookie 字典。
-        timeout (Union[int, float]): 超时时间（秒），例如 10 或 3.5。
-        allow_redirects (bool): 是否允许自动跟随重定向。
-        verify (bool): 是否验证 HTTPS 证书。为 False 时可能降低安全性。
-        proxies (Optional[Dict[str, str]]): 代理配置，例如：
-            {"http": "http://127.0.0.1:7890", "https": "http://127.0.0.1:7890"}。
-
-    返回值：
-        Optional[requests.Response]:
-            - 成功：返回 响应对象（requests.Response）
-            - 失败：返回 None
+        网址带 http:// 或 https://。用 params 字典传查询参数。用 headers 传请求头。
+        其余选项见 发送请求，如连接超时、读取超时、最多尝试次数、会话。
+    返回值与异常：
+        默认只接收 2xx。状态异常抛出 requests.HTTPError，断线或超时抛出对应的网络异常。
+        暂时性错误默认最多尝试三次，含第一次。可传 最多尝试次数=1 关闭重试。
     """
-    if not isinstance(url, str) or not url.strip():
-        return None
-
-    try:
-        响应 = requests.get(
-            url=url,
-            params=params,
-            headers=headers,
-            cookies=cookies,
-            timeout=timeout,
-            allow_redirects=allow_redirects,
-            verify=verify,
-            proxies=proxies,
-        )
-        return 响应
-    except Exception:
-        return None
+    return 执行请求("GET", 网址, **选项)
 
 
 if __name__ == "__main__":
-    from unittest.mock import Mock, patch
+    from unittest.mock import patch
 
-    网址 = "https://example.org/books"
-    响应 = Mock(status_code=200, text="书单")
-    响应.json.return_value = {"books": ["春日", "夏夜"]}
+    地址 = "https://example.invalid/books"
+    模拟响应 = requests.Response()
+    模拟响应.status_code = 200
+    模拟响应._content = b'{"stock": 5}'
+    模拟响应._content_consumed = True
 
-    # 示例1：发起一次模拟请求
-    with patch("requests.get", return_value=响应):
-        结果 = GET(网址)
-        print(getattr(结果, "status_code", 结果))
+    with patch.object(requests, "request", return_value=模拟响应) as 请求:
+        # 示例1：查看是否收到成功响应
+        print(GET(地址).status_code)
+        # 示例2：请求第二页
+        print(GET(地址, params={"page": 2}).text)
+        # 示例3：设置连接与读取超时
+        print(GET(地址, 连接超时=2, 读取超时=8).json())
+        # 示例4：拒绝空网址
+        try:
+            GET("")
+        except ValueError as 错误:
+            print(错误)
+        # 示例5：报告网络中断
+        请求.side_effect = requests.ConnectionError("模拟断线")
+        try:
+            GET(地址, 最多尝试次数=1)
+        except requests.ConnectionError as 错误:
+            print(错误)
+        # 示例6：带请求头取得库存，汇总两批书
+        请求.side_effect = None
+        合计 = sum(GET(地址, params={"batch": 批次}, headers={"Accept": "application/json"}).json()["stock"]
+                 for 批次 in ("早班", "晚班"))
+        print("库存合计", 合计)
 
-    # 示例2：传入查询、正文或请求头
-    with patch("requests.get", return_value=响应) as 请求:
-        GET(网址, params={"page": 2})
-        print(请求.call_args)
-
-    # 示例3：空网址的返回值
-    print(GET(""))
-
-    # 示例4：连接中断
-    with patch("requests.get", side_effect=TimeoutError("读取超时")):
-        print(GET(网址))
-
-    # 示例5：检查服务端的失败响应
-    错误响应 = Mock(status_code=503, text="维护中")
-    错误响应.raise_for_status.side_effect = RuntimeError("服务暂停")
-    with patch("requests.get", return_value=错误响应):
-        结果 = GET(网址)
-        print(getattr(结果, "status_code", 结果))
-
-    # 示例6：将响应整理成书单或执行结果
-    with patch("requests.get", return_value=响应):
-        结果 = GET(网址, params={"page": 2})
-        if getattr(结果, "status_code", None) == 200:
-            print("、".join(结果.json()["books"]))

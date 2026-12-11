@@ -1,3 +1,11 @@
+from pathlib import Path
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+
+
 def 重写内容(文件路径, 内容):
     """
     重写文本文件的全部内容。
@@ -7,6 +15,7 @@ def 重写内容(文件路径, 内容):
         - 使用 内容 覆盖原文件全部内容；
         - 按 UTF-8 编码写入；
         - 写入成功返回 True，失败返回 False。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -27,7 +36,7 @@ def 重写内容(文件路径, 内容):
     """
     try:
         # 以写入模式打开文件，并使用 UTF-8 编码
-        with open(文件路径, 'w', encoding='utf-8') as file:
+        with 原子文本写入(文件路径, "utf-8") as file:
             # 将新内容写入文件
             file.write(内容)
 

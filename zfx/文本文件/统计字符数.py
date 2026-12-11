@@ -24,10 +24,8 @@ def 统计字符数(文件路径):
         - 换行符也会计入字符数。
     """
     try:
-        # 以读取模式打开文件，并使用 UTF-8 编码
-        with open(文件路径, 'r', encoding='utf-8') as file:
-            内容 = file.read()
-            return len(内容)  # 返回字符总数
+        with open(文件路径, encoding="utf-8") as 文件:
+            return sum(len(块) for 块 in iter(lambda: 文件.read(64 * 1024), ""))
     except Exception:
         return None
 

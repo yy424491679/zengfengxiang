@@ -1,3 +1,11 @@
+from pathlib import Path
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+
+
 def 给每一行添加前缀(文件路径: str, 前缀: str) -> bool:
     """给文本文件中的每一行开头添加固定前缀。
 
@@ -6,6 +14,7 @@ def 给每一行添加前缀(文件路径: str, 前缀: str) -> bool:
         - 函数会保留原来的行顺序，并把处理后的结果写回原文件。
         - 空行也会添加前缀，如果不想处理空行，可以先使用删除空行类函数。
         - 常用于给关键词补完整链接前缀、给任务添加编号前缀、给记录添加统一标识。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -22,18 +31,9 @@ def 给每一行添加前缀(文件路径: str, 前缀: str) -> bool:
     try:
         if not isinstance(前缀, str):
             return False
-
-        with open(文件路径, "r", encoding="utf-8") as 文件对象:
-            行列表 = 文件对象.readlines()
-
-        新行列表 = []
-        for 行 in 行列表:
-            行内容 = 行.rstrip("\n").rstrip("\r")
-            新行列表.append(前缀 + 行内容 + "\n")
-
-        with open(文件路径, "w", encoding="utf-8") as 文件对象:
-            文件对象.writelines(新行列表)
-
+        with 原子文本写入(文件路径, "utf-8") as 输出, open(文件路径, encoding="utf-8") as 输入:
+            for 行 in 输入:
+                输出.write(前缀 + 行.removesuffix("\n") + "\n")
         return True
     except Exception:
         return False

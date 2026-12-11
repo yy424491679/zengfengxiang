@@ -1,9 +1,12 @@
+from operator import index
+
+
 def 取指定行内容(文件路径, 行号):
     """
     读取文本文件中指定行的内容。
 
     功能说明:
-        - 读取 UTF-8 文本文件的全部行；
+        - 逐行读取 UTF-8 文本；
         - 按从 1 开始的行号取出目标行；
         - 返回内容时移除行尾换行符；
         - 行号无效或发生异常时返回 None。
@@ -25,16 +28,14 @@ def 取指定行内容(文件路径, 行号):
         - 文件按 UTF-8 编码读取。
     """
     try:
-        # 以读取模式打开文件，使用 UTF-8 编码
-        with open(文件路径, 'r', encoding='utf-8') as file:
-            行内容 = file.readlines()
-
-        # 检查行号是否有效
-        if 行号 < 1 or 行号 > len(行内容):
+        位置 = index(行号)
+        if 位置 < 1:
             return None
-
-        # 返回指定行的内容，去除行尾的换行符
-        return 行内容[行号 - 1].rstrip('\n')
+        with open(文件路径, encoding="utf-8") as 文件:
+            for 序号, 行 in enumerate(文件, start=1):
+                if 序号 == 位置:
+                    return 行.removesuffix("\n")
+        return None
     except Exception:
         return None
 

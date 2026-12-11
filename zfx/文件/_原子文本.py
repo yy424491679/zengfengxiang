@@ -5,9 +5,14 @@ import stat
 import tempfile
 from contextlib import contextmanager
 
+if __package__:
+    from ._Windows访问权限 import 复制Windows访问权限
+else:
+    from _Windows访问权限 import 复制Windows访问权限
+
 
 @contextmanager
-def 原子文本写入(目标, 编码):
+def 原子文本写入(目标, 编码, *, 换行=None):
     # 旧入口使用 open，会写入符号链接所指向的文件。
     """功能说明:
         先把新内容写入同目录的临时文件，写入成功后再替换目标，编码或提交失败时保留原有文本。
@@ -22,10 +27,12 @@ def 原子文本写入(目标, 编码):
             raise OSError("目标不是普通文件")
         if not os.access(目标, os.W_OK):
             raise PermissionError("目标文件不可写")
-    临时文件 = tempfile.NamedTemporaryFile(mode="w", encoding=编码, dir=os.path.dirname(目标),
+    临时文件 = tempfile.NamedTemporaryFile(mode="w", encoding=编码, newline=换行, dir=os.path.dirname(目标),
                                          prefix=".zfx-", delete=False)
     try:
         with 临时文件:
+            if 模式 is not None and os.name == "nt":
+                复制Windows访问权限(目标, 临时文件.name)
             yield 临时文件
         if 模式 is not None:
             os.chmod(临时文件.name, stat.S_IMODE(模式))

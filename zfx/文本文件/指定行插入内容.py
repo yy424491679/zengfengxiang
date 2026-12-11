@@ -1,13 +1,24 @@
+from pathlib import Path
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+from operator import index
+from sys import maxsize
+
+
 def 指定行插入内容(文件路径, 行号, 内容):
     """
     在文本文件的指定行前插入内容。
 
     功能说明:
-        - 读取 UTF-8 文本文件的全部行；
+        - 逐行读取 UTF-8 文本；
         - 在指定行号前插入一行新内容；
         - 行号从 1 开始计数；
         - 插入后写回原文件；
         - 操作成功返回 True，失败返回 False。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -28,17 +39,23 @@ def 指定行插入内容(文件路径, 行号, 内容):
         - 行号大于文件总行数时，会插入到文件末尾。
     """
     try:
-        # 以读写模式打开文件，使用 UTF-8 编码
-        with open(文件路径, 'r+', encoding='utf-8') as file:
-            行列表 = file.readlines()
-
-            # 插入内容到指定行，行号从 1 开始
-            行列表.insert(行号 - 1, 内容 + '\n')
-
-            # 重置文件指针到文件开头，并写回修改后的内容
-            file.seek(0)
-            file.writelines(行列表)
-
+        位置 = index(行号 - 1)
+        if not -maxsize - 1 <= 位置 <= maxsize:
+            return False
+        新增行 = 内容 + "\n"
+        with 原子文本写入(文件路径, "utf-8") as 输出, open(文件路径, encoding="utf-8") as 输入:
+            if 位置 < 0:
+                # 延续列表 insert 的负索引用法，以文件末尾为基准定位。
+                位置 = max(0, sum(1 for _ in 输入) + 位置)
+                输入.seek(0)
+            已插入 = False
+            for 序号, 行 in enumerate(输入):
+                if 序号 == 位置:
+                    输出.write(新增行)
+                    已插入 = True
+                输出.write(行)
+            if not 已插入:
+                输出.write(新增行)
         return True
     except Exception:
         return False

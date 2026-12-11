@@ -1,3 +1,7 @@
+from itertools import islice
+from operator import index
+
+
 def 取指定行内容_取出现次数(文件路径, 行号, 子字符串):
     """
     统计子字符串在指定行中出现的次数。
@@ -27,16 +31,14 @@ def 取指定行内容_取出现次数(文件路径, 行号, 子字符串):
         - 统计规则与 Python 的 str.count() 一致，不计算重叠匹配。
     """
     try:
-        # 以读取模式打开文件，使用 UTF-8 编码
-        with open(文件路径, 'r', encoding='utf-8') as file:
-            行内容 = file.readlines()
-
-        # 检查行号是否有效
-        if 行号 < 1 or 行号 > len(行内容):
+        位置 = index(行号)
+        if 位置 < 1:
             return None
-
-        # 获取指定行并去除行尾的换行符
-        指定行内容 = 行内容[行号 - 1].rstrip('\n')
+        with open(文件路径, encoding="utf-8") as 文件:
+            指定行内容 = next(islice(文件, 位置 - 1, None), None)
+        if 指定行内容 is None:
+            return None
+        指定行内容 = 指定行内容.removesuffix("\n")
 
         # 获取子字符串在指定行内容中出现的次数
         出现次数 = 指定行内容.count(子字符串)

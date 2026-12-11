@@ -1,106 +1,60 @@
-from __future__ import annotations
-from typing import Optional
 import pymysql
 from pymysql.connections import Connection
 
 
-def 连接数据库(
-    主机: str,
-    用户名: str,
-    密码: str,
-    数据库名: str,
-    字符集: str = "utf8mb4",
-    端口: int = 3306,
-    *,
-    自动提交: bool = True,
-    连接超时秒: int = 10,
-    读超时秒: int = 30,
-    写超时秒: int = 30,
-) -> Optional[Connection]:
+def 连接数据库(主机: str, 用户名: str, 密码: str, 数据库名: str, *, 端口: int = 3306,
+          字符集: str = "utf8mb4", 连接超时秒: int = 10, 读超时秒: int = 30,
+          写超时秒: int = 30) -> Connection:
+    """功能说明:
+        用账号密码连接指定 MySQL 数据库，返回 PyMySQL 连接；连接失败会得到驱动的原始异常。
+
+    参数：主机、用户名、密码和数据库名依次传入。非默认端口、字符集及三个超时用关键字指定。
+    返回值：连接默认自动提交。多次写入需要一起生效时使用 with 事务(连接)。
+    用完可调用 关闭连接；并发工作请让每个线程持有自己的连接。断线后由调用方决定何时重连。
     """
-    功能说明:
-        创建 MySQL 连接并返回连接对象（PyMySQL），老版本mysql库计划2026年正式淘汰删除。
-
-    使用说明：
-        - 建立与 MySQL 数据库的连接；
-        - 成功返回连接对象，失败返回 None；
-        - 只暴露“连接对象”，游标由后续操作函数内部管理；
-        - 异常安全：不抛异常、不打印错误。
-
-    参数：
-        主机 (str): 数据库主机名或 IP 地址。
-        用户名 (str): 数据库用户名。
-        密码 (str): 数据库密码。
-        数据库名 (str): 数据库名称。
-        字符集 (str): 使用的字符集，默认 utf8mb4。
-        端口 (int): MySQL 端口号，默认 3306。
-        自动提交 (bool): 是否启用 autocommit，默认 True。
-        连接超时秒 (int): 连接超时秒数，默认 10。
-        读超时秒 (int): 读取超时秒数，默认 30。
-        写超时秒 (int): 写入超时秒数，默认 30。
-
-    返回值：
-        Connection | None:
-            - 成功：返回 MySQL 连接对象。
-            - 失败：返回 None。
-
-    使用说明：
-        - 本函数只负责“创建连接”，不负责任何 SQL 执行。
-        - 使用完成后，请在业务层主动关闭连接：
-            连接对象.close()
-        - 推荐所有 SQL 操作通过 zfx.mysql 的执行函数完成，
-          不在业务层直接操作 cursor。
-    """
-    try:
-        连接对象 = pymysql.connect(
-            host=主机,
-            user=用户名,
-            password=密码,
-            database=数据库名,
-            port=端口,
-            charset=字符集,
-            autocommit=自动提交,
-            connect_timeout=连接超时秒,
-            read_timeout=读超时秒,
-            write_timeout=写超时秒,
-        )
-        return 连接对象
-    except Exception:
-        return None
+    return pymysql.connect(host=主机, user=用户名, password=密码, database=数据库名,
+                           port=端口, charset=字符集, autocommit=True, connect_timeout=连接超时秒,
+                           read_timeout=读超时秒, write_timeout=写超时秒)
 
 
 if __name__ == "__main__":
-    from unittest.mock import Mock, patch
+    from unittest.mock import patch
 
-    数据库 = Mock()
-    连接参数 = ("db.example.org", "reader", "示例密码", "library")
+    # 示例模拟数据库服务，直接运行无需安装 MySQL。
 
-    # 示例1：默认参数连接
-    with patch("pymysql.connect", return_value=数据库):
-        print(连接数据库(*连接参数) is 数据库)
+    # 示例1：打开图书库
+    with patch("pymysql.connect"):
+        print(连接数据库("localhost", "读者", "演示", "books"))
 
-    # 示例2：选择端口和字符集
-    with patch("pymysql.connect", return_value=数据库) as 打开:
-        连接数据库(*连接参数, 端口=3307, 字符集="utf8mb4")
+    # 示例2：连接非默认端口
+    with patch("pymysql.connect") as 打开:
+        连接数据库("localhost", "读者", "演示", "books", 端口=3307)
         print(打开.call_args.kwargs["port"])
 
-    # 示例3：缩短读超时
-    with patch("pymysql.connect", return_value=数据库) as 打开:
-        连接数据库(*连接参数, 读超时秒=2)
+    # 示例3：为慢报表设置读取时间
+    with patch("pymysql.connect") as 打开:
+        连接数据库("localhost", "读者", "演示", "books", 读超时秒=120)
         print(打开.call_args.kwargs["read_timeout"])
 
-    # 示例4：登录被拒绝
-    with patch("pymysql.connect", side_effect=PermissionError()):
-        print(连接数据库(*连接参数))
+    # 示例4：识别登录失败
+    with patch("pymysql.connect", side_effect=pymysql.OperationalError(1045, "访问被拒绝")):
+        try:
+            连接数据库("localhost", "读者", "错误密码", "books")
+        except pymysql.OperationalError as 错误:
+            print(错误.args[0])
 
-    # 示例5：网络超时
-    with patch("pymysql.connect", side_effect=TimeoutError()):
-        print(连接数据库(*连接参数, 连接超时秒=1))
+    # 示例5：识别连接超时
+    with patch("pymysql.connect", side_effect=TimeoutError("模拟未收到响应")):
+        try:
+            连接数据库("localhost", "读者", "演示", "books", 连接超时秒=2)
+        except TimeoutError as 错误:
+            print(错误)
 
-    # 示例6：为会话设置事务并在结束后关闭
-    with patch("pymysql.connect", return_value=数据库):
-        会话 = 连接数据库(*连接参数, 自动提交=False)
-        if 会话 is not None:
-            会话.ping(reconnect=False)
-            会话.close()
-            print("已结束检查", 数据库.close.called)
+    # 示例6：按配置连接门店，完成后释放连接
+    门店 = {"主机": "localhost", "用户名": "日报", "密码": "演示", "数据库名": "store"}
+    with patch("pymysql.connect"):
+        连接 = 连接数据库(**门店)
+        try:
+            print("已连接", 门店["数据库名"])
+        finally:
+            连接.close()

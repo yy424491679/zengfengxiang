@@ -1,13 +1,23 @@
+from pathlib import Path
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from zfx.文件._原子文本 import 原子文本写入
+from operator import index
+
+
 def 修改指定行内容(文件路径, 行号, 新内容):
     """
     修改文本文件中指定行的内容。
 
     功能说明:
-        - 读取 UTF-8 文本文件的全部行；
+        - 逐行读取 UTF-8 文本；
         - 使用 新内容 替换指定行；
         - 行号从 1 开始计数；
         - 修改成功后写回原文件；
         - 失败、文件不可读写或行号越界时返回 False。
+        - 先写同目录临时文件，完成后替换原件；读取、转换或写入失败时保留原内容。
 
     适用文件:
         - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
@@ -28,21 +38,19 @@ def 修改指定行内容(文件路径, 行号, 新内容):
         - 本函数会覆盖原文件内容。
     """
     try:
-        # 打开文件并读取所有行，假定文件为 UTF-8 编码
-        with open(文件路径, 'r', encoding='utf-8') as file:
-            行列表 = file.readlines()
-
-        # 检查行号是否在范围内
-        if 行号 < 1 or 行号 > len(行列表):
+        位置 = index(行号)
+        if 位置 < 1:
             return False
-
-        # 替换指定行的内容
-        行列表[行号 - 1] = 新内容 + '\n'
-
-        # 写回修改后的内容，保持 UTF-8 编码
-        with open(文件路径, 'w', encoding='utf-8') as file:
-            file.writelines(行列表)
-
+        找到 = False
+        with 原子文本写入(文件路径, "utf-8") as 输出, open(文件路径, encoding="utf-8") as 输入:
+            for 序号, 行 in enumerate(输入, start=1):
+                if 序号 == 位置:
+                    找到 = True
+                    输出.write(新内容 + "\n")
+                else:
+                    输出.write(行)
+            if not 找到:
+                raise IndexError("指定行号超出了文件范围")
         return True
     except Exception:
         return False
