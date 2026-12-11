@@ -8,9 +8,10 @@ def 发送_GET请求_取响应文本(
     **kwargs: Any
 ) -> Optional[str]:
     """
-    安全发送 HTTP GET 请求并返回响应文本。
+    功能说明:
+        安全发送 HTTP GET 请求并返回响应文本。
 
-    功能说明：
+    使用说明：
         封装 requests.get()，在功能上完全兼容原生接口。
         请求成功时返回响应的文本内容（str）。
         任何异常（超时、网络错误、状态码错误等）均不会抛出异常，而是返回 None。
@@ -64,3 +65,39 @@ def 发送_GET请求_取响应文本(
         return resp.text
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.get", return_value=响应):
+        print(发送_GET请求_取响应文本(网址))
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.get", return_value=响应) as 请求:
+        发送_GET请求_取响应文本(网址, params={"page": 2})
+        print(请求.call_args)
+
+    # 示例3：关闭严格模式查看错误页面
+    with patch("requests.get", return_value=Mock(status_code=404, text="页面不存在")):
+        print(发送_GET请求_取响应文本(网址, 严格模式=False))
+
+    # 示例4：连接中断
+    with patch("requests.get", side_effect=TimeoutError("读取超时")):
+        print(发送_GET请求_取响应文本(网址))
+
+    # 示例5：检查服务端的失败响应
+    错误响应 = Mock(status_code=503, text="维护中")
+    错误响应.raise_for_status.side_effect = RuntimeError("服务暂停")
+    with patch("requests.get", return_value=错误响应):
+        print(发送_GET请求_取响应文本(网址))
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.get", return_value=响应):
+        结果 = 发送_GET请求_取响应文本(网址, params={"page": 2})
+        print({"栏目": "书架", "内容": 结果})

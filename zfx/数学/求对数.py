@@ -6,7 +6,7 @@ def 求对数(数值: SupportsFloat, 基数: SupportsFloat = math.e) -> Optional
     """
     计算指定数值的对数（logarithm）。
 
-    功能说明：
+    功能说明:
         - 默认计算自然对数（以 e 为底），传入基数可计算任意底的对数。
         - 支持所有可转换为浮点数的类型，例如 int、float、可数值字符串等。
         - 若输入数值 ≤ 0、基数 ≤ 0、基数 == 1，或参数无法转换为数值，将返回 None。
@@ -40,3 +40,25 @@ def 求对数(数值: SupportsFloat, 基数: SupportsFloat = math.e) -> Optional
 
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 以2为底")
+    print(求对数(8, 2))
+
+    print("示例2 · 数值为1")
+    print(求对数(1))
+
+    print("示例3 · 以10为底")
+    print(求对数(100, 10))
+
+    print("示例4 · 零值超出定义域")
+    print(求对数(0, 10))
+
+    print("示例5 · 底数为1")
+    print(求对数(10, 1))
+
+    print("示例6 · 应用场景：计算翻倍到达目标需要几轮")
+    初始数量 = 5
+    for 目标 in [10, 20, 40]:
+        print("目标", 目标, "翻倍次数", 求对数(目标 / 初始数量, 2))

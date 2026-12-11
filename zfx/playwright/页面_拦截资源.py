@@ -1,6 +1,6 @@
 def 页面_拦截资源(页面, 资源类型列表=None):
     """
-    功能：
+    功能说明:
         拦截页面中某些“资源类型”的网络请求（如图片、字体、样式、媒体等），
         从而达到屏蔽不需要的内容或提升网页加载速度的效果。
 
@@ -51,3 +51,35 @@ def 页面_拦截资源(页面, 资源类型列表=None):
     except Exception as e:
         print("拦截资源失败：", e)
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+
+    # 示例1：使用默认图片过滤
+    print(页面_拦截资源(页面))
+
+    # 示例2：一次配置两种资源
+    print(页面_拦截资源(页面, ["image", "font"]))
+
+    # 示例3：空列表也按默认规则处理
+    print(页面_拦截资源(页面, []))
+
+    # 示例4：页面不可用
+    print(页面_拦截资源(None))
+
+    # 示例5：浏览器拒绝注册规则
+    页面.route.side_effect = RuntimeError("页面已关闭")
+    print(页面_拦截资源(页面, ["media"]))
+
+    # 示例6：离线验证图片被阻止、正文被放行
+    页面.route.side_effect = None
+    if 页面_拦截资源(页面, ["image"]):
+        处理请求 = 页面.route.call_args.args[1]
+        for 类型 in ["image", "document"]:
+            路由 = Mock()
+            处理请求(路由, Mock(resource_type=类型))
+            print(类型, "已拦截" if 路由.abort.called else "已放行")

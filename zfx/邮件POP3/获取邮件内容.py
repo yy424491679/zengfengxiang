@@ -1,6 +1,7 @@
 def 获取邮件内容(服务器对象, 邮件索引):
     """
-    获取指定索引的邮件内容。
+    功能说明:
+        获取指定索引的邮件内容。
 
     参数：
         - 服务器对象 (poplib.POP3)：已经连接的 POP3 服务器对象。
@@ -39,3 +40,40 @@ def 获取邮件内容(服务器对象, 邮件索引):
         return 邮件内容字节串
     except Exception:
         return False  # 如果发生异常，返回 False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 这里构造 POP3 服务器答复，不连接真实邮箱。
+    邮箱 = Mock()
+    邮箱.retr.side_effect = lambda 编号: (b"+OK", [f"Subject: mail-{编号}".encode(), b"", b"body"], 0)
+
+    # 示例1：读取当前邮箱的一封邮件
+    邮箱.list.return_value = (b"+OK", [f"{i} 40".encode() for i in range(1, 1+1)], 0)
+    print(获取邮件内容(邮箱, 1))
+
+    # 示例2：有多封邮件时确定编号和顺序
+    邮箱.list.return_value = (b"+OK", [f"{i} 40".encode() for i in range(1, 4+1)], 0)
+    print(获取邮件内容(邮箱, 2))
+
+    # 示例3：邮箱中没有邮件
+    邮箱.list.return_value = (b"+OK", [f"{i} 40".encode() for i in range(1, 0+1)], 0)
+    print(获取邮件内容(邮箱, 1))
+
+    # 示例4：指定不存在的编号
+    邮箱.list.return_value = (b"+OK", [f"{i} 40".encode() for i in range(1, 1+1)], 0)
+    print(获取邮件内容(邮箱, 99))
+
+    # 示例5：读取过程中断
+    邮箱.list.return_value = (b"+OK", [f"{i} 40".encode() for i in range(1, 2+1)], 0)
+    邮箱.retr.side_effect = OSError("连接中断")
+    print(获取邮件内容(邮箱, 2))
+
+    # 示例6：从原文整理邮件主题清单
+    from email.parser import BytesParser
+    邮箱.list.return_value = (b"+OK", [f"{i} 40".encode() for i in range(1, 3+1)], 0)
+    邮箱.retr.side_effect = lambda 编号: (b"+OK", [f"Subject: mail-{编号}".encode(), b"", b"body"], 0)
+    结果 = 获取邮件内容(邮箱, 2)
+    if 结果:
+        print(BytesParser().parsebytes(结果)["Subject"])

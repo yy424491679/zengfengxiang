@@ -1,24 +1,24 @@
-﻿from .创建目录 import 创建目录
-from .删除目录 import 删除目录
-from .判断是否为空目录 import 判断是否为空目录
-from .判断目录是否可写 import 判断目录是否可写
-from .判断目录是否可读 import 判断目录是否可读
-from .判断目录是否存在 import 判断目录是否存在
-from .判断目录是否有子目录 import 判断目录是否有子目录
-from .判断路径是否为目录 import 判断路径是否为目录
-from .取子目录数量 import 取子目录数量
-from .取目录下所有子目录 import 取目录下所有子目录
-from .取目录下所有文件 import 取目录下所有文件
-from .取目录下文件数量 import 取目录下文件数量
-from .取目录创建时间 import 取目录创建时间
-from .取目录大小 import 取目录大小
-from .取目录总项目数量 import 取目录总项目数量
-from .取目录最后修改时间 import 取目录最后修改时间
-from .取系统桌面目录 import 取系统桌面目录
-from .取运行目录 import 取运行目录
-from .复制目录 import 复制目录
-from .清空目录 import 清空目录
-from .移动目录 import 移动目录
-from .递归取子目录数量 import 递归取子目录数量
-from .递归取文件数量 import 递归取文件数量
-from .重命名目录 import 重命名目录
+﻿from .创建目录 import 创建目录 as 创建目录
+from .删除目录 import 删除目录 as 删除目录
+from .判断是否为空目录 import 判断是否为空目录 as 判断是否为空目录
+from .判断目录是否可写 import 判断目录是否可写 as 判断目录是否可写
+from .判断目录是否可读 import 判断目录是否可读 as 判断目录是否可读
+from .判断目录是否存在 import 判断目录是否存在 as 判断目录是否存在
+from .判断目录是否有子目录 import 判断目录是否有子目录 as 判断目录是否有子目录
+from .判断路径是否为目录 import 判断路径是否为目录 as 判断路径是否为目录
+from .取子目录数量 import 取子目录数量 as 取子目录数量
+from .取目录下所有子目录 import 取目录下所有子目录 as 取目录下所有子目录
+from .取目录下所有文件 import 取目录下所有文件 as 取目录下所有文件
+from .取目录下文件数量 import 取目录下文件数量 as 取目录下文件数量
+from .取目录创建时间 import 取目录创建时间 as 取目录创建时间
+from .取目录大小 import 取目录大小 as 取目录大小
+from .取目录总项目数量 import 取目录总项目数量 as 取目录总项目数量
+from .取目录最后修改时间 import 取目录最后修改时间 as 取目录最后修改时间
+from .取系统桌面目录 import 取系统桌面目录 as 取系统桌面目录
+from .取运行目录 import 取运行目录 as 取运行目录
+from .复制目录 import 复制目录 as 复制目录
+from .清空目录 import 清空目录 as 清空目录
+from .移动目录 import 移动目录 as 移动目录
+from .递归取子目录数量 import 递归取子目录数量 as 递归取子目录数量
+from .递归取文件数量 import 递归取文件数量 as 递归取文件数量
+from .重命名目录 import 重命名目录 as 重命名目录

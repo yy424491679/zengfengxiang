@@ -5,6 +5,7 @@ def 清空回收站():
     """清空当前系统回收站中的内容。
 
     功能说明:
+        请求 Windows 清空回收站。本函数发起系统调用后返回 True，调用失败并抛出异常时返回 False。
         - 这个函数用于调用系统接口，直接清空回收站中的文件和文件夹。
         - 它适合在磁盘清理、系统维护或批量清理脚本中使用。
         - 该函数会真正删除回收站中的内容，所以调用前要先确认不需要恢复这些文件。
@@ -23,28 +24,31 @@ def 清空回收站():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-本函数无参数 =====")
-    print("结果:", "直接调用 清空回收站() 就会开始清理回收站。")
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：边界情况-示例默认不自动执行危险操作 =====")
-    是否执行 = False
-    if 是否执行:
-        print("结果:", 清空回收站())
-    else:
-        print("结果:", "未执行清空回收站。")
+    # 替换 Windows 接口，回收站中的真实文件不会被触碰。
+    with patch.object(ctypes, "windll", Mock(), create=True) as 系统库:
+        print("示例1：一次清理请求")
+        结果 = 清空回收站()
+        print(结果, 系统库.shell32.SHEmptyRecycleBinW.called)
 
-    print("\n===== 示例3：边界情况-先判断是否以管理员身份运行更稳妥 =====")
-    print("结果:", "部分环境下需要更高权限。")
+        print("示例2：查看请求标志")
+        清空回收站()
+        print(系统库.shell32.SHEmptyRecycleBinW.call_args.args)
 
-    print("\n===== 示例4：异常情况-执行失败时会返回False =====")
-    print("结果:", False)
+        print("示例3：模拟返回非零状态")
+        系统库.shell32.SHEmptyRecycleBinW.return_value = 1
+        print(清空回收站())
 
-    print("\n===== 示例5：异常情况-调用前请确认文件不再需要恢复 =====")
-    print("结果:", "回收站被清空后，恢复会更麻烦。")
+        print("示例4：接口不可用")
+        系统库.shell32.SHEmptyRecycleBinW.side_effect = AttributeError()
+        print(清空回收站())
 
-    print("\n===== 示例6：应用场景-系统清理流程中按条件决定是否清空回收站 =====")
-    清理计划 = {"清理临时文件": True, "清空回收站": False}
-    if 清理计划["清空回收站"]:
-        print("结果:", 清空回收站())
-    else:
-        print("结果:", 清理计划)
+        print("示例5：权限不足")
+        系统库.shell32.SHEmptyRecycleBinW.side_effect = PermissionError()
+        print(清空回收站())
+
+        print("示例6：应用场景：只在维护清单中登记已发起的请求")
+        系统库.shell32.SHEmptyRecycleBinW.side_effect = None
+        已发起 = 清空回收站()
+        print({"维护项": "回收站", "调用完成": 已发起})

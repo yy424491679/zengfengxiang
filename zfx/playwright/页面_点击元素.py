@@ -1,6 +1,6 @@
 def 页面_点击元素(页面, 选择器: str, 等待可见: bool = True, 超时毫秒: int = 30000):
     """
-    功能：
+    功能说明:
         点击指定选择器对应的元素。
         用于 class、id、属性选择器等方式定位按钮/链接/任意可点击元素。
 
@@ -33,3 +33,31 @@ def 页面_点击元素(页面, 选择器: str, 等待可见: bool = True, 超�
     except Exception as e:
         print(f"点击元素失败：selector={选择器}, 错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+
+    # 示例1：完成一次页面操作
+    print(页面_点击元素(页面, "#submit"))
+
+    # 示例2：换一个目标或使用另一种选项
+    print(页面_点击元素(页面, ".primary", 等待可见=False))
+
+    # 示例3：指定范围、等待时间或边界输入
+    print(页面_点击元素(页面, "#ready", 超时毫秒=50))
+
+    # 示例4：页面对象不可用
+    print(页面_点击元素(None, "#submit"))
+
+    # 示例5：浏览器执行时报告错误
+    页面.click.side_effect = RuntimeError("模拟页面失效")
+    print(页面_点击元素(页面, "#submit"))
+
+    # 示例6：从页面操作结果决定下一步
+    页面.click.side_effect = None
+    if 页面_点击元素(页面, "#submit"):
+        print("已点击", 页面.click.call_args.args[0])

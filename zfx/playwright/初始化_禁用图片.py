@@ -3,7 +3,8 @@ from playwright.sync_api import sync_playwright
 
 def 初始化_禁用图片(浏览器路径=None, 启动参数=None):
     """
-    初始化 Playwright 浏览器（禁用图片加载），并返回中文对象。
+    功能说明:
+        初始化 Playwright 浏览器（禁用图片加载），并返回中文对象。
 
     参数：
         - 浏览器路径：可选。浏览器可执行文件路径，例如：
@@ -67,3 +68,46 @@ def 初始化_禁用图片(浏览器路径=None, 启动参数=None):
     except Exception as e:
         print("浏览器初始化失败：", e)
         return False
+
+
+if __name__ == "__main__":
+    import sys
+    from unittest.mock import Mock, patch
+
+    # 用本地模拟引擎验证参数；不启动浏览器。
+    入口 = Mock()
+    引擎 = 入口.start.return_value
+
+    # 示例1：得到页面及其他会话对象
+    with patch.object(sys.modules[__name__], "sync_playwright", return_value=入口):
+        print(sorted(初始化_禁用图片()))
+
+    # 示例2：无头模式
+    with patch.object(sys.modules[__name__], "sync_playwright", return_value=入口):
+        初始化_禁用图片(启动参数=["--headless"])
+        print(引擎.chromium.launch.call_args.kwargs["headless"])
+
+    # 示例3：使用指定浏览器路径
+    with patch.object(sys.modules[__name__], "sync_playwright", return_value=入口):
+        初始化_禁用图片(浏览器路径="example/chrome.exe")
+        print(引擎.chromium.launch.call_args.kwargs["executable_path"])
+
+    # 示例4：传入空参数列表
+    with patch.object(sys.modules[__name__], "sync_playwright", return_value=入口):
+        初始化_禁用图片(启动参数=[])
+        print(引擎.chromium.launch.call_args.kwargs["args"])
+
+    # 示例5：引擎启动失败
+    with patch.object(sys.modules[__name__], "sync_playwright", side_effect=RuntimeError("模拟引擎未安装")):
+        print(初始化_禁用图片())
+
+    # 示例6：创建模拟会话并读取页面标题后关闭
+    with patch.object(sys.modules[__name__], "sync_playwright", return_value=入口):
+        会话 = 初始化_禁用图片(启动参数=["--headless"])
+        if 会话:
+            try:
+                会话["页面"].title.return_value = "书目"
+                print(会话["页面"].title())
+            finally:
+                会话["浏览器"].close()
+                会话["引擎"].stop()

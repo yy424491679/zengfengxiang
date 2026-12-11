@@ -1,6 +1,7 @@
 def 页面_按键(页面, 键值: str, 选择器: str = None):
     """
-    在页面或指定元素上模拟按键操作。
+    功能说明:
+        在页面或指定元素上模拟按键操作。
 
     参数：
         - 页面：Playwright 的页面对象。
@@ -36,3 +37,31 @@ def 页面_按键(页面, 键值: str, 选择器: str = None):
     except Exception as e:
         print("按键操作失败：", e)
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+
+    # 示例1：完成一次页面操作
+    print(页面_按键(页面, "Enter"))
+
+    # 示例2：换一个目标或使用另一种选项
+    print(页面_按键(页面, "Escape"))
+
+    # 示例3：指定范围、等待时间或边界输入
+    print(页面_按键(页面, "Enter", "#search"))
+
+    # 示例4：页面对象不可用
+    print(页面_按键(None, "Enter"))
+
+    # 示例5：浏览器执行时报告错误
+    页面.keyboard.press.side_effect = RuntimeError("模拟页面失效")
+    print(页面_按键(页面, "Enter"))
+
+    # 示例6：从页面操作结果决定下一步
+    页面.keyboard.press.side_effect = None
+    if 页面_按键(页面, "Enter", "#search"):
+        print("点击搜索框后提交", 页面.press.call_args)

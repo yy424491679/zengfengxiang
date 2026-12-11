@@ -1,30 +1,30 @@
-from .ASCII编码 import ASCII编码
-from .ASCII解码 import ASCII解码
-from .BASE64编码 import BASE64编码
-from .BASE64解码 import BASE64解码
-from .CRC32 import CRC32
-from .Hex编码 import Hex编码
-from .Hex解码 import Hex解码
-from .HTML编码 import HTML编码
-from .HTML解码 import HTML解码
-from .MD5哈希 import MD5哈希
-from .Rot13编码 import Rot13编码
-from .SHA1哈希 import SHA1哈希
-from .SHA256哈希 import SHA256哈希
-from .SHA512哈希 import SHA512哈希
-from .URL编码 import URL编码
-from .URL解码 import URL解码
-from .Unicode编码 import Unicode编码
-from .Unicode解码 import Unicode解码
-from .UTF8编码 import UTF8编码
-from .UTF8解码 import UTF8解码
-from .UTF32编码 import UTF32编码
-from .UTF32解码 import UTF32解码
-from .ZFX编码 import ZFX编码
-from .ZFX解码 import ZFX解码
-from .十六进制文本到字符串 import 十六进制文本到字符串
-from .字符串到十六进制文本 import 字符串到十六进制文本
-from .字符串到十六进制文本_原文备注 import 字符串到十六进制文本_原文备注
-from .字符串到十六进制文本_重点突出 import 字符串到十六进制文本_重点突出
-from .字符串到十六进制文本_重点突出2 import 字符串到十六进制文本_重点突出2
-from .字符串到十六进制文本_重点突出3 import 字符串到十六进制文本_重点突出3
+from .ASCII编码 import ASCII编码 as ASCII编码
+from .ASCII解码 import ASCII解码 as ASCII解码
+from .BASE64编码 import BASE64编码 as BASE64编码
+from .BASE64解码 import BASE64解码 as BASE64解码
+from .CRC32 import CRC32 as CRC32
+from .Hex编码 import Hex编码 as Hex编码
+from .Hex解码 import Hex解码 as Hex解码
+from .HTML编码 import HTML编码 as HTML编码
+from .HTML解码 import HTML解码 as HTML解码
+from .MD5哈希 import MD5哈希 as MD5哈希
+from .Rot13编码 import Rot13编码 as Rot13编码
+from .SHA1哈希 import SHA1哈希 as SHA1哈希
+from .SHA256哈希 import SHA256哈希 as SHA256哈希
+from .SHA512哈希 import SHA512哈希 as SHA512哈希
+from .Unicode编码 import Unicode编码 as Unicode编码
+from .Unicode解码 import Unicode解码 as Unicode解码
+from .URL编码 import URL编码 as URL编码
+from .URL解码 import URL解码 as URL解码
+from .UTF8编码 import UTF8编码 as UTF8编码
+from .UTF8解码 import UTF8解码 as UTF8解码
+from .UTF32编码 import UTF32编码 as UTF32编码
+from .UTF32解码 import UTF32解码 as UTF32解码
+from .ZFX编码 import ZFX编码 as ZFX编码
+from .ZFX解码 import ZFX解码 as ZFX解码
+from .十六进制文本到字符串 import 十六进制文本到字符串 as 十六进制文本到字符串
+from .字符串到十六进制文本 import 字符串到十六进制文本 as 字符串到十六进制文本
+from .字符串到十六进制文本_原文备注 import 字符串到十六进制文本_原文备注 as 字符串到十六进制文本_原文备注
+from .字符串到十六进制文本_重点突出 import 字符串到十六进制文本_重点突出 as 字符串到十六进制文本_重点突出
+from .字符串到十六进制文本_重点突出2 import 字符串到十六进制文本_重点突出2 as 字符串到十六进制文本_重点突出2
+from .字符串到十六进制文本_重点突出3 import 字符串到十六进制文本_重点突出3 as 字符串到十六进制文本_重点突出3

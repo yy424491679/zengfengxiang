@@ -1,30 +1,30 @@
-from .删除选中内容 import 删除选中内容
-from .取光标位置 import 取光标位置
-from .取全部行 import 取全部行
-from .取内容 import 取内容
-from .取宽度 import 取宽度
-from .取指定行 import 取指定行
-from .取是否禁用 import 取是否禁用
-from .取状态 import 取状态
-from .取自动换行方式 import 取自动换行方式
-from .取行数 import 取行数
-from .取选中内容 import 取选中内容
-from .取高度 import 取高度
-from .启用 import 启用
-from .插入内容 import 插入内容
-from .添加 import 添加
-from .清空 import 清空
-from .清空选择 import 清空选择
-from .滚动到底部 import 滚动到底部
-from .滚动到指定行 import 滚动到指定行
-from .滚动到顶部 import 滚动到顶部
-from .禁用 import 禁用
-from .绑定按键事件 import 绑定按键事件
-from .聚焦 import 聚焦
-from .设置光标位置 import 设置光标位置
-from .设置内容 import 设置内容
-from .设置宽度 import 设置宽度
-from .设置自动换行 import 设置自动换行
-from .设置高度 import 设置高度
-from .追加内容 import 追加内容
-from .选中全部 import 选中全部
+from .删除选中内容 import 删除选中内容 as 删除选中内容
+from .取光标位置 import 取光标位置 as 取光标位置
+from .取全部行 import 取全部行 as 取全部行
+from .取内容 import 取内容 as 取内容
+from .取宽度 import 取宽度 as 取宽度
+from .取指定行 import 取指定行 as 取指定行
+from .取是否禁用 import 取是否禁用 as 取是否禁用
+from .取状态 import 取状态 as 取状态
+from .取自动换行方式 import 取自动换行方式 as 取自动换行方式
+from .取行数 import 取行数 as 取行数
+from .取选中内容 import 取选中内容 as 取选中内容
+from .取高度 import 取高度 as 取高度
+from .启用 import 启用 as 启用
+from .插入内容 import 插入内容 as 插入内容
+from .添加 import 添加 as 添加
+from .清空 import 清空 as 清空
+from .清空选择 import 清空选择 as 清空选择
+from .滚动到底部 import 滚动到底部 as 滚动到底部
+from .滚动到指定行 import 滚动到指定行 as 滚动到指定行
+from .滚动到顶部 import 滚动到顶部 as 滚动到顶部
+from .禁用 import 禁用 as 禁用
+from .绑定按键事件 import 绑定按键事件 as 绑定按键事件
+from .聚焦 import 聚焦 as 聚焦
+from .设置光标位置 import 设置光标位置 as 设置光标位置
+from .设置内容 import 设置内容 as 设置内容
+from .设置宽度 import 设置宽度 as 设置宽度
+from .设置自动换行 import 设置自动换行 as 设置自动换行
+from .设置高度 import 设置高度 as 设置高度
+from .追加内容 import 追加内容 as 追加内容
+from .选中全部 import 选中全部 as 选中全部

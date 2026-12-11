@@ -1,6 +1,7 @@
 def UTF8解码(字节串):
     """
-    将 UTF-8 编码的字节序列解码为 Unicode 字符串。
+    功能说明:
+        将 UTF-8 编码的字节序列解码为 Unicode 字符串。
 
     参数：
         - 字节串 (bytes)：要解码的 UTF-8 编码的字节序列。
@@ -26,3 +27,26 @@ def UTF8解码(字节串):
         return 解码后字符串
     except Exception:
         return False  # 捕获异常并返回 False
+
+
+if __name__ == "__main__":
+    # 示例1：还原中文
+    print(UTF8解码("书目".encode("utf-8")))
+
+    # 示例2：处理英文与数字
+    print(UTF8解码(b"page-2"))
+
+    # 示例3：空内容
+    print(UTF8解码(b""))
+
+    # 示例4：不是预期的输入类型
+    print(UTF8解码("不是字节"))
+
+    # 示例5：字节内容不符合 UTF-8
+    print(UTF8解码(b"\xff"))
+
+    # 示例6：处理一组网页标题
+    标题 = ["春日".encode("utf-8"), "夏夜".encode("utf-8")]
+    for 项 in 标题:
+        值 = UTF8解码(项)
+        print(值)

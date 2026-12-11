@@ -6,9 +6,10 @@ def 生成随机UA(
     系统: str | None = None
 ) -> str:
     """
-    生成一个随机的浏览器 User-Agent 字符串。
+    功能说明:
+        生成一个随机的浏览器 User-Agent 字符串。
 
-    功能说明：
+    使用说明：
         用于在爬虫或 HTTP 请求中伪装不同浏览器环境。
         可指定浏览器类型和操作系统；若不指定则随机选择。
         生成结果尽量贴近真实浏览器 UA 格式。
@@ -89,3 +90,25 @@ def 生成随机UA(
         ua = f"Mozilla/5.0 ({sys_block}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_ver} Safari/537.36"
 
     return ua
+
+
+if __name__ == "__main__":
+    # 示例1：随机生成浏览器标识
+    print(生成随机UA())
+
+    # 示例2：固定 Windows 和 Chrome
+    print(生成随机UA("chrome", "windows"))
+
+    # 示例3：固定 Linux 和 Firefox
+    print(生成随机UA("firefox", "linux"))
+
+    # 示例4：仅指定浏览器
+    print(生成随机UA(浏览器="edge"))
+
+    # 示例5：未知名称会回退到内置候选项
+    print(生成随机UA("未知浏览器", "未知系统"))
+
+    # 示例6：为网页兼容性测试生成两套请求头
+    for 浏览器, 系统 in [("chrome", "windows"), ("firefox", "linux")]:
+        请求头 = {"User-Agent": 生成随机UA(浏览器, 系统), "Accept": "text/html"}
+        print(浏览器, 请求头)

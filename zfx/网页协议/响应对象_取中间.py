@@ -1,6 +1,6 @@
 def 响应对象_取中间(响应对象, 文本前缀, 文本后缀):
     """
-    功能：
+    功能说明:
         从服务器响应对象的文本中，提取位于指定前缀和后缀之间的子字符串。
         如果找不到对应前缀或后缀，返回空字符串。
 
@@ -50,3 +50,26 @@ def 响应对象_取中间(响应对象, 文本前缀, 文本后缀):
         return 文本内容[起始位置:结束位置]
     except Exception:
         return ''
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：处理有内容的输入
+    print(响应对象_取中间(SimpleNamespace(text="消息[完成]"), "[", "]"))
+
+    # 示例2：检查分隔符或换行边界
+    print(响应对象_取中间(SimpleNamespace(text="[]"), "[", "]"))
+
+    # 示例3：空文本
+    print(响应对象_取中间(SimpleNamespace(text=""), "[", "]"))
+
+    # 示例4：没有收到响应
+    print(响应对象_取中间(None, "[", "]"))
+
+    # 示例5：格式不符合预期
+    print(响应对象_取中间(object(), "[", "]"))
+
+    # 示例6：从业务数据中提取字段
+    值 = 响应对象_取中间(SimpleNamespace(text="收据[单号17]，已付款"), "[", "]")
+    print({"订单": 值} if 值 else "缺失订单号")

@@ -1,11 +1,11 @@
-from .选择 import 选择
-from .选择下载目录 import 选择下载目录
-from .选择可新建目录 import 选择可新建目录
-from .选择图片目录 import 选择图片目录
-from .选择已存在目录 import 选择已存在目录
-from .选择当前工作目录 import 选择当前工作目录
-from .选择数据目录 import 选择数据目录
-from .选择文档目录 import 选择文档目录
-from .选择桌面目录 import 选择桌面目录
-from .选择用户目录 import 选择用户目录
-from .选择输出目录 import 选择输出目录
+from .选择 import 选择 as 选择
+from .选择下载目录 import 选择下载目录 as 选择下载目录
+from .选择可新建目录 import 选择可新建目录 as 选择可新建目录
+from .选择图片目录 import 选择图片目录 as 选择图片目录
+from .选择已存在目录 import 选择已存在目录 as 选择已存在目录
+from .选择当前工作目录 import 选择当前工作目录 as 选择当前工作目录
+from .选择数据目录 import 选择数据目录 as 选择数据目录
+from .选择文档目录 import 选择文档目录 as 选择文档目录
+from .选择桌面目录 import 选择桌面目录 as 选择桌面目录
+from .选择用户目录 import 选择用户目录 as 选择用户目录
+from .选择输出目录 import 选择输出目录 as 选择输出目录

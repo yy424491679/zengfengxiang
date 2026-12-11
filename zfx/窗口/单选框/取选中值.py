@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 
+if __package__:
+    from ._取变量 import _取变量
+else:
+    from _取变量 import _取变量
+
+
 def 取选中值(单选变量: Any) -> str:
     """
     功能说明:
@@ -20,12 +26,6 @@ def 取选中值(单选变量: Any) -> str:
         return str(单选变量.get())
     except Exception:
         return ""
-
-
-def _取变量(单选变量: Any) -> Any:
-    if isinstance(单选变量, (tuple, list)) and len(单选变量) >= 2:
-        return 单选变量[1]
-    return 单选变量
 
 
 if __name__ == "__main__":
@@ -65,4 +65,3 @@ if __name__ == "__main__":
     if 单选框模块.取选中值(变量) == "safe":
         print("使用稳定模式")
     窗口.destroy()
-

@@ -1,6 +1,6 @@
 def 关闭浏览器(结果: dict, 彻底退出: bool = True, 安静: bool = True):
     """
-    功能：
+    功能说明:
         一键关闭由“初始化_普通模式”或“初始化_禁用图片”等初始化函数返回的浏览器对象。
         本函数定位为“快速收尾/终止进程”：
           - 优先尝试关闭“浏览器”（其内部会连带关闭所有上下文与页面）；
@@ -120,3 +120,36 @@ def 关闭浏览器(结果: dict, 彻底退出: bool = True, 安静: bool = True
         if not 安静:
             print(f"关闭流程出现未预期异常：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    浏览器 = Mock()
+    引擎 = Mock()
+    会话 = {"浏览器": 浏览器, "引擎": 引擎}
+
+    # 示例1：关闭浏览器与引擎
+    print(关闭浏览器(会话))
+
+    # 示例2：保留引擎
+    引擎.reset_mock()
+    print(关闭浏览器(会话, 彻底退出=False), 引擎.stop.called)
+
+    # 示例3：空会话
+    print(关闭浏览器({}))
+
+    # 示例4：输入不是初始化结果
+    print(关闭浏览器(None))
+
+    # 示例5：关闭浏览器失败时仍尝试停止引擎
+    浏览器.close.side_effect = OSError()
+    print(关闭浏览器(会话), 引擎.stop.called)
+
+    # 示例6：处理多项任务后在 finally 中释放资源
+    浏览器.close.side_effect = None
+    try:
+        for 书名 in ["春日", "夏夜"]:
+            print("已检查", 书名)
+    finally:
+        print("会话结束", 关闭浏览器(会话))

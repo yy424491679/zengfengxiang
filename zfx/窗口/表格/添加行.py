@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 
+if __package__:
+    from ._整理一行数据 import _整理一行数据
+else:
+    from _整理一行数据 import _整理一行数据
+
+
 def 添加行(表格对象: Any, 数据: Any) -> bool:
     """给表格添加一行数据。
 
@@ -26,21 +32,6 @@ def 添加行(表格对象: Any, 数据: Any) -> bool:
         return True
     except Exception:
         return False
-
-
-def _整理一行数据(数据: Any, 列名列表: list[str]) -> list[str]:
-    列数 = len(列名列表)
-    if isinstance(数据, dict):
-        return [str(数据.get(列名, "")) for 列名 in 列名列表]
-    if isinstance(数据, (list, tuple)):
-        结果 = [str(值) for 值 in 数据[:列数]]
-        if len(结果) < 列数:
-            结果.extend([""] * (列数 - len(结果)))
-        return 结果
-    结果 = [str(数据)]
-    if len(结果) < 列数:
-        结果.extend([""] * (列数 - len(结果)))
-    return 结果[:列数]
 
 
 if __name__ == "__main__":
@@ -85,4 +76,3 @@ if __name__ == "__main__":
     print("结果:", 表格模块.取全部行(表格))
     if 窗口:
         窗口.destroy()
-

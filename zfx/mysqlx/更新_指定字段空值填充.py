@@ -10,9 +10,11 @@ def 更新_指定字段空值填充(
     字段名: str,
     填充数据: Any,
 ) -> bool:
-    """将指定表中某字段的空值（NULL 或空字符串）统一填充为给定值。
-
+    """
     功能说明:
+        将指定表中某字段的空值（NULL 或空字符串）统一填充为给定值。
+
+    使用说明：
         - 更新条件：字段 IS NULL 或 字段 = ''；
         - 将符合条件的记录统一填充为指定值；
         - 使用参数化查询，避免 SQL 注入；
@@ -55,3 +57,35 @@ def 更新_指定字段空值填充(
 
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.rowcount = 1
+
+    # 示例1：向模拟数据库提交一次操作
+    print(更新_指定字段空值填充(连接, "books", "category", "待归类"))
+
+    # 示例2：查看实际的 SQL 与参数
+    更新_指定字段空值填充(连接, "books", "category", "待归类")
+    print(游标.execute.call_args)
+
+    # 示例3：空表名、字段、条件或 SQL
+    print(更新_指定字段空值填充(连接, "books", "", "待归类"))
+
+    # 示例4：数据库拒绝操作
+    游标.execute.side_effect = PermissionError("模拟拒绝写入")
+    print(更新_指定字段空值填充(连接, "books", "category", "待归类"))
+
+    # 示例5：调用时连接已经断开
+    print(更新_指定字段空值填充(None, "books", "category", "待归类"))
+
+    # 示例6：为应用记录提交结果与事务状态
+    游标.execute.side_effect = None
+    连接.reset_mock()
+    已完成 = 更新_指定字段空值填充(连接, "books", "category", "待归类")
+    print({"结果": "缺失分类已补齐" if 已完成 else "待复查", "已提交": 连接.commit.called})

@@ -9,8 +9,8 @@ def 精准_键_取值_层级(
     *,
     递归向下: bool = True,
 ) -> List[Any]:
-    """
-    在指定结构层级（depth）处检索目标键对应的值集合。
+    """功能说明:
+        在指定结构层级（depth）处检索目标键对应的值集合。
 
     本函数基于结构层级模型遍历嵌套的 dict / list 数据，
     通过“绝对层级”而非显式路径的方式定位查询起点，
@@ -47,6 +47,41 @@ def 精准_键_取值_层级(
             若未命中或发生异常，则返回空列表。
     """
 
+    def _按层级取节点们(root: Any, 目标层级: int) -> List[Any]:
+        """返回结构中恰好位于目标层级的所有节点。"""
+        if 目标层级 == 0:
+            return [root]
+
+        当前层节点: List[Any] = [root]
+        当前层级 = 0
+
+        while 当前层节点 and 当前层级 < 目标层级:
+            下一层: List[Any] = []
+
+            for 节点 in 当前层节点:
+                if isinstance(节点, dict):
+                    下一层.extend(list(节点.values()))
+                elif isinstance(节点, list):
+                    下一层.extend(节点)
+                # 其他类型（str/int/None...）没有下一层，跳过
+
+            当前层节点 = 下一层
+            当前层级 += 1
+
+        return 当前层节点 if 当前层级 == 目标层级 else []
+
+    def _递归收集_键值(节点: Any, 目标键: str, 收集: List[Any]) -> None:
+        """深度优先递归，收集所有匹配的键值。"""
+        if isinstance(节点, dict):
+            if 目标键 in 节点:
+                收集.append(节点[目标键])
+            for v in 节点.values():
+                _递归收集_键值(v, 目标键, 收集)
+        elif isinstance(节点, list):
+            for el in 节点:
+                _递归收集_键值(el, 目标键, 收集)
+
+
     try:
         if 层级 < 0:
             return []
@@ -73,37 +108,23 @@ def 精准_键_取值_层级(
         return []
 
 
-def _按层级取节点们(root: Any, 目标层级: int) -> List[Any]:
-    """返回结构中恰好位于目标层级的所有节点。"""
-    if 目标层级 == 0:
-        return [root]
+if __name__ == "__main__":
+    print("示例1 · 单条记录")
+    print(精准_键_取值_层级({"记录": {"状态": "待办"}}, 0, "状态"))
 
-    当前层节点: List[Any] = [root]
-    当前层级 = 0
+    print("示例2 · 嵌套列表和子记录")
+    print(精准_键_取值_层级({"记录": [{"状态": "待办"}, {"子项": {"状态": "待办"}}]}, 0, "状态"))
 
-    while 当前层节点 and 当前层级 < 目标层级:
-        下一层: List[Any] = []
+    print("示例3 · 空对象")
+    print(精准_键_取值_层级({}, 0, "状态"))
 
-        for 节点 in 当前层节点:
-            if isinstance(节点, dict):
-                下一层.extend(list(节点.values()))
-            elif isinstance(节点, list):
-                下一层.extend(节点)
-            # 其他类型（str/int/None...）没有下一层，跳过
+    print("示例4 · 找不到目标")
+    print(精准_键_取值_层级({"记录": {"状态": "待办"}}, 0, "不存在"))
 
-        当前层节点 = 下一层
-        当前层级 += 1
+    print("示例5 · 损坏的 JSON")
+    print(精准_键_取值_层级('{"损坏"', 0, "状态"))
 
-    return 当前层节点 if 当前层级 == 目标层级 else []
-
-
-def _递归收集_键值(节点: Any, 目标键: str, 收集: List[Any]) -> None:
-    """深度优先递归，收集所有匹配的键值。"""
-    if isinstance(节点, dict):
-        if 目标键 in 节点:
-            收集.append(节点[目标键])
-        for v in 节点.values():
-            _递归收集_键值(v, 目标键, 收集)
-    elif isinstance(节点, list):
-        for el in 节点:
-            _递归收集_键值(el, 目标键, 收集)
+    print("示例6 · 应用场景：检查工单中的状态数据")
+    工作表 = {"记录": [{"号": "A", "状态": "待办"}, {"号": "B", "处理": {"状态": "完成"}}]}
+    检查结果 = 精准_键_取值_层级(工作表, 0, "状态")
+    print("工单总数", len(工作表["记录"]), "处理结果", 检查结果)

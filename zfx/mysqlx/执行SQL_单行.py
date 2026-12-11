@@ -8,9 +8,11 @@ def 执行SQL_单行(
     SQL: str,
     参数: Optional[Sequence[Any]] = None,
 ) -> Optional[Tuple[Any, ...]]:
-    """执行 SELECT 查询并返回单行结果。
-
+    """
     功能说明:
+        执行 SELECT 查询并返回单行结果。
+
+    使用说明：
         - 用于执行预期只取一行的 SELECT（通常配合 LIMIT 1）；
         - 成功返回 tuple，未命中返回 None；
         - 异常返回 None。
@@ -38,3 +40,36 @@ def 执行SQL_单行(
 
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.fetchone.return_value = ("春日",)
+
+    # 示例1：读取图书馆样例数据
+    print(执行SQL_单行(连接, "SELECT title FROM books WHERE id=%s", [17]))
+
+    # 示例2：查看表、字段和筛选参数
+    执行SQL_单行(连接, "SELECT title FROM books WHERE id=%s", [17])
+    print(游标.execute.call_args)
+
+    # 示例3：数据库中没有匹配记录
+    游标.fetchone.return_value = None
+    print(执行SQL_单行(连接, "SELECT title FROM books WHERE id=%s", [17]))
+
+    # 示例4：不合法的表名或空 SQL
+    print(执行SQL_单行(连接, ""))
+
+    # 示例5：数据库断线时的返回值
+    游标.execute.side_effect = ConnectionError("模拟数据库断线")
+    print(执行SQL_单行(连接, "SELECT title FROM books WHERE id=%s", [17]))
+
+    # 示例6：利用查询结果整理图书信息
+    游标.execute.side_effect = None
+    游标.fetchone.return_value = ("春日",)
+    结果 = 执行SQL_单行(连接, "SELECT title FROM books WHERE id=%s", [17])
+    print("找到书籍", 结果[0] if 结果 else "没有此书")

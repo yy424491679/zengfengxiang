@@ -1,7 +1,7 @@
 def 屏蔽_网页资源_自定义(驱动器对象, 屏蔽列表):
     """
-    使用 Chrome DevTools 协议（CDP）屏蔽网页中指定的资源类型。
-
+    功能说明:
+        使用 Chrome DevTools 协议（CDP）屏蔽网页中指定的资源类型。
     适用于自动化浏览器环境，用户可自定义需要屏蔽的资源 URL 模式，
     提高页面加载速度，节省网络资源。（建议在浏览器初始化后立即调用）
 
@@ -32,3 +32,38 @@ def 屏蔽_网页资源_自定义(驱动器对象, 屏蔽列表):
         })
     except Exception:
         pass
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 驱动和元素都是模拟对象，不会打开浏览器。
+    驱动 = Mock()
+    元素 = Mock()
+
+    # 示例1：查看下发给浏览器的资源规则
+    屏蔽_网页资源_自定义(驱动, ["*.woff", "*.png"])
+    print(驱动.execute_cdp_cmd.call_args)
+
+    # 示例2：在独立会话应用规则
+    第二页 = Mock()
+    屏蔽_网页资源_自定义(第二页, ["*.woff", "*.png"])
+    print(第二页.execute_cdp_cmd.call_count)
+
+    # 示例3：空列表允许加载所有资源
+    print(屏蔽_网页资源_自定义(驱动, []))
+
+    # 示例4：浏览器不可用
+    print(屏蔽_网页资源_自定义(None, ["*.woff", "*.png"]))
+
+    # 示例5：驱动不支持网络控制命令
+    驱动.execute_cdp_cmd.side_effect = RuntimeError("模拟旧驱动")
+    print(屏蔽_网页资源_自定义(驱动, ["*.woff", "*.png"]))
+
+    # 示例6：核对测试资源是否会被规则匹配
+    from fnmatch import fnmatch
+    驱动.execute_cdp_cmd.side_effect = None
+    屏蔽_网页资源_自定义(驱动, ["*.woff", "*.png"])
+    规则 = 驱动.execute_cdp_cmd.call_args.args[1]["urls"]
+    for 文件 in ["cover.png", "intro.mp4", "icon.svg", "font.woff", "index.html"]:
+        print(文件, "匹配规则" if any(fnmatch(文件, 项) for 项 in 规则) else "放行")

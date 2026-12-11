@@ -6,8 +6,9 @@ from selenium.webdriver.chrome.webdriver import WebDriver
 
 
 def 初始化_禁用图片V2(浏览器路径, 驱动器路径, 启动参数=None):
-    """初始化 Chrome 并禁用图片加载，适合网页采集和自动化操作。
-
+    """
+    功能说明:
+        初始化 Chrome 并禁用图片加载，适合网页采集和自动化操作。
     参数
         浏览器路径: Chrome 可执行文件路径，例如
             ``C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe``。
@@ -102,61 +103,48 @@ def 初始化_禁用图片V2(浏览器路径, 驱动器路径, 启动参数=None
 
 
 if __name__ == "__main__":
-    print("===== 示例1：普通启动并禁用图片 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_禁用图片V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-)'''
-    )
+    import sys
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：无头模式运行 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_禁用图片V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    启动参数=["--headless=new", "--window-size=1280,900"],
-)'''
-    )
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
 
-    print("\n===== 示例3：设置窗口大小和浏览器语言 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_禁用图片V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    启动参数=["--window-size=1440,900", "--window-position=0,0", "--lang=zh-CN"],
-)'''
-    )
+    # 模拟构造器不会启动程序。真实使用时，把这两个路径改为实际的浏览器和驱动文件。
+    会话 = Mock()
+    会话.title = "图书清单"
+    with TemporaryDirectory() as 临时目录:
+        浏览器路径 = str(Path(临时目录) / "chrome.exe")
+        驱动路径 = str(Path(临时目录) / "chromedriver.exe")
+        Path(浏览器路径).touch()
+        Path(驱动路径).touch()
 
-    print("\n===== 示例4：无痕、禁止通知并静音 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_禁用图片V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    启动参数=["--incognito", "--disable-notifications", "--mute-audio"],
-)'''
-    )
+        # 示例1：以默认选项获取会话
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            print(初始化_禁用图片V2(浏览器路径, 驱动路径) is 会话)
 
-    print("\n===== 示例5：复用用户目录以保留登录状态 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_禁用图片V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    启动参数=[
-        r"--user-data-dir=D:\ChromeData",
-        "--profile-directory=Default",
-    ],
-)'''
-    )
+        # 示例2：配置无头模式
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话) as 构造:
+            初始化_禁用图片V2(浏览器路径, 驱动路径, 启动参数=["--headless"])
+            print(构造.call_args.kwargs["options"].arguments)
 
-    print("\n===== 示例6：设置代理和自定义 User-Agent =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_禁用图片V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    启动参数=[
-        "--proxy-server=http://127.0.0.1:7890",
-        "--user-agent=Mozilla/5.0 自定义UA",
-    ],
-)'''
-    )
+        # 示例3：传入空的启动参数
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            print(初始化_禁用图片V2(浏览器路径, 驱动路径, 启动参数=[]) is 会话)
+
+        # 示例4：参数类型不符合要求
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            print(初始化_禁用图片V2(浏览器路径, 驱动路径, 启动参数=123))
+
+        # 示例5：浏览器构造失败
+        with patch.object(sys.modules[__name__], "WebDriver", side_effect=RuntimeError("模拟启动失败")):
+            print(初始化_禁用图片V2(浏览器路径, 驱动路径))
+
+        # 示例6：启动模拟会话，检查页面并释放对象
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            页面 = 初始化_禁用图片V2(浏览器路径, 驱动路径, 启动参数=["--headless", "--window-size=1024,768"])
+            if 页面:
+                try:
+                    页面.get("https://example.org/books")
+                    print("栏目", 页面.title)
+                finally:
+                    页面.quit()

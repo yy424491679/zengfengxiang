@@ -11,7 +11,8 @@ def 文本数据查找(
     *,
     自动类型识别: bool = True,
 ) -> List[dict]:
-    """在给定层级路径下递归查找，返回所有满足“键==值”的字典层级。
+    """功能说明:
+        在给定层级路径下递归查找，返回所有满足“键==值”的字典层级。
 
     本实现不依赖 jsonpath，支持路径语法：
     - 点式层级：a.b.c
@@ -49,6 +50,62 @@ def 文本数据查找(
         结果2 = json.文本数据查找(深数据, "root[*]", "name", "zeng")
         # 结果2: [{'name': 'zeng'}]
     """
+
+    def _按路径取节点们(root: _Any, 路径: str) -> _List[_Any]:
+        if not 路径:
+            return [root]
+        段们 = 路径.split(".")
+
+        当前层: _List[_Any] = [root]
+        for 段 in 段们:
+            m = _SEG_RE.match(段.strip())
+            if not m:
+                return []
+            名 = m.group("name")
+            索引 = m.group("idx")
+
+            下一层: _List[_Any] = []
+            for 节点 in 当前层:
+                if isinstance(节点, dict):
+                    值们 = list(节点.values()) if 名 == "*" else [节点.get(名)]
+                    for 值 in 值们:
+                        _推进一层(值, 索引, 下一层)
+                elif isinstance(节点, list):
+                    if 名 == "*":
+                        for el in 节点:
+                            _推进一层(el, 索引, 下一层)
+                    else:
+                        for el in 节点:
+                            if isinstance(el, dict):
+                                _推进一层(el.get(名), 索引, 下一层)
+            当前层 = [x for x in 下一层 if x is not None]
+            if not 当前层:
+                return []
+        return 当前层
+
+    def _推进一层(值: _Any, 索引: str | None, 收集: _List[_Any]) -> None:
+        if 索引 is None:
+            收集.append(值)
+            return
+        if not isinstance(值, list):
+            return
+        if 索引 == "*":
+            收集.extend(值)
+            return
+        i = int(索引)
+        if 0 <= i < len(值):
+            收集.append(值[i])
+
+    def _递归收集匹配字典(节点: _Any, 键: str, 目标值: _Any, 输出: _List[dict]) -> None:
+        if isinstance(节点, dict):
+            if 键 in 节点 and 节点.get(键) == 目标值:
+                输出.append(节点)
+            for v in 节点.values():
+                _递归收集匹配字典(v, 键, 目标值, 输出)
+        elif isinstance(节点, list):
+            for el in 节点:
+                _递归收集匹配字典(el, 键, 目标值, 输出)
+
     if isinstance(数据对象, (str, bytes, bytearray)):
         try:
             数据对象 = json.loads(数据对象)
@@ -83,59 +140,23 @@ from typing import Any as _Any, List as _List
 _SEG_RE = _re.compile(r"^(?P<name>[^.\[\]]+|\*)(?:\[(?P<idx>\*|\d+)\])?$")
 
 
-def _按路径取节点们(root: _Any, 路径: str) -> _List[_Any]:
-    if not 路径:
-        return [root]
-    段们 = 路径.split(".")
+if __name__ == "__main__":
+    print("示例1 · 筛选订单记录")
+    print(文本数据查找({"订单": [{"号": "A", "数量": 5, "状态": "完成"}, {"号": "B", "数量": 2, "状态": "等待"}]}, "订单", "状态", "完成"))
 
-    当前层: _List[_Any] = [root]
-    for 段 in 段们:
-        m = _SEG_RE.match(段.strip())
-        if not m:
-            return []
-        名 = m.group("name")
-        索引 = m.group("idx")
+    print("示例2 · 空对象")
+    print(文本数据查找({}, "$", "状态", "完成"))
 
-        下一层: _List[_Any] = []
-        for 节点 in 当前层:
-            if isinstance(节点, dict):
-                值们 = list(节点.values()) if 名 == "*" else [节点.get(名)]
-                for 值 in 值们:
-                    _推进一层(值, 索引, 下一层)
-            elif isinstance(节点, list):
-                if 名 == "*":
-                    for el in 节点:
-                        _推进一层(el, 索引, 下一层)
-                else:
-                    for el in 节点:
-                        if isinstance(el, dict):
-                            _推进一层(el.get(名), 索引, 下一层)
-        当前层 = [x for x in 下一层 if x is not None]
-        if not 当前层:
-            return []
-    return 当前层
+    print("示例3 · 找不到父路径")
+    print(文本数据查找({"订单": [{"号": "A", "数量": 5, "状态": "完成"}, {"号": "B", "数量": 2, "状态": "等待"}]}, "无此路径", "状态", "完成"))
 
+    print("示例4 · 没有满足条件的值")
+    print(文本数据查找({"订单": [{"号": "A", "数量": 5, "状态": "完成"}, {"号": "B", "数量": 2, "状态": "等待"}]}, "订单", "状态", "已取消"))
 
-def _推进一层(值: _Any, 索引: str | None, 收集: _List[_Any]) -> None:
-    if 索引 is None:
-        收集.append(值)
-        return
-    if not isinstance(值, list):
-        return
-    if 索引 == "*":
-        收集.extend(值)
-        return
-    i = int(索引)
-    if 0 <= i < len(值):
-        收集.append(值[i])
+    print("示例5 · 损坏的 JSON")
+    print(文本数据查找('{"损坏"', "$", "状态", "完成"))
 
-
-def _递归收集匹配字典(节点: _Any, 键: str, 目标值: _Any, 输出: _List[dict]) -> None:
-    if isinstance(节点, dict):
-        if 键 in 节点 and 节点.get(键) == 目标值:
-            输出.append(节点)
-        for v in 节点.values():
-            _递归收集匹配字典(v, 键, 目标值, 输出)
-    elif isinstance(节点, list):
-        for el in 节点:
-            _递归收集匹配字典(el, 键, 目标值, 输出)
+    print("示例6 · 应用场景：生成已满足条件的订单编号清单")
+    响应 = {"订单": [{"号": "A", "数量": 5, "状态": "完成"}, {"号": "B", "数量": 2, "状态": "等待"}]}
+    符合条件 = 文本数据查找(响应, "订单", "状态", "完成")
+    print("符合条件的订单", [记录["号"] for 记录 in 符合条件])

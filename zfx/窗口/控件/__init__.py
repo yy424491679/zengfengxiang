@@ -1,30 +1,30 @@
-from .取位置 import 取位置
-from .取大小 import 取大小
-from .取字体 import 取字体
-from .取宽度 import 取宽度
-from .取屏幕位置 import 取屏幕位置
-from .取布局方式 import 取布局方式
-from .取所属窗口 import 取所属窗口
-from .取文字颜色 import 取文字颜色
-from .取是否存在 import 取是否存在
-from .取是否禁用 import 取是否禁用
-from .取父容器 import 取父容器
-from .取状态 import 取状态
-from .取背景颜色 import 取背景颜色
-from .取高度 import 取高度
-from .取鼠标样式 import 取鼠标样式
-from .启用 import 启用
-from .显示 import 显示
-from .禁用 import 禁用
-from .绑定回车事件 import 绑定回车事件
-from .绑定按键事件 import 绑定按键事件
-from .绑定鼠标事件 import 绑定鼠标事件
-from .聚焦 import 聚焦
-from .设置位置 import 设置位置
-from .设置大小 import 设置大小
-from .设置字体 import 设置字体
-from .设置文字颜色 import 设置文字颜色
-from .设置背景颜色 import 设置背景颜色
-from .设置鼠标样式 import 设置鼠标样式
-from .销毁 import 销毁
-from .隐藏 import 隐藏
+from .取位置 import 取位置 as 取位置
+from .取大小 import 取大小 as 取大小
+from .取字体 import 取字体 as 取字体
+from .取宽度 import 取宽度 as 取宽度
+from .取屏幕位置 import 取屏幕位置 as 取屏幕位置
+from .取布局方式 import 取布局方式 as 取布局方式
+from .取所属窗口 import 取所属窗口 as 取所属窗口
+from .取文字颜色 import 取文字颜色 as 取文字颜色
+from .取是否存在 import 取是否存在 as 取是否存在
+from .取是否禁用 import 取是否禁用 as 取是否禁用
+from .取父容器 import 取父容器 as 取父容器
+from .取状态 import 取状态 as 取状态
+from .取背景颜色 import 取背景颜色 as 取背景颜色
+from .取高度 import 取高度 as 取高度
+from .取鼠标样式 import 取鼠标样式 as 取鼠标样式
+from .启用 import 启用 as 启用
+from .显示 import 显示 as 显示
+from .禁用 import 禁用 as 禁用
+from .绑定回车事件 import 绑定回车事件 as 绑定回车事件
+from .绑定按键事件 import 绑定按键事件 as 绑定按键事件
+from .绑定鼠标事件 import 绑定鼠标事件 as 绑定鼠标事件
+from .聚焦 import 聚焦 as 聚焦
+from .设置位置 import 设置位置 as 设置位置
+from .设置大小 import 设置大小 as 设置大小
+from .设置字体 import 设置字体 as 设置字体
+from .设置文字颜色 import 设置文字颜色 as 设置文字颜色
+from .设置背景颜色 import 设置背景颜色 as 设置背景颜色
+from .设置鼠标样式 import 设置鼠标样式 as 设置鼠标样式
+from .销毁 import 销毁 as 销毁
+from .隐藏 import 隐藏 as 隐藏

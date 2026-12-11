@@ -30,32 +30,31 @@ def 取操作系统类别():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取操作系统类别 =====")
-    print("结果:", 取操作系统类别())
+    from unittest.mock import patch
 
-    print("\n===== 示例2：基础用法-用于打印运行环境 =====")
-    环境说明 = "当前运行环境：" + 取操作系统类别()
-    print("结果:", 环境说明)
+    with patch.object(platform, "system") as 系统名, patch.object(platform, "release", return_value="11"):
+        print("示例1：Windows 与版本号")
+        系统名.return_value = "Windows"
+        print(取操作系统类别())
 
-    print("\n===== 示例3：边界情况-判断是否为Windows =====")
-    结果 = 取操作系统类别()
-    print("结果:", 结果.startswith("Windows"))
+        print("示例2：Linux")
+        系统名.return_value = "Linux"
+        print(取操作系统类别())
 
-    print("\n===== 示例4：边界情况-判断是否为Linux或macOS =====")
-    结果 = 取操作系统类别()
-    print("结果:", 结果 in ("Linux", "macOS"))
+        print("示例3：macOS")
+        系统名.return_value = "Darwin"
+        print(取操作系统类别())
 
-    print("\n===== 示例5：异常情况-函数失败时会返回未知版本 =====")
-    print("结果:", 取操作系统类别())
+        print("示例4：未报告类别")
+        系统名.return_value = ""
+        print(取操作系统类别())
 
-    print("\n===== 示例6：应用场景-根据系统类别选择不同处理分支 =====")
-    系统类别 = 取操作系统类别()
-    if 系统类别.startswith("Windows"):
-        处理方式 = "使用 Windows 命令"
-    elif 系统类别 == "Linux":
-        处理方式 = "使用 Linux 命令"
-    elif 系统类别 == "macOS":
-        处理方式 = "使用 macOS 命令"
-    else:
-        处理方式 = "使用通用处理方式"
-    print("结果:", {"系统类别": 系统类别, "处理方式": 处理方式})
+        print("示例5：查询失败")
+        系统名.side_effect = OSError("模拟失败")
+        print(取操作系统类别())
+
+        print("示例6：应用场景：给安装指引选择提示文字")
+        系统名.side_effect = None
+        系统名.return_value = "Windows"
+        类别 = 取操作系统类别()
+        print("显示 Windows 指引" if 类别.startswith("Windows") else 类别)

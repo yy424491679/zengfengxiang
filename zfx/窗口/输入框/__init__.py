@@ -1,47 +1,47 @@
-from .删除范围内容 import 删除范围内容
-from .删除选中内容 import 删除选中内容
-from .取光标位置 import 取光标位置
-from .取内容 import 取内容
-from .取字体 import 取字体
-from .取宽度 import 取宽度
-from .取对齐方式 import 取对齐方式
-from .取文字颜色 import 取文字颜色
-from .取是否为空 import 取是否为空
-from .取是否只读 import 取是否只读
-from .取是否密码模式 import 取是否密码模式
-from .取是否禁用 import 取是否禁用
-from .取是否获得焦点 import 取是否获得焦点
-from .取消密码模式 import 取消密码模式
-from .取状态 import 取状态
-from .取背景颜色 import 取背景颜色
-from .取选中内容 import 取选中内容
-from .取长度 import 取长度
-from .取鼠标样式 import 取鼠标样式
-from .启用 import 启用
-from .插入内容 import 插入内容
-from .添加 import 添加
-from .清空 import 清空
-from .清空选择 import 清空选择
-from .滚动到开头 import 滚动到开头
-from .滚动到末尾 import 滚动到末尾
-from .禁用 import 禁用
-from .绑定内容变化事件 import 绑定内容变化事件
-from .绑定回车事件 import 绑定回车事件
-from .绑定失去焦点事件 import 绑定失去焦点事件
-from .绑定按键事件 import 绑定按键事件
-from .绑定获得焦点事件 import 绑定获得焦点事件
-from .绑定鼠标事件 import 绑定鼠标事件
-from .聚焦 import 聚焦
-from .设置光标位置 import 设置光标位置
-from .设置内容 import 设置内容
-from .设置只读 import 设置只读
-from .设置字体 import 设置字体
-from .设置宽度 import 设置宽度
-from .设置密码模式 import 设置密码模式
-from .设置对齐方式 import 设置对齐方式
-from .设置文字颜色 import 设置文字颜色
-from .设置背景颜色 import 设置背景颜色
-from .设置选中范围 import 设置选中范围
-from .设置鼠标样式 import 设置鼠标样式
-from .追加内容 import 追加内容
-from .选中全部 import 选中全部
+from .删除范围内容 import 删除范围内容 as 删除范围内容
+from .删除选中内容 import 删除选中内容 as 删除选中内容
+from .取光标位置 import 取光标位置 as 取光标位置
+from .取内容 import 取内容 as 取内容
+from .取字体 import 取字体 as 取字体
+from .取宽度 import 取宽度 as 取宽度
+from .取对齐方式 import 取对齐方式 as 取对齐方式
+from .取文字颜色 import 取文字颜色 as 取文字颜色
+from .取是否为空 import 取是否为空 as 取是否为空
+from .取是否只读 import 取是否只读 as 取是否只读
+from .取是否密码模式 import 取是否密码模式 as 取是否密码模式
+from .取是否禁用 import 取是否禁用 as 取是否禁用
+from .取是否获得焦点 import 取是否获得焦点 as 取是否获得焦点
+from .取消密码模式 import 取消密码模式 as 取消密码模式
+from .取状态 import 取状态 as 取状态
+from .取背景颜色 import 取背景颜色 as 取背景颜色
+from .取选中内容 import 取选中内容 as 取选中内容
+from .取长度 import 取长度 as 取长度
+from .取鼠标样式 import 取鼠标样式 as 取鼠标样式
+from .启用 import 启用 as 启用
+from .插入内容 import 插入内容 as 插入内容
+from .添加 import 添加 as 添加
+from .清空 import 清空 as 清空
+from .清空选择 import 清空选择 as 清空选择
+from .滚动到开头 import 滚动到开头 as 滚动到开头
+from .滚动到末尾 import 滚动到末尾 as 滚动到末尾
+from .禁用 import 禁用 as 禁用
+from .绑定内容变化事件 import 绑定内容变化事件 as 绑定内容变化事件
+from .绑定回车事件 import 绑定回车事件 as 绑定回车事件
+from .绑定失去焦点事件 import 绑定失去焦点事件 as 绑定失去焦点事件
+from .绑定按键事件 import 绑定按键事件 as 绑定按键事件
+from .绑定获得焦点事件 import 绑定获得焦点事件 as 绑定获得焦点事件
+from .绑定鼠标事件 import 绑定鼠标事件 as 绑定鼠标事件
+from .聚焦 import 聚焦 as 聚焦
+from .设置光标位置 import 设置光标位置 as 设置光标位置
+from .设置内容 import 设置内容 as 设置内容
+from .设置只读 import 设置只读 as 设置只读
+from .设置字体 import 设置字体 as 设置字体
+from .设置宽度 import 设置宽度 as 设置宽度
+from .设置密码模式 import 设置密码模式 as 设置密码模式
+from .设置对齐方式 import 设置对齐方式 as 设置对齐方式
+from .设置文字颜色 import 设置文字颜色 as 设置文字颜色
+from .设置背景颜色 import 设置背景颜色 as 设置背景颜色
+from .设置选中范围 import 设置选中范围 as 设置选中范围
+from .设置鼠标样式 import 设置鼠标样式 as 设置鼠标样式
+from .追加内容 import 追加内容 as 追加内容
+from .选中全部 import 选中全部 as 选中全部

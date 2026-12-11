@@ -1,7 +1,18 @@
+
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "zfx.系统"
+
+# 保留旧版脚本可以从本模块导入的辅助名称。
 import signal
 import time
 from threading import Event
 from typing import NoReturn
+from ._屏蔽中断信号 import _屏蔽中断信号
+from ._永久休眠 import _永久休眠
 
 
 def 抛出异常(提示内容: str) -> NoReturn:
@@ -21,52 +32,31 @@ def 抛出异常(提示内容: str) -> NoReturn:
     _永久休眠()
 
 
-def _屏蔽中断信号() -> None:
-    try:
-        signal.signal(signal.SIGINT, signal.SIG_IGN)
-    except Exception:
-        pass
-    try:
-        if hasattr(signal, "SIGBREAK"):
-            signal.signal(signal.SIGBREAK, signal.SIG_IGN)
-    except Exception:
-        pass
-
-
-def _永久休眠() -> NoReturn:
-    while True:
-        try:
-            Event().wait(3600)
-        except BaseException:
-            try:
-                time.sleep(3600)
-            except BaseException:
-                continue
-
-
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-本函数需要传入提示文字 =====")
-    print("结果:", '例如：抛出异常("配置文件缺失")')
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：边界情况-示例默认不真的执行永久挂起 =====")
-    是否执行 = False
-    if 是否执行:
-        抛出异常("演示异常")
-    else:
-        print("结果:", "未执行，避免当前脚本进入永久等待。")
+    # 将实际的信号设置和永久等待替换为记录器，示例会立即返回。
+    with patch("__main__._屏蔽中断信号"), patch("__main__._永久休眠") as 等待:
+        print("示例1：文字提示")
+        抛出异常("测试配置为空")
 
-    print("\n===== 示例3：边界情况-提示文字可以写得很明确 =====")
-    print("结果:", '例如：抛出异常("数据库连接失败，请检查配置")')
+        print("示例2：中文和编号")
+        抛出异常("订单 12：缺少金额")
 
-    print("\n===== 示例4：异常情况-真正执行后程序不会自动继续 =====")
-    print("结果:", "这个函数适合用在你明确不希望程序继续运行的场景。")
+        print("示例3：空提示")
+        抛出异常("")
 
-    print("\n===== 示例5：异常情况-不适合作为普通流程控制使用 =====")
-    print("结果:", "普通错误更建议返回结果或使用常规异常机制。")
+        print("示例4：多行提示")
+        抛出异常("配置有误\n请检查目录")
 
-    print("\n===== 示例6：应用场景-检测到关键配置缺失时阻止程序继续执行 =====")
-    配置是否完整 = False
-    if 配置是否完整:
-        print("结果:", "配置完整，继续运行。")
-    else:
-        print("结果:", {"配置是否完整": 配置是否完整, "建议调用": '抛出异常("关键配置缺失")'})
+        print("示例5：保留异常原因")
+        try:
+            int("无效数量")
+        except ValueError as 错误:
+            抛出异常(str(错误))
+
+        print("示例6：应用场景：给缺少必要字段的任务登记错误")
+        任务 = {"名称": "月报"}
+        if "目录" not in 任务:
+            抛出异常(f"{任务['名称']}缺少输出目录")
+        print("模拟等待调用次数", 等待.call_count)

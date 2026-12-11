@@ -20,27 +20,31 @@ def 取系统现行时间():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取当前系统时间 =====")
-    print("结果:", 取系统现行时间())
+    from datetime import datetime as 日期时间
+    from unittest.mock import patch
 
-    print("\n===== 示例2：基础用法-用于日志输出 =====")
-    日志内容 = f"[{取系统现行时间()}] 程序启动"
-    print("结果:", 日志内容)
+    with patch.object(datetime, "datetime") as 时钟:
+        print("示例1：显示样本时间")
+        时钟.now.return_value = 日期时间(2025, 6, 1, 8, 30)
+        print(取系统现行时间())
 
-    print("\n===== 示例3：边界情况-查看返回值长度 =====")
-    结果 = 取系统现行时间()
-    print("结果:", len(结果))
+        print("示例2：午夜")
+        时钟.now.return_value = 日期时间(2025, 6, 2)
+        print(取系统现行时间())
 
-    print("\n===== 示例4：边界情况-查看返回值类型 =====")
-    结果 = 取系统现行时间()
-    print("结果:", type(结果).__name__)
+        print("示例3：跨年之前")
+        时钟.now.return_value = 日期时间(2025, 12, 31, 23, 59, 59)
+        print(取系统现行时间())
 
-    print("\n===== 示例5：异常情况-函数失败时会返回空字符串 =====")
-    print("结果:", 取系统现行时间())
+        print("示例4：闰日")
+        时钟.now.return_value = 日期时间(2024, 2, 29)
+        print(取系统现行时间())
 
-    print("\n===== 示例6：应用场景-给操作记录补上时间戳 =====")
-    操作记录 = {
-        "动作": "导出报表",
-        "时间": 取系统现行时间(),
-    }
-    print("结果:", 操作记录)
+        print("示例5：读取失败")
+        时钟.now.side_effect = OSError("模拟失败")
+        print(取系统现行时间())
+
+        print("示例6：应用场景：给交接记录加上时间")
+        时钟.now.side_effect = None
+        时钟.now.return_value = 日期时间(2025, 6, 1, 17, 30)
+        print(f"[{取系统现行时间()}] 晚班接班")

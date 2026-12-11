@@ -1,6 +1,7 @@
 def 获取文件夹列表(连接对象):
     """
-    获取邮箱中的所有文件夹列表。
+    功能说明:
+        获取邮箱中的所有文件夹列表。
 
     参数:
         - 连接对象: 使用 连接函数 返回的连接对象（IMAP4_SSL 或 IMAP4）。
@@ -20,3 +21,36 @@ def 获取文件夹列表(连接对象):
         return 文件夹列表
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 使用模拟邮箱展示服务器回复。
+    邮箱 = Mock()
+
+    # 示例1：列出收件箱
+    邮箱.list.return_value = ("OK", [b'() "/" INBOX'])
+    print(获取文件夹列表(邮箱))
+
+    # 示例2：同级文件夹
+    邮箱.list.return_value = ("OK", [b'() "/" INBOX', b'() "/" Drafts'])
+    print(获取文件夹列表(邮箱))
+
+    # 示例3：无文件夹
+    邮箱.list.return_value = ("OK", [])
+    print(获取文件夹列表(邮箱))
+
+    # 示例4：服务端拒绝
+    邮箱.list.return_value = ("NO", [])
+    print(获取文件夹列表(邮箱))
+
+    # 示例5：连接异常
+    邮箱.list.side_effect = OSError()
+    print(获取文件夹列表(邮箱))
+
+    # 示例6：从可用目录选择草稿箱
+    邮箱.list.side_effect = None
+    邮箱.list.return_value = ("OK", [b'() "/" INBOX', b'() "/" Drafts'])
+    目录 = 获取文件夹列表(邮箱)
+    print("Drafts" if "Drafts" in 目录 else "INBOX")

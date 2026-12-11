@@ -1,9 +1,17 @@
+
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "zfx.配置文件"
+
 from ._写入 import 写入配置
 
 
 def 写配置项_UTF8(config文件路径: str, 节名称: str, 配置项名称: str, 值) -> bool:
-    """
-    将指定的配置项写入到以 UTF-8 编码保存的配置文件中。
+    """功能说明:
+        将指定的配置项写入到以 UTF-8 编码保存的配置文件中。
 
     参数：
         - config文件路径：配置文件的完整路径。
@@ -26,3 +34,41 @@ def 写配置项_UTF8(config文件路径: str, 节名称: str, 配置项名称: 
         - 写入时使用 UTF-8 编码，推荐在跨平台环境（Windows / Linux）中使用。
     """
     return 写入配置(config文件路径, 节名称, 配置项名称, 值, "utf-8")
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as 临时目录:
+        根目录 = Path(临时目录)
+        文件 = 根目录 / "订单.txt"
+        文件.write_text("已付款\n", encoding="utf-8")
+        空文件 = 根目录 / "空.txt"
+        空文件.touch()
+        缺失 = 根目录 / "不存在.txt"
+        路径 = 根目录 / "设置.ini"
+        import os
+        编码 = "utf-8"
+        路径.write_text("[app]\nmode=debug\nport=8000\n", encoding=编码)
+        print("示例1：更新已有配置")
+        print(写配置项_UTF8(路径, "app", "mode", "release"))
+
+        print("示例2：数字会保存为文本")
+        print(写配置项_UTF8(路径, "app", "port", 9000))
+
+        print("示例3：自动创建新的节")
+        print(写配置项_UTF8(路径, "display", "theme", "light"))
+
+        print("示例4：父目录缺失")
+        print(写配置项_UTF8(根目录 / "缺少目录" / "app.ini", "app", "port", 80))
+
+        print("示例5：原文件格式错误")
+        损坏配置 = 根目录 / "错误.ini"
+        损坏配置.write_text("invalid", encoding=编码)
+        print(写配置项_UTF8(损坏配置, "app", "mode", "safe"))
+
+        print("示例6：应用场景：保存多项启动设置并查看内容")
+        for 键, 值 in {"port": 8080, "lang": "zh"}.items():
+            print(写配置项_UTF8(路径, "app", 键, 值))
+        print(路径.read_text(encoding=编码))

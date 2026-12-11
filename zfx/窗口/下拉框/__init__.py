@@ -1,23 +1,23 @@
-from .删除选项 import 删除选项
-from .取内容 import 取内容
-from .取宽度 import 取宽度
-from .取当前索引 import 取当前索引
-from .取是否只读 import 取是否只读
-from .取是否禁用 import 取是否禁用
-from .取状态 import 取状态
-from .取选项列表 import 取选项列表
-from .取选项数量 import 取选项数量
-from .启用 import 启用
-from .是否包含选项 import 是否包含选项
-from .添加 import 添加
-from .添加选项 import 添加选项
-from .清空内容 import 清空内容
-from .清空选项 import 清空选项
-from .禁用 import 禁用
-from .绑定选择事件 import 绑定选择事件
-from .设置内容 import 设置内容
-from .设置只读 import 设置只读
-from .设置可输入 import 设置可输入
-from .设置宽度 import 设置宽度
-from .设置当前索引 import 设置当前索引
-from .设置选项列表 import 设置选项列表
+from .删除选项 import 删除选项 as 删除选项
+from .取内容 import 取内容 as 取内容
+from .取宽度 import 取宽度 as 取宽度
+from .取当前索引 import 取当前索引 as 取当前索引
+from .取是否只读 import 取是否只读 as 取是否只读
+from .取是否禁用 import 取是否禁用 as 取是否禁用
+from .取状态 import 取状态 as 取状态
+from .取选项列表 import 取选项列表 as 取选项列表
+from .取选项数量 import 取选项数量 as 取选项数量
+from .启用 import 启用 as 启用
+from .是否包含选项 import 是否包含选项 as 是否包含选项
+from .添加 import 添加 as 添加
+from .添加选项 import 添加选项 as 添加选项
+from .清空内容 import 清空内容 as 清空内容
+from .清空选项 import 清空选项 as 清空选项
+from .禁用 import 禁用 as 禁用
+from .绑定选择事件 import 绑定选择事件 as 绑定选择事件
+from .设置内容 import 设置内容 as 设置内容
+from .设置只读 import 设置只读 as 设置只读
+from .设置可输入 import 设置可输入 as 设置可输入
+from .设置宽度 import 设置宽度 as 设置宽度
+from .设置当前索引 import 设置当前索引 as 设置当前索引
+from .设置选项列表 import 设置选项列表 as 设置选项列表

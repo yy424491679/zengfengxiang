@@ -1,23 +1,23 @@
-from .删除文件 import 删除文件
-from .取创建时间 import 取创建时间
-from .取后缀名 import 取后缀名
-from .取文件名 import 取文件名
-from .取文件所在目录 import 取文件所在目录
-from .取大小B import 取大小B
-from .取大小GB import 取大小GB
-from .取大小KB import 取大小KB
-from .取大小MB import 取大小MB
-from .取最后修改时间 import 取最后修改时间
-from .复制 import 复制
-from .判断路径是否为文件 import 判断路径是否为文件
-from .移动文件 import 移动文件
-from .封装代码_普通编译V1 import 封装代码_普通编译V1
-from .封装代码_普通编译V2 import 封装代码_普通编译V2
-from .封装代码_普通编译V3 import 封装代码_普通编译V3
-from .封装代码_独立编译V1 import 封装代码_独立编译V1
-from .封装代码_独立编译V2 import 封装代码_独立编译V2
-from .封装代码_独立编译V3 import 封装代码_独立编译V3
-from .文件是否存在 import 文件是否存在
-from .枚举 import 枚举
-from .重命名文件 import 重命名文件
-from .计算文件SHA256 import 计算文件SHA256
+from .删除文件 import 删除文件 as 删除文件
+from .判断路径是否为文件 import 判断路径是否为文件 as 判断路径是否为文件
+from .取创建时间 import 取创建时间 as 取创建时间
+from .取后缀名 import 取后缀名 as 取后缀名
+from .取大小B import 取大小B as 取大小B
+from .取大小GB import 取大小GB as 取大小GB
+from .取大小KB import 取大小KB as 取大小KB
+from .取大小MB import 取大小MB as 取大小MB
+from .取文件名 import 取文件名 as 取文件名
+from .取文件所在目录 import 取文件所在目录 as 取文件所在目录
+from .取最后修改时间 import 取最后修改时间 as 取最后修改时间
+from .复制 import 复制 as 复制
+from .封装代码_普通编译V1 import 封装代码_普通编译V1 as 封装代码_普通编译V1
+from .封装代码_普通编译V2 import 封装代码_普通编译V2 as 封装代码_普通编译V2
+from .封装代码_普通编译V3 import 封装代码_普通编译V3 as 封装代码_普通编译V3
+from .封装代码_独立编译V1 import 封装代码_独立编译V1 as 封装代码_独立编译V1
+from .封装代码_独立编译V2 import 封装代码_独立编译V2 as 封装代码_独立编译V2
+from .封装代码_独立编译V3 import 封装代码_独立编译V3 as 封装代码_独立编译V3
+from .文件是否存在 import 文件是否存在 as 文件是否存在
+from .枚举 import 枚举 as 枚举
+from .移动文件 import 移动文件 as 移动文件
+from .计算文件SHA256 import 计算文件SHA256 as 计算文件SHA256
+from .重命名文件 import 重命名文件 as 重命名文件

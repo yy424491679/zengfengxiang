@@ -3,6 +3,14 @@ from __future__ import annotations
 from typing import Any, Callable
 
 
+if __package__:
+    from ._执行回调 import _执行回调
+    from ._整理鼠标事件 import _整理鼠标事件
+else:
+    from _执行回调 import _执行回调
+    from _整理鼠标事件 import _整理鼠标事件
+
+
 def 绑定鼠标事件(窗口对象: Any, 鼠标事件: str, 回调函数: Callable[..., Any]) -> bool:
     """给父窗口绑定鼠标事件。
 
@@ -28,32 +36,6 @@ def 绑定鼠标事件(窗口对象: Any, 鼠标事件: str, 回调函数: Calla
         return True
     except Exception:
         return False
-
-
-def _整理鼠标事件(鼠标事件: str) -> str:
-    文本 = str(鼠标事件).strip()
-    映射 = {
-        "左键点击": "<Button-1>",
-        "中键点击": "<Button-2>",
-        "右键点击": "<Button-3>",
-        "左键双击": "<Double-Button-1>",
-        "右键双击": "<Double-Button-3>",
-        "鼠标移动": "<Motion>",
-        "进入窗口": "<Enter>",
-        "离开窗口": "<Leave>",
-    }
-    if 文本 in 映射:
-        return 映射[文本]
-    if 文本.startswith("<") and 文本.endswith(">"):
-        return 文本
-    return 文本
-
-
-def _执行回调(回调函数: Callable[..., Any], 事件: Any) -> None:
-    try:
-        回调函数(事件)
-    except TypeError:
-        回调函数()
 
 
 if __name__ == "__main__":

@@ -27,3 +27,25 @@ def 全员加法计算(序列: List[Any], 加数: Union[int, float]) -> List[flo
         return 新列表
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    print("示例1 · 同批处理两个数")
+    print(全员加法计算([4, 8], 2))
+
+    print("示例2 · 空批次")
+    print(全员加法计算([], 3))
+
+    print("示例3 · 含有负数")
+    print(全员加法计算([-4, 8], 2))
+
+    print("示例4 · 运算参数为零")
+    print(全员加法计算([0, 4], 0))
+
+    print("示例5 · 缺少列表")
+    print(全员加法计算(None, 2))
+
+    print("示例6 · 应用场景：批量换算传感器数据")
+    批次 = {"早班": [8, 12], "晚班": [10, 14]}
+    for 班次, 数值 in 批次.items():
+        print(班次, "换算后", 全员加法计算(数值, 2))

@@ -5,7 +5,8 @@ from selenium.webdriver.chrome.service import Service  # 导入Service
 
 def 初始化_普通模式(浏览器路径, 驱动器路径, 启动参数=None):
     """
-    初始化谷歌浏览器，并返回浏览器驱动对象。
+    功能说明:
+        初始化谷歌浏览器，并返回浏览器驱动对象。
 
     参数：
         - 浏览器路径：Chrome 浏览器的可执行文件路径。例如 "/usr/bin/google-chrome" 或 "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"。
@@ -59,3 +60,50 @@ def 初始化_普通模式(浏览器路径, 驱动器路径, 启动参数=None):
         return 驱动器对象  # 成功返回浏览器驱动对象
     except Exception:
         return False  # 失败返回 False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    # 模拟构造器不会启动程序。真实使用时，把这两个路径改为实际的浏览器和驱动文件。
+    会话 = Mock()
+    会话.title = "图书清单"
+    with TemporaryDirectory() as 临时目录:
+        浏览器路径 = str(Path(临时目录) / "chrome.exe")
+        驱动路径 = str(Path(临时目录) / "chromedriver.exe")
+        Path(浏览器路径).touch()
+        Path(驱动路径).touch()
+
+        # 示例1：以默认选项获取会话
+        with patch("selenium.webdriver.Chrome", return_value=会话):
+            print(初始化_普通模式(浏览器路径, 驱动路径) is 会话)
+
+        # 示例2：配置无头模式
+        with patch("selenium.webdriver.Chrome", return_value=会话) as 构造:
+            初始化_普通模式(浏览器路径, 驱动路径, 启动参数=["--headless"])
+            print(构造.call_args.kwargs["options"].arguments)
+
+        # 示例3：传入空的启动参数
+        with patch("selenium.webdriver.Chrome", return_value=会话):
+            print(初始化_普通模式(浏览器路径, 驱动路径, 启动参数=[]) is 会话)
+
+        # 示例4：参数类型不符合要求
+        with patch("selenium.webdriver.Chrome", return_value=会话):
+            print(初始化_普通模式(浏览器路径, 驱动路径, 启动参数=123))
+
+        # 示例5：浏览器构造失败
+        with patch("selenium.webdriver.Chrome", side_effect=RuntimeError("模拟启动失败")):
+            print(初始化_普通模式(浏览器路径, 驱动路径))
+
+        # 示例6：启动模拟会话，检查页面并释放对象
+        with patch("selenium.webdriver.Chrome", return_value=会话):
+            页面 = 初始化_普通模式(浏览器路径, 驱动路径, 启动参数=["--headless", "--window-size=1024,768"])
+            if 页面:
+                try:
+                    页面.get("https://example.org/books")
+                    print("栏目", 页面.title)
+                finally:
+                    页面.quit()

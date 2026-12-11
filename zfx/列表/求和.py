@@ -25,3 +25,25 @@ def 求和(序列: List[Any]) -> Tuple[float, bool]:
         return sum(序列), True
     except Exception:
         return -1, False
+
+
+if __name__ == "__main__":
+    print("示例1 · 三个读数")
+    print(求和([3, 1, 8]))
+
+    print("示例2 · 只有一个值")
+    print(求和([5]))
+
+    print("示例3 · 没有读数")
+    print(求和([]))
+
+    print("示例4 · 包含负数和零")
+    print(求和([-3, 0, 3]))
+
+    print("示例5 · 缺少列表")
+    print(求和(None))
+
+    print("示例6 · 应用场景：按班次整理温度读数")
+    每日记录 = {"早班": [17, 18, 20], "晚班": [19, 17, 16]}
+    for 班次, 温度 in 每日记录.items():
+        print(班次, "统计结果", 求和(温度))

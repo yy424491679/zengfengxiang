@@ -1,45 +1,45 @@
-from .三角_余弦 import 三角_余弦
-from .三角_正切 import 三角_正切
-from .三角_正弦 import 三角_正弦
-from .保留小数 import 保留小数
-from .反三角_余弦 import 反三角_余弦
-from .反三角_正切 import 反三角_正切
-from .反三角_正弦 import 反三角_正弦
-from .取绝对值 import 取绝对值
-from .向上取整 import 向上取整
-from .向下取整 import 向下取整
-from .四舍五入 import 四舍五入
-from .因数分解_可限定 import 因数分解_可限定
-from .坐标_三点是否共线 import 坐标_三点是否共线
-from .坐标_两向量夹角 import 坐标_两向量夹角
-from .坐标_两点距离 import 坐标_两点距离
-from .坐标_单位向量 import 坐标_单位向量
-from .坐标_叉积 import 坐标_叉积
-from .坐标_向量长度 import 坐标_向量长度
-from .坐标_方向角 import 坐标_方向角
-from .坐标_点是否在线段上 import 坐标_点是否在线段上
-from .坐标_点积 import 坐标_点积
-from .归一化_0到1 import 归一化_0到1
-from .归一化_0到1_反向 import 归一化_0到1_反向
-from .归一化_任意区间 import 归一化_任意区间
-from .归一化_任意区间_反向 import 归一化_任意区间_反向
-from .求中位数 import 求中位数
-from .求余数 import 求余数
-from .求几何平均值 import 求几何平均值
-from .求和 import 求和
-from .求对数 import 求对数
-from .求幂 import 求幂
-from .求平均值 import 求平均值
-from .求平方根 import 求平方根
-from .求方差 import 求方差
-from .求最大公约数 import 求最大公约数
-from .求最小公倍数 import 求最小公倍数
-from .求极差 import 求极差
-from .求标准差 import 求标准差
-from .求次方 import 求次方
-from .求积 import 求积
-from .求调和平均值 import 求调和平均值
-from .求阶乘 import 求阶乘
-from .线性插值 import 线性插值
-from .近似相等 import 近似相等
-from .限制范围 import 限制范围
+from .三角_余弦 import 三角_余弦 as 三角_余弦
+from .三角_正切 import 三角_正切 as 三角_正切
+from .三角_正弦 import 三角_正弦 as 三角_正弦
+from .保留小数 import 保留小数 as 保留小数
+from .反三角_余弦 import 反三角_余弦 as 反三角_余弦
+from .反三角_正切 import 反三角_正切 as 反三角_正切
+from .反三角_正弦 import 反三角_正弦 as 反三角_正弦
+from .取绝对值 import 取绝对值 as 取绝对值
+from .向上取整 import 向上取整 as 向上取整
+from .向下取整 import 向下取整 as 向下取整
+from .四舍五入 import 四舍五入 as 四舍五入
+from .因数分解_可限定 import 因数分解_可限定 as 因数分解_可限定
+from .坐标_三点是否共线 import 坐标_三点是否共线 as 坐标_三点是否共线
+from .坐标_两向量夹角 import 坐标_两向量夹角 as 坐标_两向量夹角
+from .坐标_两点距离 import 坐标_两点距离 as 坐标_两点距离
+from .坐标_单位向量 import 坐标_单位向量 as 坐标_单位向量
+from .坐标_叉积 import 坐标_叉积 as 坐标_叉积
+from .坐标_向量长度 import 坐标_向量长度 as 坐标_向量长度
+from .坐标_方向角 import 坐标_方向角 as 坐标_方向角
+from .坐标_点是否在线段上 import 坐标_点是否在线段上 as 坐标_点是否在线段上
+from .坐标_点积 import 坐标_点积 as 坐标_点积
+from .归一化_0到1 import 归一化_0到1 as 归一化_0到1
+from .归一化_0到1_反向 import 归一化_0到1_反向 as 归一化_0到1_反向
+from .归一化_任意区间 import 归一化_任意区间 as 归一化_任意区间
+from .归一化_任意区间_反向 import 归一化_任意区间_反向 as 归一化_任意区间_反向
+from .求中位数 import 求中位数 as 求中位数
+from .求余数 import 求余数 as 求余数
+from .求几何平均值 import 求几何平均值 as 求几何平均值
+from .求和 import 求和 as 求和
+from .求对数 import 求对数 as 求对数
+from .求幂 import 求幂 as 求幂
+from .求平均值 import 求平均值 as 求平均值
+from .求平方根 import 求平方根 as 求平方根
+from .求方差 import 求方差 as 求方差
+from .求最大公约数 import 求最大公约数 as 求最大公约数
+from .求最小公倍数 import 求最小公倍数 as 求最小公倍数
+from .求极差 import 求极差 as 求极差
+from .求标准差 import 求标准差 as 求标准差
+from .求次方 import 求次方 as 求次方
+from .求积 import 求积 as 求积
+from .求调和平均值 import 求调和平均值 as 求调和平均值
+from .求阶乘 import 求阶乘 as 求阶乘
+from .线性插值 import 线性插值 as 线性插值
+from .近似相等 import 近似相等 as 近似相等
+from .限制范围 import 限制范围 as 限制范围

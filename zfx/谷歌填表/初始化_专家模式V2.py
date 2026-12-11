@@ -5,50 +5,6 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.webdriver import WebDriver
 
 
-def _整理可选路径(路径, 参数名称, 检查文件=True):
-    """整理一个可选路径，并按需检查文件是否存在。"""
-    if 路径 is None:
-        return None
-    if not isinstance(路径, (str, os.PathLike)):
-        raise TypeError(f"{参数名称}必须是字符串、路径对象或 None")
-
-    完整路径 = os.path.abspath(os.path.expanduser(os.fspath(路径)))
-    if 检查文件 and not os.path.isfile(完整路径):
-        raise FileNotFoundError(f"找不到{参数名称}: {完整路径}")
-    return 完整路径
-
-
-def _整理字符串序列(值, 参数名称):
-    """把单个字符串、列表、元组或空值整理为字符串列表。"""
-    if 值 is None:
-        return []
-    if isinstance(值, str):
-        return [值]
-    if isinstance(值, (list, tuple)) and all(isinstance(项目, str) for 项目 in 值):
-        return list(值)
-    raise TypeError(f"{参数名称}必须是字符串、字符串列表、字符串元组或 None")
-
-
-def _整理扩展路径(值):
-    """把单个扩展路径、路径列表、路径元组或空值整理为列表。"""
-    if 值 is None:
-        return []
-    if isinstance(值, (str, os.PathLike)):
-        return [值]
-    if isinstance(值, (list, tuple)) and all(isinstance(路径, (str, os.PathLike)) for 路径 in 值):
-        return list(值)
-    raise TypeError("扩展路径必须是路径、路径列表、路径元组或 None")
-
-
-def _检查字典(值, 参数名称):
-    """检查可选字典及其键名类型。"""
-    if 值 is None:
-        return {}
-    if not isinstance(值, dict) or not all(isinstance(键, str) for 键 in 值):
-        raise TypeError(f"{参数名称}必须是键名为字符串的字典或 None")
-    return dict(值)
-
-
 def 初始化_专家模式V2(
     浏览器路径=None,
     驱动器路径=None,
@@ -66,8 +22,9 @@ def 初始化_专家模式V2(
     驱动器工厂=None,
     失败时抛出异常=False,
 ):
-    """以开放底层对象和配置钩子的方式初始化 Chrome。
-
+    """
+    功能说明:
+        启动 Chrome 并取得驱动对象。可以指定浏览器路径、启动参数，以及启动前后要执行的操作。
     前五个参数兼容基础专家模式。高级参数必须使用关键字传递。
 
     配置顺序:
@@ -119,6 +76,47 @@ def 初始化_专家模式V2(
             启动后执行=启动后配置,
         )
     """
+
+    def _整理可选路径(路径, 参数名称, 检查文件=True):
+        """整理一个可选路径，并按需检查文件是否存在。"""
+        if 路径 is None:
+            return None
+        if not isinstance(路径, (str, os.PathLike)):
+            raise TypeError(f"{参数名称}必须是字符串、路径对象或 None")
+
+        完整路径 = os.path.abspath(os.path.expanduser(os.fspath(路径)))
+        if 检查文件 and not os.path.isfile(完整路径):
+            raise FileNotFoundError(f"找不到{参数名称}: {完整路径}")
+        return 完整路径
+
+    def _整理字符串序列(值, 参数名称):
+        """把单个字符串、列表、元组或空值整理为字符串列表。"""
+        if 值 is None:
+            return []
+        if isinstance(值, str):
+            return [值]
+        if isinstance(值, (list, tuple)) and all(isinstance(项目, str) for 项目 in 值):
+            return list(值)
+        raise TypeError(f"{参数名称}必须是字符串、字符串列表、字符串元组或 None")
+
+    def _整理扩展路径(值):
+        """把单个扩展路径、路径列表、路径元组或空值整理为列表。"""
+        if 值 is None:
+            return []
+        if isinstance(值, (str, os.PathLike)):
+            return [值]
+        if isinstance(值, (list, tuple)) and all(isinstance(路径, (str, os.PathLike)) for 路径 in 值):
+            return list(值)
+        raise TypeError("扩展路径必须是路径、路径列表、路径元组或 None")
+
+    def _检查字典(值, 参数名称):
+        """检查可选字典及其键名类型。"""
+        if 值 is None:
+            return {}
+        if not isinstance(值, dict) or not all(isinstance(键, str) for 键 in 值):
+            raise TypeError(f"{参数名称}必须是键名为字符串的字典或 None")
+        return dict(值)
+
     驱动器对象 = None
     try:
         if not isinstance(保持连接, bool):
@@ -205,91 +203,48 @@ def 初始化_专家模式V2(
 
 
 if __name__ == "__main__":
-    print("===== 示例1：指定本地 Chrome 和 ChromeDriver =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_专家模式V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-)'''
-    )
+    import sys
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：启动参数、实验选项和能力设置 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_专家模式V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    启动参数=["--headless=new", "--disable-gpu", "--incognito"],
-    实验选项={
-        "prefs": {"profile.managed_default_content_settings.images": 2},
-        "excludeSwitches": ["enable-automation"],
-    },
-    能力设置={"goog:loggingPrefs": {"performance": "ALL"}},
-)'''
-    )
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
 
-    print("\n===== 示例3：使用 Selenium Manager 自动寻找浏览器驱动 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_专家模式V2(
-    启动参数=["--headless=new", "--window-size=1280,900"],
-)'''
-    )
+    # 模拟构造器不会启动程序。真实使用时，把这两个路径改为实际的浏览器和驱动文件。
+    会话 = Mock()
+    会话.title = "图书清单"
+    with TemporaryDirectory() as 临时目录:
+        浏览器路径 = str(Path(临时目录) / "chrome.exe")
+        驱动路径 = str(Path(临时目录) / "chromedriver.exe")
+        Path(浏览器路径).touch()
+        Path(驱动路径).touch()
 
-    print("\n===== 示例4：传入自己创建的 Options 和 Service =====")
-    print(
-        r'''from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
+        # 示例1：以默认选项获取会话
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            print(初始化_专家模式V2(浏览器路径, 驱动路径) is 会话)
 
-选项 = Options()
-选项.page_load_strategy = "eager"
-选项.enable_bidi = True
+        # 示例2：配置无头模式
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话) as 构造:
+            初始化_专家模式V2(浏览器路径, 驱动路径, 启动参数=["--headless"])
+            print(构造.call_args.kwargs["options"].arguments)
 
-服务 = Service(
-    executable_path=r"D:\ChromeDriver\chromedriver.exe",
-    log_output=r"D:\日志\chromedriver.log",
-)
+        # 示例3：传入空的启动参数
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            print(初始化_专家模式V2(浏览器路径, 驱动路径, 启动参数=[], 实验选项={"prefs": {"intl.accept_languages": "zh-CN"}}) is 会话)
 
-驱动器对象 = zfx.谷歌填表.初始化_专家模式V2(
-    浏览器选项=选项,
-    服务对象=服务,
-)'''
-    )
+        # 示例4：参数类型不符合要求
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            print(初始化_专家模式V2(浏览器路径, 驱动路径, 启动参数=123))
 
-    print("\n===== 示例5：加载扩展并配置 ChromeDriver 服务 =====")
-    print(
-        r'''驱动器对象 = zfx.谷歌填表.初始化_专家模式V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    扩展路径=[r"D:\插件\插件1.crx", r"D:\插件\插件2.crx"],
-    服务设置={
-        "port": 0,
-        "service_args": ["--verbose"],
-        "log_output": r"D:\日志\chromedriver.log",
-    },
-)'''
-    )
+        # 示例5：浏览器构造失败
+        with patch.object(sys.modules[__name__], "WebDriver", side_effect=RuntimeError("模拟启动失败")):
+            print(初始化_专家模式V2(浏览器路径, 驱动路径))
 
-    print("\n===== 示例6：配置钩子、启动后处理和自定义驱动工厂 =====")
-    print(
-        r'''from selenium.webdriver.chrome.webdriver import WebDriver
-
-def 最终配置(选项):
-    选项.page_load_strategy = "eager"
-    选项.enable_bidi = True
-    选项.timeouts = {"pageLoad": 30000, "script": 30000}
-
-def 启动后配置(驱动器):
-    驱动器.set_window_size(1280, 900)
-
-def 创建驱动器(**参数):
-    print("即将创建自定义驱动器")
-    return WebDriver(**参数)
-
-驱动器对象 = zfx.谷歌填表.初始化_专家模式V2(
-    浏览器路径=r"D:\Chrome\chrome.exe",
-    驱动器路径=r"D:\ChromeDriver\chromedriver.exe",
-    配置选项=最终配置,
-    启动后执行=启动后配置,
-    驱动器工厂=创建驱动器,
-    失败时抛出异常=True,
-)'''
-    )
+        # 示例6：启动模拟会话，检查页面并释放对象
+        with patch.object(sys.modules[__name__], "WebDriver", return_value=会话):
+            页面 = 初始化_专家模式V2(浏览器路径, 驱动路径, 启动参数=["--headless", "--window-size=1024,768"])
+            if 页面:
+                try:
+                    页面.get("https://example.org/books")
+                    print("栏目", 页面.title)
+                finally:
+                    页面.quit()

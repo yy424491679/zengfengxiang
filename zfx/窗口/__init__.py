@@ -15,5 +15,59 @@
 循环执行成功后返回任务编号，可传给同一窗口的停止循环执行。
 """
 
-from . import 子窗口
-from . import 父窗口
+from importlib import import_module as _导入模块
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
+# 编辑器查看源码时也能识别分类；运行时按下方规则加载。
+if _TYPE_CHECKING:
+    from . import 下拉框 as 下拉框
+    from . import 信息框 as 信息框
+    from . import 分组框 as 分组框
+    from . import 列表框 as 列表框
+    from . import 单选框 as 单选框
+    from . import 复选框 as 复选框
+    from . import 多行文本框 as 多行文本框
+    from . import 按钮 as 按钮
+    from . import 控件 as 控件
+    from . import 文件 as 文件
+    from . import 标签 as 标签
+    from . import 目录 as 目录
+    from . import 表格 as 表格
+    from . import 输入框 as 输入框
+    from . import 进度条 as 进度条
+
+from . import 子窗口 as 子窗口
+from . import 父窗口 as 父窗口
+
+# 原有的通配导入只包含这两个窗口分类。
+__all__ = ["子窗口", "父窗口"]
+
+_控件分类 = (
+    "下拉框",
+    "信息框",
+    "分组框",
+    "列表框",
+    "单选框",
+    "复选框",
+    "多行文本框",
+    "按钮",
+    "控件",
+    "文件",
+    "标签",
+    "目录",
+    "表格",
+    "输入框",
+    "进度条",
+)
+
+
+def __getattr__(名称):
+    if 名称 not in _控件分类:
+        raise AttributeError(f"模块 {__name__!r} 没有属性 {名称!r}")
+    分类 = _导入模块("." + 名称, __name__)
+    globals()[名称] = 分类
+    return 分类
+
+
+def __dir__():
+    return sorted(set(globals()) | set(_控件分类))

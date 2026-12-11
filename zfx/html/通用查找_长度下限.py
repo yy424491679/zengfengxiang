@@ -3,14 +3,15 @@ from bs4 import BeautifulSoup
 
 def 通用查找_长度下限(html文本, 标签名, 属性类型, 属性值, 长度下限=None):
     """
-    从给定的HTML文本中，根据标签名和属性类型及属性值查找元素，并返回符合长度下限的元素列表。
+    功能说明:
+        从给定的HTML文本中，根据标签名和属性类型及属性值查找元素，并返回符合长度下限的元素列表。
 
     参数:
         html文本 (str): HTML 文本
         标签名 (str): 要查找的标签名
         属性类型 (str): 要查找的属性类型（例如，class、id、src、href、alt、title、name、type 和 placeholder）
         属性值 (str): 要查找的属性值
-        长度下限 (int, optional): 文本长度的下限（长度低于多少的不要），默认为 None 表示不限制长度
+        长度下限 (int，可选): 文本长度的下限（长度低于多少的不要），默认为 None 表示不限制长度
 
     返回:
         list: 包含符合条件的元素的列表
@@ -31,3 +32,25 @@ def 通用查找_长度下限(html文本, 标签名, 属性类型, 属性值, �
         return 元素列表
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    # 示例1：找到匹配项
+    print(通用查找_长度下限("<article class=\"entry hot\" data-kind=\"news\">通知</article>", "article", "class", "entry", 长度下限=2))
+
+    # 示例2：没有匹配的属性
+    print(通用查找_长度下限("<article class=\"ad\">广告</article>", "article", "class", "entry", 长度下限=2))
+
+    # 示例3：标签为空
+    print(通用查找_长度下限("", "article", "class", "entry", 长度下限=2))
+
+    # 示例4：包含多个候选项
+    print(通用查找_长度下限("<article class=\"entry hot\" data-kind=\"news\">通知</article><article class=\"entry\">完整报告标题</article>", "article", "class", "entry", 长度下限=2))
+
+    # 示例5：输入不是网页
+    print(通用查找_长度下限(None, "article", "class", "entry", 长度下限=2))
+
+    # 示例6：建立新闻摘要清单
+    网页 = "<article class=\"entry hot\" data-kind=\"news\">通知</article><article class=\"entry hot\" data-kind=\"news\">更新</article>"
+    新闻 = 通用查找_长度下限(网页, "article", "class", "entry", 长度下限=2)
+    print([项.get_text(strip=True) for 项 in 新闻])

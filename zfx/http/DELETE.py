@@ -15,7 +15,8 @@ def DELETE(
     proxies: Optional[Dict[str, str]] = None,
 ) -> Optional[requests.Response]:
     """
-    发送 HTTP DELETE 请求并返回响应对象（requests.Response）。
+    功能说明:
+        发送 HTTP DELETE 请求并返回响应对象（requests.Response）。
 
     本函数用于删除服务器端资源，设计目标与 GET / POST 保持一致：
         - 成功返回 requests.Response
@@ -56,3 +57,40 @@ def DELETE(
         return 响应
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.delete", return_value=响应):
+        结果 = DELETE(网址)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.delete", return_value=响应) as 请求:
+        DELETE(网址, headers={"If-Match": "v1"})
+        print(请求.call_args)
+
+    # 示例3：空网址的返回值
+    print(DELETE(""))
+
+    # 示例4：连接中断
+    with patch("requests.delete", side_effect=TimeoutError("读取超时")):
+        print(DELETE(网址))
+
+    # 示例5：检查服务端的失败响应
+    错误响应 = Mock(status_code=503, text="维护中")
+    错误响应.raise_for_status.side_effect = RuntimeError("服务暂停")
+    with patch("requests.delete", return_value=错误响应):
+        结果 = DELETE(网址)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.delete", return_value=响应):
+        结果 = DELETE(网址, headers={"If-Match": "v1"})
+        print("移除成功" if getattr(结果, "status_code", 0) in (200, 204) else "保留记录")

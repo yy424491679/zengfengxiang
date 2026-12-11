@@ -17,9 +17,10 @@ README路径 = 当前目录 / "README.md"
 
 setup(
     name="zfx",
-    version="2.0.155",
+    version="2.0.156",
     python_requires=">=3.10",
     packages=find_packages(),
+    package_data={"zfx": ["__init__.pyi", "py.typed"], "zfx.窗口": ["__init__.pyi"]},
     include_package_data=False,
     extras_require={"playwright": ["playwright"]},
     author="zengfengxiang",

@@ -14,7 +14,8 @@ def 精准_键_删除(
     递归向下: bool = True,
     删除所有出现: bool = True,
 ) -> Union[Dict[str, Any], List[Any]]:
-    """在指定父路径下删除指定键（默认递归向下，删除所有出现的该键）。
+    """功能说明:
+        在指定父路径下删除指定键（默认递归向下，删除所有出现的该键）。
 
     设计要点
     - **父路径只限定“起点”**：从该路径命中的节点向下遍历。
@@ -45,6 +46,78 @@ def 精准_键_删除(
         结果 = 精准_键_删除(数据, "data", "meta")
         # 结果中所有 "meta" 键都被移除
     """
+
+    def _按路径取节点们(root: Any, 路径: str) -> List[Any]:
+        """根据自定义路径语法，返回一组“起点节点”。"""
+        if not 路径 or 路径 == "$":
+            return [root]
+        段们 = 路径.split(".")
+        当前层: List[Any] = [root]
+        for 段 in 段们:
+            m = _SEG_RE.match(段.strip())
+            if not m:
+                return []
+            名, 索引 = m.group("name"), m.group("idx")
+
+            下一层: List[Any] = []
+            for 节点 in 当前层:
+                if isinstance(节点, dict):
+                    值们 = list(节点.values()) if 名 == "*" else [节点.get(名)]
+                    for v in 值们:
+                        _推进一层(v, 索引, 下一层)
+                elif isinstance(节点, list):
+                    if 名 == "*":
+                        for el in 节点:
+                            _推进一层(el, 索引, 下一层)
+                    else:
+                        for el in 节点:
+                            if isinstance(el, dict):
+                                _推进一层(el.get(名), 索引, 下一层)
+            当前层 = [x for x in 下一层 if x is not None]
+            if not 当前层:
+                return []
+        return 当前层
+
+    def _推进一层(值: Any, 索引: Optional[str], 收集: List[Any]) -> None:
+        """处理 [idx]/[*] 选择器，推进到下一层。"""
+        if 索引 is None:
+            收集.append(值)
+            return
+        if not isinstance(值, list):
+            return
+        if 索引 == "*":
+            收集.extend(值)
+            return
+        i = int(索引)
+        if 0 <= i < len(值):
+            收集.append(值[i])
+
+    def _递归删除键(节点: Any, 目标键: str, 删除所有出现: bool) -> bool:
+        """深度优先：在节点下递归删除 目标键。
+        返回值：是否在本起点下至少删除过一次（用于 删除所有出现=False 时早停）。
+        """
+        已删 = False
+        if isinstance(节点, dict):
+            if 目标键 in 节点:
+                del 节点[目标键]
+                已删 = True
+                if not 删除所有出现:
+                    return True  # 删一次就结束（针对当前起点）
+            # 继续向下
+            for k in list(节点.keys()):
+                子 = 节点.get(k)
+                if _递归删除键(子, 目标键, 删除所有出现):
+                    已删 = True
+                    if not 删除所有出现:
+                        return True
+        elif isinstance(节点, list):
+            for el in 节点:
+                if _递归删除键(el, 目标键, 删除所有出现):
+                    已删 = True
+                    if not 删除所有出现:
+                        return True
+        return 已删
+
     try:
         # 1) 统一成 Python 对象
         if isinstance(数据对象, (str, bytes, bytearray)):
@@ -68,75 +141,24 @@ def 精准_键_删除(
 
 # ----------------- 内部工具函数 -----------------
 
-def _按路径取节点们(root: Any, 路径: str) -> List[Any]:
-    """根据自定义路径语法，返回一组“起点节点”。"""
-    if not 路径 or 路径 == "$":
-        return [root]
-    段们 = 路径.split(".")
-    当前层: List[Any] = [root]
-    for 段 in 段们:
-        m = _SEG_RE.match(段.strip())
-        if not m:
-            return []
-        名, 索引 = m.group("name"), m.group("idx")
 
-        下一层: List[Any] = []
-        for 节点 in 当前层:
-            if isinstance(节点, dict):
-                值们 = list(节点.values()) if 名 == "*" else [节点.get(名)]
-                for v in 值们:
-                    _推进一层(v, 索引, 下一层)
-            elif isinstance(节点, list):
-                if 名 == "*":
-                    for el in 节点:
-                        _推进一层(el, 索引, 下一层)
-                else:
-                    for el in 节点:
-                        if isinstance(el, dict):
-                            _推进一层(el.get(名), 索引, 下一层)
-        当前层 = [x for x in 下一层 if x is not None]
-        if not 当前层:
-            return []
-    return 当前层
+if __name__ == "__main__":
+    print("示例1 · 单条记录")
+    print(精准_键_删除({"记录": {"状态": "待办"}}, "记录", "状态"))
 
+    print("示例2 · 嵌套列表和子记录")
+    print(精准_键_删除({"记录": [{"状态": "待办"}, {"子项": {"状态": "待办"}}]}, "记录", "状态"))
 
-def _推进一层(值: Any, 索引: Optional[str], 收集: List[Any]) -> None:
-    """处理 [idx]/[*] 选择器，推进到下一层。"""
-    if 索引 is None:
-        收集.append(值)
-        return
-    if not isinstance(值, list):
-        return
-    if 索引 == "*":
-        收集.extend(值)
-        return
-    i = int(索引)
-    if 0 <= i < len(值):
-        收集.append(值[i])
+    print("示例3 · 空对象")
+    print(精准_键_删除({}, "记录", "状态"))
 
+    print("示例4 · 找不到目标")
+    print(精准_键_删除({"记录": {"状态": "待办"}}, "记录", "不存在"))
 
-def _递归删除键(节点: Any, 目标键: str, 删除所有出现: bool) -> bool:
-    """深度优先：在节点下递归删除 目标键。
-    返回值：是否在本起点下至少删除过一次（用于 删除所有出现=False 时早停）。
-    """
-    已删 = False
-    if isinstance(节点, dict):
-        if 目标键 in 节点:
-            del 节点[目标键]
-            已删 = True
-            if not 删除所有出现:
-                return True  # 删一次就结束（针对当前起点）
-        # 继续向下
-        for k in list(节点.keys()):
-            子 = 节点.get(k)
-            if _递归删除键(子, 目标键, 删除所有出现):
-                已删 = True
-                if not 删除所有出现:
-                    return True
-    elif isinstance(节点, list):
-        for el in 节点:
-            if _递归删除键(el, 目标键, 删除所有出现):
-                已删 = True
-                if not 删除所有出现:
-                    return True
-    return 已删
+    print("示例5 · 损坏的 JSON")
+    print(精准_键_删除('{"损坏"', "记录", "状态"))
+
+    print("示例6 · 应用场景：移除工作表中的旧状态字段")
+    工作表 = {"记录": [{"号": "A", "状态": "待办"}, {"号": "B", "处理": {"状态": "完成"}}]}
+    检查结果 = 精准_键_删除(工作表, "记录", "状态")
+    print("工单总数", len(工作表["记录"]), "处理结果", 检查结果)

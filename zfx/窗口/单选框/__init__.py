@@ -1,16 +1,16 @@
-from .取值 import 取值
-from .取文字 import 取文字
-from .取是否禁用 import 取是否禁用
-from .取是否选中 import 取是否选中
-from .取状态 import 取状态
-from .取选中值 import 取选中值
-from .启用 import 启用
-from .添加 import 添加
-from .添加多个 import 添加多个
-from .清空选中 import 清空选中
-from .禁用 import 禁用
-from .绑定点击事件 import 绑定点击事件
-from .设置值 import 设置值
-from .设置文字 import 设置文字
-from .设置选中值 import 设置选中值
-from .选中 import 选中
+from .取值 import 取值 as 取值
+from .取文字 import 取文字 as 取文字
+from .取是否禁用 import 取是否禁用 as 取是否禁用
+from .取是否选中 import 取是否选中 as 取是否选中
+from .取状态 import 取状态 as 取状态
+from .取选中值 import 取选中值 as 取选中值
+from .启用 import 启用 as 启用
+from .添加 import 添加 as 添加
+from .添加多个 import 添加多个 as 添加多个
+from .清空选中 import 清空选中 as 清空选中
+from .禁用 import 禁用 as 禁用
+from .绑定点击事件 import 绑定点击事件 as 绑定点击事件
+from .设置值 import 设置值 as 设置值
+from .设置文字 import 设置文字 as 设置文字
+from .设置选中值 import 设置选中值 as 设置选中值
+from .选中 import 选中 as 选中

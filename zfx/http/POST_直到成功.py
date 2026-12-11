@@ -20,7 +20,8 @@ def POST_直到成功(
     最大尝试次数: Optional[int] = None,
 ) -> Optional[requests.Response]:
     """
-    发送 HTTP POST 请求并返回响应对象（requests.Response），支持失败自动重试。
+    功能说明:
+        发送 HTTP POST 请求并返回响应对象（requests.Response），支持失败自动重试。
 
     本函数面向“工具库 / 爬虫 / 自动化”场景设计，强调稳定与可控：
         - 成功返回 requests.Response
@@ -104,3 +105,39 @@ def POST_直到成功(
             return None
 
         time.sleep(重试间隔秒)
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.post", return_value=响应):
+        结果 = POST_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.post", return_value=响应) as 请求:
+        POST_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2, json={"title": "春日"})
+        print(请求.call_args)
+
+    # 示例3：空网址的返回值
+    print(POST_直到成功("", 重试间隔秒=0, 最大尝试次数=2))
+
+    # 示例4：连接中断
+    with patch("requests.post", side_effect=TimeoutError("读取超时")):
+        print(POST_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2))
+
+    # 示例5：首次失败后再次请求
+    with patch("requests.post", side_effect=[TimeoutError("第一次超时"), 响应]):
+        结果 = POST_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.post", return_value=响应):
+        结果 = POST_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2, json={"title": "春日"})
+        if getattr(结果, "status_code", None) == 200:
+            print("、".join(结果.json()["books"]))

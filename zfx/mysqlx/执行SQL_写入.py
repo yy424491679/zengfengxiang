@@ -10,9 +10,11 @@ def 执行SQL_写入(
     *,
     失败回滚: bool = True,
 ) -> bool:
-    """执行写入类 SQL（UPDATE/INSERT/DELETE/TRUNCATE 等）。
-
+    """
     功能说明:
+        执行写入类 SQL（UPDATE/INSERT/DELETE/TRUNCATE 等）。
+
+    使用说明：
         - 执行写入类 SQL；
         - 成功 commit 并返回 True；
         - 失败可选 rollback 并返回 False；
@@ -49,3 +51,35 @@ def 执行SQL_写入(
             except Exception:
                 pass
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.rowcount = 1
+
+    # 示例1：向模拟数据库提交一次操作
+    print(执行SQL_写入(连接, "UPDATE books SET copies=%s WHERE id=%s", [2, 17]))
+
+    # 示例2：查看实际的 SQL 与参数
+    执行SQL_写入(连接, "UPDATE books SET copies=%s WHERE id=%s", [2, 17])
+    print(游标.execute.call_args)
+
+    # 示例3：空表名、字段、条件或 SQL
+    print(执行SQL_写入(连接, ""))
+
+    # 示例4：数据库拒绝操作
+    游标.execute.side_effect = PermissionError("模拟拒绝写入")
+    print(执行SQL_写入(连接, "UPDATE books SET copies=%s WHERE id=%s", [2, 17]))
+
+    # 示例5：调用时连接已经断开
+    print(执行SQL_写入(None, "UPDATE books SET copies=%s WHERE id=%s", [2, 17]))
+
+    # 示例6：为应用记录提交结果与事务状态
+    游标.execute.side_effect = None
+    连接.reset_mock()
+    已完成 = 执行SQL_写入(连接, "UPDATE books SET copies=%s WHERE id=%s", [2, 17])
+    print({"结果": "库存已同步" if 已完成 else "待复查", "已提交": 连接.commit.called})

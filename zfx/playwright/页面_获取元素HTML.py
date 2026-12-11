@@ -1,6 +1,6 @@
 def 页面_获取元素HTML(页面, 选择器: str, 等待可见: bool = True, 超时毫秒: int = 30000):
     """
-    功能：
+    功能说明:
         获取指定元素的 innerHTML（元素内部的原始 HTML 字符串）。
         默认先等待该元素可见，再调用 Playwright 的 page.inner_html() 获取内容。
 
@@ -43,3 +43,38 @@ def 页面_获取元素HTML(页面, 选择器: str, 等待可见: bool = True, �
     except Exception as e:
         print(f"获取元素HTML失败：selector={选择器}，错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+    页面.inner_html.return_value = "<b>春日</b>"
+
+    # 示例1：读取一个模拟页面
+    print(页面_获取元素HTML(页面, ".book"))
+
+    # 示例2：更换选择器或读取选项
+    print(页面_获取元素HTML(页面, "#overview", 等待可见=False))
+
+    # 示例3：空内容或无匹配节点
+    页面.inner_html.return_value = ""
+    print(页面_获取元素HTML(页面, ".book", 超时毫秒=40))
+
+    # 示例4：无页面对象
+    print(页面_获取元素HTML(None, ".book"))
+
+    # 示例5：页面关闭导致操作失败
+    页面.inner_html.side_effect = RuntimeError("页面已关闭")
+    print(页面_获取元素HTML(页面, ".book"))
+
+    # 示例6：整理书目页的读取结果
+    页面.inner_html.side_effect = None
+    页面.inner_html.return_value = "<b>春日</b>"
+    结果 = 页面_获取元素HTML(页面, ".book")
+    from html.parser import HTMLParser
+    解析器 = HTMLParser()
+    if 结果:
+        解析器.feed(结果)
+        print("已读取商品说明", 结果)

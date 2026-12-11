@@ -3,7 +3,8 @@ from typing import Literal, Union
 
 
 def 毫秒时间戳转北京时间(毫秒时间戳: Union[int, str]) -> Union[str, Literal[False]]:
-    """将 Unix 毫秒时间戳转换为固定 UTC+8 的北京时间，精确到秒。
+    """功能说明:
+        将 Unix 毫秒时间戳转换为固定 UTC+8 的北京时间，精确到秒。
 
     参数
         毫秒时间戳：整数毫秒数或其十进制字符串，支持负数和首尾空白。
@@ -27,3 +28,26 @@ def 毫秒时间戳转北京时间(毫秒时间戳: Union[int, str]) -> Union[st
         return 日期时间.replace(tzinfo=None).isoformat(sep=" ", timespec="seconds")
     except (ValueError, OverflowError):
         return False
+
+
+if __name__ == "__main__":
+    print("示例1 · 接口中的毫秒时间戳")
+    print(毫秒时间戳转北京时间(1704067200123))
+
+    print("示例2 · 字符串形式的毫秒数")
+    print(毫秒时间戳转北京时间("1704067200999"))
+
+    print("示例3 · Unix 纪元起点")
+    print(毫秒时间戳转北京时间(0))
+
+    print("示例4 · 早于纪元一毫秒")
+    print(毫秒时间戳转北京时间(-1))
+
+    print("示例5 · 损坏的时间字段")
+    print(毫秒时间戳转北京时间("不是时间戳"))
+
+    print("示例6 · 应用场景：给多条订单添加北京时间")
+    订单列表 = [{"号": "A", "创建毫秒": 1704067200123}, {"号": "B", "创建毫秒": "缺失"}]
+    for 订单 in 订单列表:
+        创建时间 = 毫秒时间戳转北京时间(订单["创建毫秒"])
+        print(订单["号"], 创建时间 if 创建时间 is not False else "时间待核对")

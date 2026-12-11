@@ -3,10 +3,11 @@ from bs4 import BeautifulSoup
 
 def 提取所有a标签(html文本):
     """
-    从给定的HTML文本中提取所有的<a>标签，并返回包含这些标签的列表。
+    功能说明:
+        从给定的HTML文本中提取所有的<a>标签，并返回包含这些标签的列表。
 
     参数:
-        html_text (str): HTML 文本
+        html文本 (str): HTML 文本
 
     返回:
         list: 包含所有<a>标签的列表
@@ -17,3 +18,26 @@ def 提取所有a标签(html文本):
         return a_tags
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    # 示例1：提取一段标签
+    print(提取所有a标签("<a>公告</a>"))
+
+    # 示例2：按出现顺序读取文本
+    print([项.get_text() for 项 in 提取所有a标签("<a>通知</a><a>活动</a>")])
+
+    # 示例3：只有其他标签时返回空列表
+    print(提取所有a标签("<footer>版权信息</footer>"))
+
+    # 示例4：空文档
+    print(提取所有a标签(""))
+
+    # 示例5：无法解析的输入
+    print(提取所有a标签(None))
+
+    # 示例6：从列表页整理带编号的条目
+    网页 = '<a data-id="17">春季课程</a><a data-id="29">秋季课程</a>'
+    条目 = 提取所有a标签(网页)
+    目录 = {项["data-id"]: 项.get_text(strip=True) for 项 in 条目 if 项.has_attr("data-id")}
+    print(目录)

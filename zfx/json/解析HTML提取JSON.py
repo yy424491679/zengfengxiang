@@ -9,7 +9,8 @@ def 解析HTML提取JSON(
         只搜_script: bool = True,
         返回原始片段: bool = False,
 ) -> List[Union[Any, Tuple[Any, str]]]:
-    """从网页源码中依出现顺序解析 JSON 对象和数组。
+    """功能说明:
+        从网页源码中依出现顺序解析 JSON 对象和数组。
 
     参数
         文本：网页源码或含 JSON 的文本。
@@ -129,3 +130,26 @@ def 解析HTML提取JSON(
     except Exception:
         # 任何异常都返回空列表，确保不抛错
         return []
+
+
+if __name__ == "__main__":
+    print("示例1 · 脚本对象")
+    print(解析HTML提取JSON('<script>{"编号": 1}</script>'))
+
+    print("示例2 · 脚本数组")
+    print(解析HTML提取JSON('<script>[1, 2]</script>'))
+
+    print("示例3 · 空对象")
+    print(解析HTML提取JSON('<script>{}</script>'))
+
+    print("示例4 · 从页面正文读取")
+    print(解析HTML提取JSON('<p>{ "编号": 2 }</p>', 只搜_script=False))
+
+    print("示例5 · 不符合 JSON 语法")
+    print(解析HTML提取JSON("<script>{'错误': 1}</script>"))
+
+    print("示例6 · 应用场景：从页面数据提取商品编号")
+    网页 = '<script>const a = {"商品号": 12}; const b = {"商品号": 15};</script>'
+    for 对象 in 解析HTML提取JSON(网页):
+        if isinstance(对象, dict) and "商品号" in 对象:
+            print("商品号", 对象["商品号"])

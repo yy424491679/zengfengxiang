@@ -10,8 +10,8 @@ def 输入文本(
     回车确认: bool = False
 ) -> bool:
     """
-    向指定网页元素输入文本内容，并可选择在输入完成后自动发送回车键。
-
+    功能说明:
+        向指定网页元素输入文本内容，并可选择在输入完成后自动发送回车键。
     本函数用于向输入框、搜索框、登录框等可编辑元素写入文本内容，
     底层通过 Selenium 的 `send_keys` 方法实现。
 
@@ -61,3 +61,33 @@ def 输入文本(
 
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 驱动和元素都是模拟对象，不会打开浏览器。
+    驱动 = Mock()
+    元素 = Mock()
+
+    # 示例1：操作模拟页面或元素
+    print(输入文本(元素, "图书"))
+
+    # 示例2：指定另一个目标或操作方式
+    print(输入文本(元素, 17, 回车确认=True))
+
+    # 示例3：边界参数或默认行为
+    print(输入文本(元素, ""))
+
+    # 示例4：缺少页面或元素
+    print(输入文本(None, "图书"))
+
+    # 示例5：模拟驱动已断开
+    元素.send_keys.side_effect = RuntimeError("模拟驱动断开")
+    print(输入文本(元素, "图书"))
+
+    # 示例6：根据操作结果更新任务记录
+    元素.send_keys.side_effect = None
+    元素.reset_mock()
+    if 输入文本(元素, "春日", 回车确认=True):
+        print("输入框收到的按键", 元素.send_keys.call_args_list)

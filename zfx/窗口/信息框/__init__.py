@@ -1,9 +1,9 @@
-from .提示 import 提示
-from .确认 import 确认
-from .警告 import 警告
-from .询问是或否 import 询问是或否
-from .询问重试或取消 import 询问重试或取消
-from .输入小数 import 输入小数
-from .输入整数 import 输入整数
-from .输入文本 import 输入文本
-from .错误 import 错误
+from .提示 import 提示 as 提示
+from .确认 import 确认 as 确认
+from .警告 import 警告 as 警告
+from .询问是或否 import 询问是或否 as 询问是或否
+from .询问重试或取消 import 询问重试或取消 as 询问重试或取消
+from .输入小数 import 输入小数 as 输入小数
+from .输入整数 import 输入整数 as 输入整数
+from .输入文本 import 输入文本 as 输入文本
+from .错误 import 错误 as 错误

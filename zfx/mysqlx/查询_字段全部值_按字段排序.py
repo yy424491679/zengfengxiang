@@ -11,9 +11,11 @@ def 查询_字段全部值_按字段排序(
     排序字段: str,
     是否倒序: bool = False,
 ) -> List[Any]:
-    """按照指定字段排序，查询 MySQL 表中目标字段的全部值。
-
+    """
     功能说明:
+        按照指定字段排序，查询 MySQL 表中目标字段的全部值。
+
+    使用说明：
         - 返回目标字段的全部值，并按照指定字段排序；
         - 默认按照排序字段升序排列（ASC）；
         - 是否倒序=True 时，按照排序字段降序排列（DESC）；
@@ -58,3 +60,36 @@ def 查询_字段全部值_按字段排序(
 
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.fetchall.return_value = [("春日",), ("夏夜",)]
+
+    # 示例1：读取图书馆样例数据
+    print(查询_字段全部值_按字段排序(连接, "books", "title", "copies", 是否倒序=True))
+
+    # 示例2：查看表、字段和筛选参数
+    查询_字段全部值_按字段排序(连接, "books", "title", "copies", 是否倒序=True)
+    print(游标.execute.call_args)
+
+    # 示例3：数据库中没有匹配记录
+    游标.fetchall.return_value = []
+    print(查询_字段全部值_按字段排序(连接, "books", "title", "copies", 是否倒序=True))
+
+    # 示例4：不合法的表名或空 SQL
+    print(查询_字段全部值_按字段排序(连接, "表 名", "title", "copies", 是否倒序=True))
+
+    # 示例5：数据库断线时的返回值
+    游标.execute.side_effect = ConnectionError("模拟数据库断线")
+    print(查询_字段全部值_按字段排序(连接, "books", "title", "copies", 是否倒序=True))
+
+    # 示例6：利用查询结果整理图书信息
+    游标.execute.side_effect = None
+    游标.fetchall.return_value = [("春日",), ("夏夜",)]
+    结果 = 查询_字段全部值_按字段排序(连接, "books", "title", "copies", 是否倒序=True)
+    print("库存最多的书", 结果[0] if 结果 else "无库存")

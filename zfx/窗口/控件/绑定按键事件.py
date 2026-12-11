@@ -3,6 +3,14 @@ from __future__ import annotations
 from typing import Any, Callable
 
 
+if __package__:
+    from ._执行回调 import _执行回调
+    from ._整理按键名称 import _整理按键名称
+else:
+    from _执行回调 import _执行回调
+    from _整理按键名称 import _整理按键名称
+
+
 def 绑定按键事件(控件对象: Any, 按键名称: str, 回调函数: Callable[..., Any]) -> bool:
     """
     功能说明:
@@ -27,22 +35,6 @@ def 绑定按键事件(控件对象: Any, 按键名称: str, 回调函数: Calla
         return True
     except Exception:
         return False
-
-
-def _整理按键名称(按键名称: str) -> str:
-    文本 = str(按键名称).strip()
-    if 文本.startswith("<") and 文本.endswith(">"):
-        return 文本
-    if len(文本) == 1:
-        return f"<KeyPress-{文本}>"
-    return f"<{文本}>"
-
-
-def _执行回调(回调函数: Callable[..., Any], 事件: Any) -> None:
-    try:
-        回调函数(事件)
-    except TypeError:
-        回调函数()
 
 
 if __name__ == "__main__":

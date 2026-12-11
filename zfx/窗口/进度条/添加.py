@@ -4,6 +4,12 @@ from typing import Any, Optional
 import tkinter.ttk as ttk
 
 
+if __package__:
+    from ._整理模式 import _整理模式
+else:
+    from _整理模式 import _整理模式
+
+
 def 添加(
     父容器: Any,
     *,
@@ -57,15 +63,6 @@ def 添加(
         return 进度条对象
     except Exception:
         return None
-
-
-def _整理模式(模式: Any) -> Optional[str]:
-    文本 = str(模式).strip()
-    if 文本 in {"确定", "determinate", ""}:
-        return "determinate"
-    if 文本 in {"循环", "indeterminate"}:
-        return "indeterminate"
-    return None
 
 
 if __name__ == "__main__":

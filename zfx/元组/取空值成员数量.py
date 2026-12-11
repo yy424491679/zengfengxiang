@@ -1,14 +1,6 @@
 ﻿from typing import Any, Tuple
 
 
-def _是否空值(值: Any) -> bool:
-    if 值 is None:
-        return True
-    if isinstance(值, (str, bytes, tuple, list, dict, set)) and len(值) == 0:
-        return True
-    return False
-
-
 def 取空值成员数量(元组数据: Tuple[Any, ...]):
     """返回元组中的空值成员数量。
 
@@ -26,6 +18,14 @@ def 取空值成员数量(元组数据: Tuple[Any, ...]):
     返回值
         成功时返回数量；失败时返回 ``None``。
     """
+
+    def _是否空值(值: Any) -> bool:
+        if 值 is None:
+            return True
+        if isinstance(值, (str, bytes, tuple, list, dict, set)) and len(值) == 0:
+            return True
+        return False
+
     try:
         if not isinstance(元组数据, tuple):
             return None
@@ -58,6 +58,5 @@ if __name__ == "__main__":
     print("\n===== 示例6：应用场景-统计待补全字段数量 =====")
     表单数据 = ("张三", "13800000001", "", None, "北京")
     print("结果:", 取空值成员数量(表单数据))
-
 
 

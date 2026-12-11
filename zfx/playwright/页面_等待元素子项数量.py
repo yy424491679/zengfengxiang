@@ -1,7 +1,7 @@
 def 页面_等待元素子项数量(页面, 容器选择器: str, 子项选择器: str, 最小数量: int,
                      超时毫秒: int = 30000, 轮询间隔秒: float = 0.2):
     """
-    功能：
+    功能说明:
         轮询检查某容器下子项元素的数量，直到达到“最小数量”或超时。
         适合数据列表/瀑布流/搜索结果等需要“足量渲染”后再解析的场景。
 
@@ -50,3 +50,37 @@ def 页面_等待元素子项数量(页面, 容器选择器: str, 子项选择�
     except Exception as e:
         print(f"等待子项数量失败：容器={容器选择器}，子项={子项选择器}，错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+
+    # 示例1：列表一次出现两行
+    页面.query_selector_all.return_value = [Mock(), Mock()]
+    print(页面_等待元素子项数量(页面, "#books", "li", 2))
+
+    # 示例2：数量为零也满足零下限
+    页面.query_selector_all.return_value = []
+    print(页面_等待元素子项数量(页面, "#books", "li", 0))
+
+    # 示例3：超时时间为零
+    print(页面_等待元素子项数量(页面, "#books", "li", 1, 超时毫秒=0))
+
+    # 示例4：逐次渲染
+    页面.query_selector_all.side_effect = [[], [Mock()]]
+    print(页面_等待元素子项数量(页面, "#books", "li", 1, 轮询间隔秒=0))
+
+    # 示例5：查询持续报错直至超时
+    页面.query_selector_all.side_effect = RuntimeError("模拟页面关闭")
+    print(页面_等待元素子项数量(页面, "#books", "li", 1, 超时毫秒=5, 轮询间隔秒=0.001))
+
+    # 示例6：等书目加载完毕再读取标题
+    节点 = Mock()
+    节点.inner_text.return_value = "秋日手册"
+    页面.query_selector_all.side_effect = None
+    页面.query_selector_all.return_value = [节点]
+    if 页面_等待元素子项数量(页面, "#books", "li", 1):
+        print([项.inner_text() for 项 in 页面.query_selector_all("#books li")])

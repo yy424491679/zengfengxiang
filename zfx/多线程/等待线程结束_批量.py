@@ -5,7 +5,7 @@ def 等待线程结束_批量(线程列表: List[threading.Thread], 超时时间
     """
     批量等待多个线程执行完毕。
 
-    功能说明：
+    功能说明:
         用于一次性等待多个线程完成，可配合“启动线程_批量()”使用。
         函数按列表顺序逐个等待。未指定超时时间时，会一直等到各线程结束。
 
@@ -31,3 +31,43 @@ def 等待线程结束_批量(线程列表: List[threading.Thread], 超时时间
     for 线程 in 线程列表:
         if isinstance(线程, threading.Thread):
             线程.join(timeout=超时时间)
+
+
+if __name__ == "__main__":
+    from threading import Event, Thread
+
+    完成 = Thread(target=lambda: None)
+    完成.start()
+    完成.join()
+    print("示例1：等待已完成的作业")
+    print(等待线程结束_批量([完成]))
+
+    print("示例2：零秒检查")
+    print(等待线程结束_批量([完成], 0))
+
+    print("示例3：忽略非线程对象")
+    print(等待线程结束_批量([None]))
+
+    print("示例4：模拟尚未完成的任务")
+    闸门 = Event()
+    作业 = Thread(target=闸门.wait, daemon=True)
+    作业.start()
+    try:
+        等待线程结束_批量([作业], 0)
+        print(作业.is_alive())
+    finally:
+        闸门.set()
+        作业.join()
+
+    print("示例5：未启动的线程会报错")
+    try:
+        等待线程结束_批量([Thread()])
+    except RuntimeError as 错误:
+        print(错误)
+
+    print("示例6：应用场景：核对打包清单是否已经生成")
+    清单 = []
+    报告 = Thread(target=清单.append, args=("日报.csv",))
+    报告.start()
+    等待线程结束_批量([报告])
+    print("已生成", 清单)

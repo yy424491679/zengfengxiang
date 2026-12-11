@@ -5,7 +5,7 @@ def 求平均值(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
     """
     计算数值序列的算术平均值。
 
-    功能说明：
+    功能说明:
         - 支持任意可迭代的数值序列，如 list、tuple、set、生成器等。
         - 所有元素将尝试转换为 float；若有元素无法转换，将返回 None。
         - 序列为空时返回 None，不抛出异常。
@@ -34,3 +34,26 @@ def 求平均值(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
 
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 计算一组正数")
+    print(求平均值([2, 4, 8]))
+
+    print("示例2 · 只有一个读数")
+    print(求平均值([5]))
+
+    print("示例3 · 没有样本")
+    print(求平均值([]))
+
+    print("示例4 · 读数中包含零")
+    print(求平均值([0, 6]))
+
+    print("示例5 · 读数列表中混入文字")
+    print(求平均值([2, "无读数"]))
+
+    print("示例6 · 应用场景：按车间统计有效测量值")
+    测量记录 = {"甲车间": [2, None, 8], "乙车间": [4, 8, 16]}
+    for 车间, 读数 in 测量记录.items():
+        有效读数 = [值 for 值 in 读数 if 值 is not None]
+        print(车间, 求平均值(有效读数))

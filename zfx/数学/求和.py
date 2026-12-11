@@ -5,7 +5,7 @@ def 求和(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
     """
     计算数值序列的总和。
 
-    功能说明：
+    功能说明:
         - 支持所有可迭代的数据类型，例如 list、tuple、set、生成器等。
         - 序列中的每个元素将被转换为 float 后再参与求和运算。
         - 若序列为空或有元素无法转换为数值，则返回 None。
@@ -30,3 +30,26 @@ def 求和(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
         return float(sum(数列))
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 计算一组正数")
+    print(求和([2, 4, 8]))
+
+    print("示例2 · 只有一个读数")
+    print(求和([5]))
+
+    print("示例3 · 没有样本")
+    print(求和([]))
+
+    print("示例4 · 读数中包含零")
+    print(求和([0, 6]))
+
+    print("示例5 · 读数列表中混入文字")
+    print(求和([2, "无读数"]))
+
+    print("示例6 · 应用场景：按车间统计有效测量值")
+    测量记录 = {"甲车间": [2, None, 8], "乙车间": [4, 8, 16]}
+    for 车间, 读数 in 测量记录.items():
+        有效读数 = [值 for 值 in 读数 if 值 is not None]
+        print(车间, 求和(有效读数))

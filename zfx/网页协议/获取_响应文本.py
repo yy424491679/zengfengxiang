@@ -1,6 +1,6 @@
 def 获取_响应文本(响应对象):
     """
-    功能：
+    功能说明:
         从服务器响应对象中获取文本内容（response.text）。
         如果响应对象为 None 或出错，则返回空字符串。
 
@@ -40,3 +40,26 @@ def 获取_响应文本(响应对象):
         return 响应对象.text
     except Exception:
         return ''
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：读取响应属性
+    print(获取_响应文本(SimpleNamespace(text="书目")))
+
+    # 示例2：读取另一种返回内容
+    print(获取_响应文本(SimpleNamespace(text="书名\n春日")))
+
+    # 示例3：处理空值
+    print(获取_响应文本(SimpleNamespace(text="")))
+
+    # 示例4：请求没有返回响应
+    print(获取_响应文本(None))
+
+    # 示例5：响应缺少对应属性
+    print(获取_响应文本(object()))
+
+    # 示例6：在业务处理中使用返回值
+    状态 = 获取_响应文本(SimpleNamespace(text="书名\n春日"))
+    print(状态.splitlines()[1:])

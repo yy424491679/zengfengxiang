@@ -3,7 +3,8 @@ import random
 
 def 生成随机ChromeUA():
     """
-    动态生成一个随机的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。
+    功能说明:
+        动态生成一个随机的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。
 
     返回值:
         返回一个随机生成的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。
@@ -41,3 +42,29 @@ def 生成随机ChromeUA():
 
     except Exception:
         return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+
+if __name__ == "__main__":
+    from unittest.mock import patch
+
+    # 示例1：查看一个浏览器标识
+    print(生成随机ChromeUA())
+
+    # 示例2：提取浏览器版本
+    print(生成随机ChromeUA().split("Chrome/")[1].split()[0])
+
+    # 示例3：确认标识中带有系统字段
+    print("Windows NT" in 生成随机ChromeUA())
+
+    # 示例4：随机选择失败时使用内置默认值
+    with patch("random.choice", side_effect=RuntimeError()):
+        print(生成随机ChromeUA())
+
+    # 示例5：用固定随机选择复现兼容性问题
+    with patch("random.choice", side_effect=lambda 候选: 候选[0]):
+        print(生成随机ChromeUA())
+
+    # 示例6：制作两份用于页面兼容测试的请求头
+    for 编号 in (1, 2):
+        请求头 = {"User-Agent": 生成随机ChromeUA(), "Accept-Language": "zh-CN"}
+        print(编号, 请求头)

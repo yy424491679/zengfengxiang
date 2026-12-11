@@ -17,9 +17,11 @@ def 连接数据库(
     读超时秒: int = 30,
     写超时秒: int = 30,
 ) -> Optional[Connection]:
-    """创建 MySQL 连接并返回连接对象（PyMySQL），老版本mysql库计划2026年正式淘汰删除。
-
+    """
     功能说明:
+        创建 MySQL 连接并返回连接对象（PyMySQL），老版本mysql库计划2026年正式淘汰删除。
+
+    使用说明：
         - 建立与 MySQL 数据库的连接；
         - 成功返回连接对象，失败返回 None；
         - 只暴露“连接对象”，游标由后续操作函数内部管理；
@@ -65,3 +67,40 @@ def 连接数据库(
         return 连接对象
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    数据库 = Mock()
+    连接参数 = ("db.example.org", "reader", "示例密码", "library")
+
+    # 示例1：默认参数连接
+    with patch("pymysql.connect", return_value=数据库):
+        print(连接数据库(*连接参数) is 数据库)
+
+    # 示例2：选择端口和字符集
+    with patch("pymysql.connect", return_value=数据库) as 打开:
+        连接数据库(*连接参数, 端口=3307, 字符集="utf8mb4")
+        print(打开.call_args.kwargs["port"])
+
+    # 示例3：缩短读超时
+    with patch("pymysql.connect", return_value=数据库) as 打开:
+        连接数据库(*连接参数, 读超时秒=2)
+        print(打开.call_args.kwargs["read_timeout"])
+
+    # 示例4：登录被拒绝
+    with patch("pymysql.connect", side_effect=PermissionError()):
+        print(连接数据库(*连接参数))
+
+    # 示例5：网络超时
+    with patch("pymysql.connect", side_effect=TimeoutError()):
+        print(连接数据库(*连接参数, 连接超时秒=1))
+
+    # 示例6：为会话设置事务并在结束后关闭
+    with patch("pymysql.connect", return_value=数据库):
+        会话 = 连接数据库(*连接参数, 自动提交=False)
+        if 会话 is not None:
+            会话.ping(reconnect=False)
+            会话.close()
+            print("已结束检查", 数据库.close.called)

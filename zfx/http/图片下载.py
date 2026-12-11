@@ -21,7 +21,9 @@ def 图片下载(
         chunk_size: int = 1024 * 64,
         覆盖: bool = True,
 ) -> Optional[str]:
-    """按块下载图片，完整收到非空内容后保存到目标文件。
+    """
+    功能说明:
+        按块下载图片，完整收到非空内容后保存到目标文件。
 
     参数：
         url：图片网址。
@@ -112,3 +114,54 @@ def 图片下载(
                 os.unlink(临时路径)
             except OSError:
                 pass
+
+
+if __name__ == "__main__":
+    from io import BytesIO
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from unittest.mock import MagicMock, patch
+
+    网址 = "https://example.org/cover.png"
+    响应 = MagicMock()
+    响应.__enter__.return_value = 响应
+
+    # 示例1：下载示例封面
+    with TemporaryDirectory() as 目录, patch("requests.get", return_value=响应):
+        响应.status_code = 200
+        响应.iter_content.return_value = [b"image"]
+        print(图片下载(网址, 保存目录=目录, 文件名="cover.png"))
+
+    # 示例2：保存带中文的文件名
+    with TemporaryDirectory() as 目录, patch("requests.get", return_value=响应):
+        响应.status_code = 200
+        响应.iter_content.return_value = [b"image"]
+        图片下载(网址, 保存目录=目录, 文件名="书单封面.png")
+        print((Path(目录) / "书单封面.png").is_file())
+
+    # 示例3：空响应体
+    with TemporaryDirectory() as 目录, patch("requests.get", return_value=响应):
+        响应.status_code = 200
+        响应.iter_content.return_value = [b""]
+        print(图片下载(网址, 保存目录=目录, 文件名="empty.png"))
+
+    # 示例4：服务拒绝请求
+    with TemporaryDirectory() as 目录, patch("requests.get", return_value=响应):
+        响应.status_code = 403
+        响应.iter_content.return_value = [b""]
+        print(图片下载(网址, 保存目录=目录, 文件名="cover.png"))
+
+    # 示例5：网络中断保留旧文件
+    with TemporaryDirectory() as 目录, patch("requests.get", side_effect=ConnectionError("模拟断线")):
+        路径 = Path(目录) / "cover.png"
+        路径.write_bytes(b"old")
+        print(图片下载(网址, 保存目录=目录, 文件名="cover.png"), 路径.read_bytes())
+
+    # 示例6：建立封面缓存并检查文件大小
+    with TemporaryDirectory() as 目录, patch("requests.get", return_value=响应):
+        响应.status_code = 200
+        响应.iter_content.return_value = [b"sample-image"]
+        结果 = 图片下载(网址, 保存目录=目录, 文件名="cover.png", 覆盖=False)
+        if 结果:
+            路径 = Path(目录) / "cover.png"
+            print({"文件名": 路径.name, "字节数": 路径.stat().st_size})

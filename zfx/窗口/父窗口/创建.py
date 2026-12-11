@@ -7,6 +7,12 @@ import tkinter as tk
 窗口大小类型 = Union[str, Sequence[int]]
 
 
+if __package__:
+    from ._解析窗口大小 import _解析窗口大小
+else:
+    from _解析窗口大小 import _解析窗口大小
+
+
 def 创建(
         标题: str = "窗口",
         大小: 窗口大小类型 = "800x600",
@@ -77,28 +83,6 @@ def 创建(
             窗口对象.destroy()  # type: ignore[name-defined]
         except Exception:
             pass
-        return None
-
-
-def _解析窗口大小(大小: 窗口大小类型) -> Optional[Tuple[int, int]]:
-    try:
-        if isinstance(大小, str):
-            标准大小 = 大小.lower().replace(" ", "")
-            if "x" not in 标准大小:
-                return None
-            宽度文本, 高度文本 = 标准大小.split("x", 1)
-            宽度 = int(宽度文本)
-            高度 = int(高度文本)
-        elif isinstance(大小, Sequence) and len(大小) == 2:
-            宽度 = int(大小[0])
-            高度 = int(大小[1])
-        else:
-            return None
-
-        if 宽度 <= 0 or 高度 <= 0:
-            return None
-        return 宽度, 高度
-    except Exception:
         return None
 
 

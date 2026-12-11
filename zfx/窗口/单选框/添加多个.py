@@ -4,6 +4,12 @@ from typing import Any, List, Optional, Sequence, Tuple
 import tkinter as tk
 
 
+if __package__:
+    from ._整理选项 import _整理选项
+else:
+    from _整理选项 import _整理选项
+
+
 def 添加多个(
     父容器: Any,
     选项列表: Sequence[Any],
@@ -45,16 +51,6 @@ def 添加多个(
         return None
 
 
-def _整理选项(选项: Any) -> Tuple[str, str]:
-    if isinstance(选项, dict):
-        文本 = 选项.get("文本", 选项.get("text", 选项.get("名称", "")))
-        值 = 选项.get("值", 选项.get("value", 文本))
-        return str(文本), str(值)
-    if isinstance(选项, (tuple, list)) and len(选项) >= 2:
-        return str(选项[0]), str(选项[1])
-    return str(选项), str(选项)
-
-
 if __name__ == "__main__":
     from zfx.窗口 import 单选框 as 单选框模块, 父窗口 as 父窗口模块
 
@@ -88,4 +84,3 @@ if __name__ == "__main__":
     控件列表, 变量 = 单选框模块.添加多个(窗口, [("快速模式", "fast"), ("稳定模式", "safe")], 默认值="safe")
     print("当前模式:", 单选框模块.取选中值(变量))
     窗口.destroy()
-

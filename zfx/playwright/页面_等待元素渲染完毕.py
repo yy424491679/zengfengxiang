@@ -1,6 +1,6 @@
 def 页面_等待元素渲染完毕(页面, 选择器: str, 状态: str = "visible", 超时毫秒: int = 30000):
     """
-    功能：
+    功能说明:
         等待指定元素达到目标状态（默认：可见），用于解决页面尚未渲染完成就取元素导致的异常。
         常用于：首次加载列表容器、弹层出现/消失、加载指示器的显示/隐藏等。
 
@@ -40,3 +40,32 @@ def 页面_等待元素渲染完毕(页面, 选择器: str, 状态: str = "visib
     except Exception as e:
         print(f"等待元素渲染失败：selector={选择器}, state={状态}, timeout={超时毫秒}，错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+
+    # 示例1：完成一次页面操作
+    print(页面_等待元素渲染完毕(页面, "#results"))
+
+    # 示例2：换一个目标或使用另一种选项
+    print(页面_等待元素渲染完毕(页面, ".spinner", 状态="hidden"))
+
+    # 示例3：指定范围、等待时间或边界输入
+    print(页面_等待元素渲染完毕(页面, "#results", 超时毫秒=100))
+
+    # 示例4：页面对象不可用
+    print(页面_等待元素渲染完毕(None, "#results"))
+
+    # 示例5：浏览器执行时报告错误
+    页面.wait_for_selector.side_effect = RuntimeError("模拟页面失效")
+    print(页面_等待元素渲染完毕(页面, "#results"))
+
+    # 示例6：从页面操作结果决定下一步
+    页面.wait_for_selector.side_effect = None
+    页面.inner_text.return_value = "2 条搜索结果"
+    if 页面_等待元素渲染完毕(页面, "#results"):
+        print("到达预期状态后读取内容", 页面.inner_text("#results"))

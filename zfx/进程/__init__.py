@@ -1,23 +1,23 @@
-﻿from .PID_取CPU占用 import PID_取CPU占用
-from .PID_取内存占用 import PID_取内存占用
-from .PID_取命令行 import PID_取命令行
-from .PID_取子进程ID列表 import PID_取子进程ID列表
-from .PID_取父ID import PID_取父ID
-from .PID_取状态 import PID_取状态
-from .PID_取程序路径 import PID_取程序路径
-from .PID_取线程数 import PID_取线程数
-from .PID_取进程名 import PID_取进程名
-from .PID_取进程启动时间 import PID_取进程启动时间
-from .PID_是否存在 import PID_是否存在
-from .PID_是否正在运行 import PID_是否正在运行
-from .PID_终止进程 import PID_终止进程
-from .进程_取进程列表 import 进程_取进程列表
-from .进程_枚举 import 进程_枚举
-from .进程名_取ID import 进程名_取ID
-from .进程名_取ID列表 import 进程名_取ID列表
-from .进程名_取进程路径列表 import 进程名_取进程路径列表
-from .进程名_是否为唯一实例 import 进程名_是否为唯一实例
-from .进程名_是否存在 import 进程名_是否存在
-from .进程名_终止进程 import 进程名_终止进程
-from .进程名_统计数量 import 进程名_统计数量
-from .进程名_获取首个运行时间 import 进程名_获取首个运行时间
+﻿from .PID_取CPU占用 import PID_取CPU占用 as PID_取CPU占用
+from .PID_取内存占用 import PID_取内存占用 as PID_取内存占用
+from .PID_取命令行 import PID_取命令行 as PID_取命令行
+from .PID_取子进程ID列表 import PID_取子进程ID列表 as PID_取子进程ID列表
+from .PID_取父ID import PID_取父ID as PID_取父ID
+from .PID_取状态 import PID_取状态 as PID_取状态
+from .PID_取程序路径 import PID_取程序路径 as PID_取程序路径
+from .PID_取线程数 import PID_取线程数 as PID_取线程数
+from .PID_取进程名 import PID_取进程名 as PID_取进程名
+from .PID_取进程启动时间 import PID_取进程启动时间 as PID_取进程启动时间
+from .PID_是否存在 import PID_是否存在 as PID_是否存在
+from .PID_是否正在运行 import PID_是否正在运行 as PID_是否正在运行
+from .PID_终止进程 import PID_终止进程 as PID_终止进程
+from .进程_取进程列表 import 进程_取进程列表 as 进程_取进程列表
+from .进程_枚举 import 进程_枚举 as 进程_枚举
+from .进程名_取ID import 进程名_取ID as 进程名_取ID
+from .进程名_取ID列表 import 进程名_取ID列表 as 进程名_取ID列表
+from .进程名_取进程路径列表 import 进程名_取进程路径列表 as 进程名_取进程路径列表
+from .进程名_是否为唯一实例 import 进程名_是否为唯一实例 as 进程名_是否为唯一实例
+from .进程名_是否存在 import 进程名_是否存在 as 进程名_是否存在
+from .进程名_终止进程 import 进程名_终止进程 as 进程名_终止进程
+from .进程名_统计数量 import 进程名_统计数量 as 进程名_统计数量
+from .进程名_获取首个运行时间 import 进程名_获取首个运行时间 as 进程名_获取首个运行时间

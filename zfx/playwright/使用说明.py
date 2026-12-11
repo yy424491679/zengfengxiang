@@ -20,9 +20,11 @@ from typing import Final
 
 
 def 使用说明() -> str:
-    """返回 Playwright 的中文入门说明文本。
-
+    """
     功能说明:
+        返回 Playwright 的中文入门说明文本。
+
+    使用说明：
         汇总 Playwright 的基础概念与安装步骤，覆盖 Windows / macOS / Linux / WSL
         的常见环境，并给出“只安装某个浏览器内核”、“离线/受限网络安装”、
         “服务器依赖安装”、“代理与镜像配置”等实用指令，方便一键复制执行。
@@ -82,3 +84,27 @@ def 使用说明() -> str:
     )
 
     return 标题 + 什么是 + 能做什么 + 安装总览 + 结束语
+
+
+if __name__ == "__main__":
+    # 示例1：显示教程标题
+    print(使用说明().splitlines()[0])
+
+    # 示例2：查找浏览器准备命令
+    print([行.strip() for 行 in 使用说明().splitlines() if 行.strip().startswith("playwright install")])
+
+    # 示例3：只显示开头一段
+    print(使用说明().split("【它能做什么】")[0])
+
+    # 示例4：查找不存在的章节
+    print("【数据库配置】" in 使用说明())
+
+    # 示例5：在较小的终端截取预览
+    from textwrap import shorten
+    print(shorten(使用说明(), width=100, placeholder="…"))
+
+    # 示例6：为应用的帮助菜单汇总教程章节
+    帮助页 = 使用说明()
+    章节 = [行.strip("【】") for 行 in 帮助页.splitlines() if 行.startswith("【") and 行.endswith("】")]
+    for 序号, 章节名 in enumerate(章节, 1):
+        print(序号, 章节名)

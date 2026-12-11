@@ -7,8 +7,8 @@ def 生成随机UA(
     系统: str | None = None
 ) -> str:
     """
-    生成一个常见且合理的 User-Agent 字符串。
-
+    功能说明:
+        生成一个常见且合理的 User-Agent 字符串。
     本函数用于 HTTP 请求场景，减少被简单反爬或风控系统识别的概率。
     生成的 UA 偏向主流浏览器与操作系统组合，不追求高度拟真，
     但保证格式正确、语义合理。
@@ -75,3 +75,25 @@ def 生成随机UA(
         return f"Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/{版本} Mobile/15E148 Safari/604.1"
 
     return f"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/{版本} Safari/605.1.15"
+
+
+if __name__ == "__main__":
+    # 示例1：随机生成浏览器标识
+    print(生成随机UA())
+
+    # 示例2：固定 Windows 和 Chrome
+    print(生成随机UA("Chrome", "Windows"))
+
+    # 示例3：固定 Linux 和 Firefox
+    print(生成随机UA("Firefox", "Linux"))
+
+    # 示例4：仅指定浏览器
+    print(生成随机UA(浏览器="Edge"))
+
+    # 示例5：未知名称会回退到内置候选项
+    print(生成随机UA("未知浏览器", "未知系统"))
+
+    # 示例6：为网页兼容性测试生成两套请求头
+    for 浏览器, 系统 in [("Chrome", "Windows"), ("Firefox", "Linux")]:
+        请求头 = {"User-Agent": 生成随机UA(浏览器, 系统), "Accept": "text/html"}
+        print(浏览器, 请求头)

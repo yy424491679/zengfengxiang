@@ -12,9 +12,10 @@ def 发送_POST请求_直到成功(
     **kwargs: Any
 ) -> Union[Response, str]:
     """
-    安全发送 HTTP POST 请求，失败自动重试直到成功（或达到最大重试次数）。
+    功能说明:
+        安全发送 HTTP POST 请求，失败自动重试直到成功（或达到最大重试次数）。
 
-    功能说明：
+    使用说明：
         封装 requests.post()，在功能上完全兼容原生接口，
         并内置自动重试机制。当请求失败（网络错误、超时、SSL错误、非 2xx 状态码等）时，
         会等待指定间隔后重新尝试，直到请求成功或达到最大重试次数。
@@ -86,3 +87,41 @@ def 发送_POST请求_直到成功(
             if (最大重试次数 is not None) and (尝试次数 > 最大重试次数):
                 return f"请求失败：已重试 {尝试次数} 次仍未成功：{repr(e)}"
             time.sleep(max(0.0, 间隔秒))
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.post", return_value=响应):
+        结果 = 发送_POST请求_直到成功(网址, 间隔秒=0, 最大重试次数=1)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.post", return_value=响应) as 请求:
+        发送_POST请求_直到成功(网址, 间隔秒=0, 最大重试次数=1, json={"title": "春日"})
+        print(请求.call_args)
+
+    # 示例3：关闭严格模式查看错误页面
+    with patch("requests.post", return_value=Mock(status_code=404, text="页面不存在")):
+        结果 = 发送_POST请求_直到成功(网址, 间隔秒=0, 最大重试次数=1, 严格模式=False)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例4：连接中断
+    with patch("requests.post", side_effect=TimeoutError("读取超时")):
+        print(发送_POST请求_直到成功(网址, 间隔秒=0, 最大重试次数=1))
+
+    # 示例5：首次失败后再次请求
+    with patch("requests.post", side_effect=[TimeoutError("第一次超时"), 响应]):
+        结果 = 发送_POST请求_直到成功(网址, 间隔秒=0, 最大重试次数=1)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.post", return_value=响应):
+        结果 = 发送_POST请求_直到成功(网址, 间隔秒=0, 最大重试次数=1, json={"title": "春日"})
+        if getattr(结果, "status_code", None) == 200:
+            print("、".join(结果.json()["books"]))

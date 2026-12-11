@@ -1,6 +1,6 @@
 def 页面_获取元素子项数量(页面, 容器选择器: str, 子项选择器: str):
     """
-    功能：
+    功能说明:
         获取某个容器下子项元素的数量。
         常用于统计当前页面上有多少个产品/卡片/列表项。
 
@@ -37,3 +37,34 @@ def 页面_获取元素子项数量(页面, 容器选择器: str, 子项选择�
     except Exception as e:
         print(f"获取子项数量失败：容器={容器选择器}, 子项={子项选择器}, 错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+    页面.query_selector_all.return_value = [Mock(), Mock()]
+
+    # 示例1：读取一个模拟页面
+    print(页面_获取元素子项数量(页面, "#items", "li"))
+
+    # 示例2：更换选择器或读取选项
+    print(页面_获取元素子项数量(页面, "#news", "article"))
+
+    # 示例3：空内容或无匹配节点
+    页面.query_selector_all.return_value = []
+    print(页面_获取元素子项数量(页面, "#empty", "li"))
+
+    # 示例4：无页面对象
+    print(页面_获取元素子项数量(None, "#items", "li"))
+
+    # 示例5：页面关闭导致操作失败
+    页面.query_selector_all.side_effect = RuntimeError("页面已关闭")
+    print(页面_获取元素子项数量(页面, "#items", "li"))
+
+    # 示例6：整理书目页的读取结果
+    页面.query_selector_all.side_effect = None
+    页面.query_selector_all.return_value = [Mock(), Mock()]
+    结果 = 页面_获取元素子项数量(页面, "#items", "li")
+    print("有更多记录" if 结果 is not False and 结果 > 0 else "列表为空")

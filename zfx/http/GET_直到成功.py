@@ -17,7 +17,8 @@ def GET_直到成功(
     最大尝试次数: Optional[int] = None,
 ) -> Optional[requests.Response]:
     """
-    持续发送 HTTP GET 请求，直到请求成功或达到最大尝试次数。
+    功能说明:
+        持续发送 HTTP GET 请求，直到请求成功或达到最大尝试次数。
 
     本函数为完全独立实现：
         - 不调用任何其他 HTTP 工具函数
@@ -77,3 +78,39 @@ def GET_直到成功(
             return None
 
         time.sleep(重试间隔秒)
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.get", return_value=响应):
+        结果 = GET_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.get", return_value=响应) as 请求:
+        GET_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2, params={"page": 2})
+        print(请求.call_args)
+
+    # 示例3：空网址的返回值
+    print(GET_直到成功("", 重试间隔秒=0, 最大尝试次数=2))
+
+    # 示例4：连接中断
+    with patch("requests.get", side_effect=TimeoutError("读取超时")):
+        print(GET_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2))
+
+    # 示例5：首次失败后再次请求
+    with patch("requests.get", side_effect=[TimeoutError("第一次超时"), 响应]):
+        结果 = GET_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.get", return_value=响应):
+        结果 = GET_直到成功(网址, 重试间隔秒=0, 最大尝试次数=2, params={"page": 2})
+        if getattr(结果, "status_code", None) == 200:
+            print("、".join(结果.json()["books"]))

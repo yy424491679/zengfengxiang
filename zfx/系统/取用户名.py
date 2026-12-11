@@ -19,27 +19,30 @@ def 取用户名():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取当前用户名 =====")
-    print("结果:", 取用户名())
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-拼接欢迎语 =====")
-    用户名 = 取用户名()
-    print("结果:", f"欢迎你，{用户名}")
+    with patch.object(getpass, "getuser") as 查询:
+        print("示例1：普通用户名")
+        查询.return_value = "worker"
+        print(取用户名())
 
-    print("\n===== 示例3：边界情况-判断是否成功获取用户名 =====")
-    用户名 = 取用户名()
-    print("结果:", 用户名 is not None)
+        print("示例2：中文用户名")
+        查询.return_value = "早班"
+        print(取用户名())
 
-    print("\n===== 示例4：边界情况-查看返回值类型 =====")
-    用户名 = 取用户名()
-    print("结果:", type(用户名).__name__ if 用户名 is not None else None)
+        print("示例3：带空格")
+        查询.return_value = "Demo User"
+        print(取用户名())
 
-    print("\n===== 示例5：异常情况-函数失败时会返回None =====")
-    print("结果:", 取用户名())
+        print("示例4：空字符串")
+        查询.return_value = ""
+        print(取用户名())
 
-    print("\n===== 示例6：应用场景-生成当前操作者信息 =====")
-    操作者信息 = {
-        "操作者": 取用户名(),
-        "来源": "本机系统",
-    }
-    print("结果:", 操作者信息)
+        print("示例5：查询失败")
+        查询.side_effect = OSError("模拟失败")
+        print(取用户名())
+
+        print("示例6：应用场景：给报表标注责任人")
+        查询.side_effect = None
+        查询.return_value = "report-user"
+        print({"生成者": 取用户名() or "未登记"})

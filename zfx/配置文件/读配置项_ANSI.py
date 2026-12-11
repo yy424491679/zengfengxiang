@@ -3,8 +3,8 @@ import configparser
 
 
 def 读配置项_ANSI(config文件路径: str, 节名称: str, 配置项名称: str, 默认值=None) -> str:
-    """
-    从以 ANSI 编码保存的配置文件中读取指定配置项的值。
+    """功能说明:
+        从以 ANSI 编码保存的配置文件中读取指定配置项的值。
 
     参数：
         - config文件路径：配置文件的完整路径。
@@ -39,3 +39,41 @@ def 读配置项_ANSI(config文件路径: str, 节名称: str, 配置项名称: 
     except Exception as 异常信息:
         print(f"读取配置文件失败：{异常信息}")
         return 默认值
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as 临时目录:
+        根目录 = Path(临时目录)
+        文件 = 根目录 / "订单.txt"
+        文件.write_text("已付款\n", encoding="utf-8")
+        空文件 = 根目录 / "空.txt"
+        空文件.touch()
+        缺失 = 根目录 / "不存在.txt"
+        路径 = 根目录 / "设置.ini"
+        import os
+        编码 = "mbcs"
+        if os.name != "nt":
+            print("ANSI 示例使用 Windows 系统代码页。")
+            raise SystemExit(0)
+        路径.write_text("[app]\nmode=debug\nport=8000\n", encoding=编码)
+        print("示例1：读取应用模式")
+        print(读配置项_ANSI(路径, "app", "mode"))
+
+        print("示例2：值以字符串返回")
+        print(读配置项_ANSI(路径, "app", "port"))
+
+        print("示例3：使用大写选项名")
+        print(读配置项_ANSI(路径, "app", "MODE"))
+
+        print("示例4：缺少选项时使用默认值")
+        print(读配置项_ANSI(路径, "app", "lang", "zh"))
+
+        print("示例5：文件不存在时使用默认值")
+        print(读配置项_ANSI(缺失, "app", "mode", "safe"))
+
+        print("示例6：应用场景：整理应用的启动参数")
+        启动参数 = {键: 读配置项_ANSI(路径, "app", 键, 默认) for 键, 默认 in [("mode", "safe"), ("port", "8080"), ("lang", "zh")]}
+        print(启动参数)

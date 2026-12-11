@@ -8,8 +8,8 @@ def 取响应文本(
     errors: str = "replace",
 ) -> Optional[str]:
     """
-    从 HTTP 响应对象（或文本/二进制）中安全获取文本内容。
-
+    功能说明:
+        从 HTTP 响应对象（或文本/二进制）中安全获取文本内容。
     本函数用于统一“响应对象 / 文本 / bytes”的取文本逻辑，减少上层重复判断，
     并保证在批量请求、自动化采集等场景中稳定运行（不抛异常）。
 
@@ -73,3 +73,28 @@ def 取响应文本(
         return None
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：传入现成字符串
+    print(取响应文本("就绪"))
+
+    # 示例2：读取 UTF-8 字节
+    print(取响应文本("就绪".encode("utf-8")))
+
+    # 示例3：没有收到响应
+    print(取响应文本(None))
+
+    # 示例4：用替换符展示损坏字节
+    print(取响应文本(b"\xffOK", errors="replace"))
+
+    # 示例5：遵循响应的编码声明
+    响应 = SimpleNamespace(text="", content="通知".encode("gbk"), encoding="gbk")
+    print(取响应文本(响应))
+
+    # 示例6：从字节响应中统计日志行
+    数据 = b"INFO ready\nWARN slow\nINFO done"
+    文本 = 取响应文本(数据)
+    print([行 for 行 in (文本 or "").splitlines() if 行.startswith("WARN")])

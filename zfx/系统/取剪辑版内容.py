@@ -19,29 +19,31 @@ def 取剪辑版内容():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接读取当前剪贴板 =====")
-    print("结果:", 取剪辑版内容())
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-先放入文本再读取 =====")
-    pyperclip.copy("你好，ZFX")
-    print("结果:", 取剪辑版内容())
+    with patch.object(pyperclip, "paste") as 粘贴:
+        print("示例1：普通文本")
+        粘贴.return_value = "order"
+        print(取剪辑版内容())
 
-    print("\n===== 示例3：边界情况-放入空字符串后读取 =====")
-    pyperclip.copy("")
-    print("结果:", 取剪辑版内容())
+        print("示例2：中文文本")
+        粘贴.return_value = "订单"
+        print(取剪辑版内容())
 
-    print("\n===== 示例4：边界情况-查看返回值类型 =====")
-    pyperclip.copy("123")
-    结果 = 取剪辑版内容()
-    print("结果:", 结果, "类型:", type(结果).__name__ if 结果 is not None else None)
+        print("示例3：空内容")
+        粘贴.return_value = ""
+        print(取剪辑版内容())
 
-    print("\n===== 示例5：异常情况-函数获取失败时会返回None =====")
-    print("结果:", 取剪辑版内容())
+        print("示例4：保留换行")
+        粘贴.return_value = "早班\n晚班"
+        print(取剪辑版内容())
 
-    print("\n===== 示例6：应用场景-把复制的订单号整理到日志里 =====")
-    pyperclip.copy("ORDER-20260327-001")
-    日志内容 = {
-        "操作": "读取复制的订单号",
-        "订单号": 取剪辑版内容(),
-    }
-    print("结果:", 日志内容)
+        print("示例5：当前无法读取")
+        粘贴.side_effect = RuntimeError("模拟占用")
+        print(取剪辑版内容())
+
+        print("示例6：应用场景：读取订单编号供下一步校验")
+        粘贴.side_effect = None
+        粘贴.return_value = "ORD-12"
+        编号 = 取剪辑版内容()
+        print({"订单记录": 编号} if 编号 else "没有可用编号")

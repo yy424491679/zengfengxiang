@@ -1,38 +1,38 @@
-from .全屏 import 全屏
-from .关闭 import 关闭
-from .创建 import 创建
-from .刷新 import 刷新
-from .取位置 import 取位置
-from .取大小 import 取大小
-from .取屏幕大小 import 取屏幕大小
-from .取是否可调整大小 import 取是否可调整大小
-from .取是否置顶 import 取是否置顶
-from .取标题 import 取标题
-from .取状态 import 取状态
-from .取透明度 import 取透明度
-from .启动 import 启动
-from .居中 import 居中
-from .延时执行 import 延时执行
-from .循环执行 import 循环执行
-from .停止循环执行 import 停止循环执行
-from .显示 import 显示
-from .最大化 import 最大化
-from .最小化 import 最小化
-from .绑定回车事件 import 绑定回车事件
-from .绑定按键事件 import 绑定按键事件
-from .绑定鼠标事件 import 绑定鼠标事件
-from .设置位置 import 设置位置
-from .设置关闭事件 import 设置关闭事件
-from .设置图标 import 设置图标
-from .设置大小 import 设置大小
-from .设置是否可调整大小 import 设置是否可调整大小
-from .设置最大大小 import 设置最大大小
-from .设置最小大小 import 设置最小大小
-from .设置标题 import 设置标题
-from .设置置顶 import 设置置顶
-from .设置背景图片 import 设置背景图片
-from .设置背景颜色 import 设置背景颜色
-from .设置透明度 import 设置透明度
-from .还原 import 还原
-from .退出全屏 import 退出全屏
-from .隐藏 import 隐藏
+from .停止循环执行 import 停止循环执行 as 停止循环执行
+from .全屏 import 全屏 as 全屏
+from .关闭 import 关闭 as 关闭
+from .创建 import 创建 as 创建
+from .刷新 import 刷新 as 刷新
+from .取位置 import 取位置 as 取位置
+from .取大小 import 取大小 as 取大小
+from .取屏幕大小 import 取屏幕大小 as 取屏幕大小
+from .取是否可调整大小 import 取是否可调整大小 as 取是否可调整大小
+from .取是否置顶 import 取是否置顶 as 取是否置顶
+from .取标题 import 取标题 as 取标题
+from .取状态 import 取状态 as 取状态
+from .取透明度 import 取透明度 as 取透明度
+from .启动 import 启动 as 启动
+from .居中 import 居中 as 居中
+from .延时执行 import 延时执行 as 延时执行
+from .循环执行 import 循环执行 as 循环执行
+from .显示 import 显示 as 显示
+from .最大化 import 最大化 as 最大化
+from .最小化 import 最小化 as 最小化
+from .绑定回车事件 import 绑定回车事件 as 绑定回车事件
+from .绑定按键事件 import 绑定按键事件 as 绑定按键事件
+from .绑定鼠标事件 import 绑定鼠标事件 as 绑定鼠标事件
+from .设置位置 import 设置位置 as 设置位置
+from .设置关闭事件 import 设置关闭事件 as 设置关闭事件
+from .设置图标 import 设置图标 as 设置图标
+from .设置大小 import 设置大小 as 设置大小
+from .设置是否可调整大小 import 设置是否可调整大小 as 设置是否可调整大小
+from .设置最大大小 import 设置最大大小 as 设置最大大小
+from .设置最小大小 import 设置最小大小 as 设置最小大小
+from .设置标题 import 设置标题 as 设置标题
+from .设置置顶 import 设置置顶 as 设置置顶
+from .设置背景图片 import 设置背景图片 as 设置背景图片
+from .设置背景颜色 import 设置背景颜色 as 设置背景颜色
+from .设置透明度 import 设置透明度 as 设置透明度
+from .还原 import 还原 as 还原
+from .退出全屏 import 退出全屏 as 退出全屏
+from .隐藏 import 隐藏 as 隐藏

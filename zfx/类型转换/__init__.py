@@ -1,12 +1,12 @@
-from .到JSON列表文本 import 到JSON列表文本
-from .到JSON文本 import 到JSON文本
-from .到None import 到None
-from .到元组 import 到元组
-from .到列表 import 到列表
-from .到字典 import 到字典
-from .到字符串 import 到字符串
-from .到小数 import 到小数
-from .到布尔型 import 到布尔型
-from .到整数 import 到整数
-from .到逻辑型 import 到逻辑型
-from .到集合 import 到集合
+from .到JSON列表文本 import 到JSON列表文本 as 到JSON列表文本
+from .到JSON文本 import 到JSON文本 as 到JSON文本
+from .到None import 到None as 到None
+from .到元组 import 到元组 as 到元组
+from .到列表 import 到列表 as 到列表
+from .到字典 import 到字典 as 到字典
+from .到字符串 import 到字符串 as 到字符串
+from .到小数 import 到小数 as 到小数
+from .到布尔型 import 到布尔型 as 到布尔型
+from .到整数 import 到整数 as 到整数
+from .到逻辑型 import 到逻辑型 as 到逻辑型
+from .到集合 import 到集合 as 到集合

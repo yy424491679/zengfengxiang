@@ -39,3 +39,26 @@ def 并集(序列1: List[Any], 序列2: List[Any]) -> Tuple[List[Any], bool]:
         return 结果, True
     except Exception:
         return [], False
+
+
+if __name__ == "__main__":
+    print("示例1 · 两张名单共享一项")
+    print(并集([1, 2], [2, 3]))
+
+    print("示例2 · 左侧名单为空")
+    print(并集([], [1]))
+
+    print("示例3 · 存在重复元素")
+    print(并集([1, 1], [1]))
+
+    print("示例4 · 右侧名单为空")
+    print(并集([1], []))
+
+    print("示例5 · 缺少输入名单")
+    print(并集(None, [1]))
+
+    print("示例6 · 应用场景：比较两天的到场名单")
+    周一 = ["小周", "小李", "小林"]
+    周二 = ["小李", "小张"]
+    结果, 成功 = 并集(周一, 周二)
+    print("处理后的名单", 结果, "共", len(结果), "项")

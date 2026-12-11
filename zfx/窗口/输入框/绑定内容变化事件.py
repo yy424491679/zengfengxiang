@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any, Callable
 
 
+if __package__:
+    from ._执行输入内容回调 import _执行回调
+else:
+    from _执行输入内容回调 import _执行回调
+
+
 def 绑定内容变化事件(输入框对象: Any, 回调函数: Callable[..., Any]) -> bool:
     """
     功能说明:
@@ -27,23 +33,6 @@ def 绑定内容变化事件(输入框对象: Any, 回调函数: Callable[..., A
         return True
     except Exception:
         return False
-
-
-def _执行回调(回调函数: Callable[..., Any], 输入框对象: Any, 事件: Any) -> None:
-    try:
-        内容 = 输入框对象.get()
-    except Exception:
-        内容 = ""
-    try:
-        回调函数(内容, 事件)
-    except TypeError:
-        try:
-            回调函数(内容)
-        except TypeError:
-            try:
-                回调函数(事件)
-            except TypeError:
-                回调函数()
 
 
 if __name__ == "__main__":
@@ -86,4 +75,3 @@ if __name__ == "__main__":
     输入框模块.聚焦(搜索框)
     print("实时统计已绑定")
     窗口.destroy()
-

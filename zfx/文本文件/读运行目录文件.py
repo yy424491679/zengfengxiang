@@ -1,4 +1,4 @@
-﻿import os
+import os
 
 
 def 读运行目录文件(文件名称):

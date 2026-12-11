@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from typing import Any, Callable, Optional
 import tkinter as tk
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     窗口.destroy()
 
     print("\n===== 示例5：父容器无效 =====")
-    print("结果:", 按钮模块.添加(None, "按钮"))
+    print("结果:", 按钮模块.添加(object(), "按钮"))
 
     print("\n===== 示例6：应用场景-添加开始处理按钮 =====")
     窗口 = 父窗口模块.创建("工具", "320x200")

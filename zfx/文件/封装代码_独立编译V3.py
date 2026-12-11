@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "zfx.文件"
+
+# 保留旧版脚本可以从本模块导入的辅助名称。
 import ast
 import os
 import shlex
@@ -10,222 +18,11 @@ import tempfile
 import tokenize
 from pathlib import Path
 from typing import Iterable
-
-
-def 判断是否为界面程序(脚本路径: str) -> bool:
-    """根据源码导入内容，粗略判断 Python 脚本是否为 GUI 界面程序。
-
-    功能说明:
-        - 用于辅助 PyInstaller 打包时自动决定是否隐藏 DOS 黑框。
-        - 如果源码里导入了常见 GUI 框架，就返回 True。
-        - 判断失败时返回 False，不影响正常打包。
-
-    常见识别框架:
-        - tkinter、PyQt5、PyQt6、PySide2、PySide6、wx、kivy、customtkinter、PySimpleGUI、dearpygui、flet、ttkbootstrap。
-
-    参数
-        脚本路径: 要检测的 Python 脚本路径。
-
-    返回值
-        像 GUI 程序时返回 ``True``；否则返回 ``False``。
-    """
-    界面模块集合 = {
-        "tkinter",
-        "PyQt5",
-        "PyQt6",
-        "PySide2",
-        "PySide6",
-        "wx",
-        "kivy",
-        "customtkinter",
-        "PySimpleGUI",
-        "dearpygui",
-        "flet",
-        "ttkbootstrap",
-    }
-
-    try:
-        with tokenize.open(脚本路径) as 源码文件:
-            源码 = 源码文件.read()
-        语法树 = ast.parse(源码)
-    except Exception:
-        return False
-
-    for 节点 in ast.walk(语法树):
-        if isinstance(节点, ast.Import):
-            for 别名 in 节点.names:
-                主模块名 = 别名.name.split(".", 1)[0]
-                if 主模块名 in 界面模块集合:
-                    return True
-        elif isinstance(节点, ast.ImportFrom) and 节点.module:
-            主模块名 = 节点.module.split(".", 1)[0]
-            if 主模块名 in 界面模块集合:
-                return True
-
-    return False
-
-
-def _整理字符串列表(值: str | Iterable[str] | None) -> list[str]:
-    """把字符串、字符串列表或空值整理为字符串列表。"""
-    if 值 is None:
-        return []
-    if isinstance(值, str):
-        值 = 值.strip()
-        return [值] if 值 else []
-
-    结果: list[str] = []
-    for 项目 in 值:
-        文本 = str(项目).strip()
-        if 文本:
-            结果.append(文本)
-    return 结果
-
-
-def _生成附加文件参数(附加文件: dict[str, str] | Iterable[tuple[str, str]] | None) -> list[str]:
-    """生成 PyInstaller 的 --add-data 参数。"""
-    if not 附加文件:
-        return []
-
-    分隔符 = ";" if os.name == "nt" else ":"
-    参数列表: list[str] = []
-    文件项目 = 附加文件.items() if isinstance(附加文件, dict) else 附加文件
-
-    for 源路径, 目标目录 in 文件项目:
-        源文件 = Path(源路径).expanduser().resolve()
-        if not 源文件.exists():
-            raise FileNotFoundError(f"找不到附加文件或目录: {源文件}")
-
-        目标 = str(目标目录).strip()
-        if not 目标:
-            raise ValueError(f"附加文件 {源文件} 的目标目录不能为空")
-
-        参数列表.extend(["--add-data", f"{源文件}{分隔符}{目标}"])
-
-    return 参数列表
-
-
-def _获取PyInstaller命令() -> list[str]:
-    """获取当前 Python 环境可用的 PyInstaller 调用命令。"""
-    pyinstaller路径 = shutil.which("pyinstaller")
-    if pyinstaller路径:
-        return [pyinstaller路径]
-
-    scripts目录 = Path(sys.executable).resolve().parent / "Scripts"
-    pyinstaller路径 = scripts目录 / "pyinstaller.exe"
-    if pyinstaller路径.is_file():
-        return [str(pyinstaller路径)]
-
-    return [sys.executable, "-m", "PyInstaller"]
-
-
-def _封装代码(
-    脚本路径: str,
-    *,
-    单文件: bool,
-    输出目录: str | None = None,
-    程序名称: str | None = None,
-    图标路径: str | None = None,
-    控制台模式: str = "自动",
-    附加文件: dict[str, str] | Iterable[tuple[str, str]] | None = None,
-    隐藏导入: str | Iterable[str] | None = None,
-    排除模块: str | Iterable[str] | None = None,
-    额外参数: str | Iterable[str] | None = None,
-    清理缓存: bool = True,
-    覆盖输出: bool = True,
-    显示命令: bool = True,
-) -> str | None:
-    """普通目录编译和独立编译共用的 PyInstaller 内部实现。"""
-    try:
-        脚本 = Path(脚本路径).expanduser().resolve()
-        if not 脚本.is_file():
-            print(f"打包失败: 找不到脚本文件 {脚本}")
-            return None
-        if 脚本.suffix.lower() != ".py":
-            print(f"打包失败: 只支持 .py 文件，当前文件为 {脚本.name}")
-            return None
-
-        输出 = Path(输出目录).expanduser().resolve() if 输出目录 else Path.home() / "Desktop"
-        输出.mkdir(parents=True, exist_ok=True)
-
-        名称 = (程序名称 or 脚本.stem).strip()
-        if 名称.lower().endswith(".exe"):
-            名称 = 名称[:-4].rstrip()
-        if not 名称 or Path(名称).name != 名称 or 名称 in {".", ".."}:
-            print("打包失败: 程序名称不能为空或包含路径分隔符")
-            return None
-
-        可执行文件名 = f"{名称}.exe" if os.name == "nt" else 名称
-        输出目标 = 输出 / 可执行文件名 if 单文件 else 输出 / 名称
-        exe路径 = 输出目标 if 单文件 else 输出目标 / 可执行文件名
-
-        if 输出目标.exists() and not 覆盖输出:
-            print(f"打包失败: 输出目标已存在，且未允许覆盖: {输出目标}")
-            return None
-
-        命令 = _获取PyInstaller命令()
-        命令.extend(["--onefile" if 单文件 else "--onedir", "--distpath", str(输出)])
-
-        if 覆盖输出:
-            命令.append("--noconfirm")
-        if 清理缓存:
-            命令.append("--clean")
-
-        with tempfile.TemporaryDirectory() as 临时目录:
-            命令.extend(["--workpath", 临时目录, "--specpath", 临时目录])
-
-            控制台模式 = 控制台模式.strip()
-            if 控制台模式 not in {"自动", "隐藏", "显示"}:
-                print('打包失败: 控制台模式只能是 "自动"、"隐藏"、"显示"')
-                return None
-
-            if 控制台模式 == "自动":
-                是否隐藏控制台 = 判断是否为界面程序(str(脚本))
-            else:
-                是否隐藏控制台 = 控制台模式 == "隐藏"
-
-            命令.append("--noconsole" if 是否隐藏控制台 else "--console")
-
-            if 名称:
-                命令.extend(["--name", 名称])
-            if 图标路径:
-                图标 = Path(图标路径).expanduser().resolve()
-                if not 图标.is_file():
-                    print(f"打包失败: 找不到图标文件 {图标}")
-                    return None
-                命令.extend(["--icon", str(图标)])
-
-            命令.extend(_生成附加文件参数(附加文件))
-
-            for 模块名 in _整理字符串列表(隐藏导入):
-                命令.extend(["--hidden-import", 模块名])
-            for 模块名 in _整理字符串列表(排除模块):
-                命令.extend(["--exclude-module", 模块名])
-            for 参数 in _整理字符串列表(额外参数):
-                命令.append(参数)
-
-            命令.append(str(脚本))
-
-            if 显示命令:
-                print("===== PyInstaller 命令 =====")
-                print(subprocess.list2cmdline(命令) if os.name == "nt" else shlex.join(命令))
-                print()
-
-            打包模式 = "独立单文件" if 单文件 else "普通目录"
-            print(f"===== 开始打包（{打包模式}） =====")
-            subprocess.run(命令, check=True, cwd=str(脚本.parent))
-
-        if exe路径.is_file():
-            print(f"\n打包成功: {exe路径}")
-            return str(exe路径)
-
-        print(f"\n打包可能成功，但未找到预期可执行文件: {exe路径}")
-        return None
-    except subprocess.CalledProcessError as 错误:
-        print(f"\n打包失败: PyInstaller 返回错误码 {错误.returncode}")
-        return None
-    except Exception as 错误:
-        print(f"\n打包失败: {错误}")
-        return None
+from .判断是否为界面程序 import 判断是否为界面程序
+from ._整理字符串列表 import _整理字符串列表
+from ._生成附加文件参数 import _生成附加文件参数
+from ._获取PyInstaller命令 import _获取PyInstaller命令
+from ._封装代码 import _封装代码
 
 
 def 封装代码_独立编译V3(
@@ -292,31 +89,44 @@ def 封装代码_独立编译V3(
 
 
 if __name__ == "__main__":
-    print("===== 示例1：打包 GUI 程序并自动隐藏黑框 =====")
-    print(
-        """封装代码_独立编译V3(
-    脚本路径=r"D:\\Python源码\\你的界面程序.py",
-    控制台模式="自动",
-)"""
-    )
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
 
-    print("\n===== 示例2：强制隐藏 DOS 黑框 =====")
-    print(
-        """封装代码_独立编译V3(
-    脚本路径=r"D:\\Python源码\\你的界面程序.py",
-    控制台模式="隐藏",
-    程序名称="我的软件",
-    图标路径=r"D:\\Python源码\\图标.ico",
-)"""
-    )
+    with TemporaryDirectory() as 临时目录:
+        根目录 = Path(临时目录)
+        import os
+        import subprocess
+        from unittest.mock import patch
 
-    print("\n===== 示例3：带配置文件和隐藏导入一起打包 =====")
-    print(
-        """封装代码_独立编译V3(
-    脚本路径=r"D:\\Python源码\\主程序.py",
-    附加文件={r"D:\\Python源码\\配置.json": "."},
-    隐藏导入=["requests", "pandas"],
-    排除模块=["pytest"],
-    控制台模式="隐藏",
-)"""
-    )
+        脚本 = 根目录 / "报表.py"
+        脚本.write_text("print(42)", encoding="utf-8")
+        输出 = 根目录 / "dist"
+        输出.mkdir()
+        # 用样本产物代替真正的构建，让示例可以核对程序路径。
+        产物目录 = 输出
+        产物目录.mkdir(exist_ok=True)
+        产物 = 产物目录 / ("报表.exe" if os.name == "nt" else "报表")
+        产物.touch()
+        with patch.object(subprocess, "run") as 打包:
+            print("示例1：普通打包请求")
+            print(封装代码_独立编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False))
+
+            print("示例2：默认入口和额外导入")
+            print(封装代码_独立编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False, 隐藏导入=["csv"]))
+
+            print("示例3：保留已有输出")
+            print(封装代码_独立编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False, 覆盖输出=False))
+
+            print("示例4：入口不存在")
+            print(封装代码_独立编译V3(根目录 / "缺失.py", 输出目录=str(根目录 / "dist"), 显示命令=False))
+
+            print("示例5：工具执行失败")
+            打包.side_effect = subprocess.CalledProcessError(2, "模拟打包")
+            print(封装代码_独立编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False))
+
+            print("示例6：应用场景：为报表程序一并收集资源")
+            打包.side_effect = None
+            模板 = 根目录 / "模板.txt"
+            模板.write_text("金额", encoding="utf-8")
+            结果 = 封装代码_独立编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False, 附加文件={str(模板): "assets"})
+            print("构建记录", 结果)

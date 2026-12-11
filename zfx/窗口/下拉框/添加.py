@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import tkinter as tk
 from tkinter import ttk
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     print(结果4)
 
     # ===== 示例5：异常情况，父容器无效会返回 None =====
-    结果5 = 下拉框模块.添加(None, ["A", "B", "C"])
+    结果5 = 下拉框模块.添加(object(), ["A", "B", "C"])
     print(结果5)
 
     # ===== 示例6：稍复杂场景，城市选择窗口 =====

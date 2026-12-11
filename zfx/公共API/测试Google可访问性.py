@@ -3,9 +3,10 @@ import requests
 
 def 测试Google可访问性(超时秒: float = 3.0) -> bool:
     """
-    测试当前网络环境是否能正常访问 Google。
-
     功能说明:
+        测试当前网络环境是否能正常访问 Google。
+
+    使用说明：
         通过访问 Google 官方网站的 robots.txt 文件:
             https://www.google.com/robots.txt
         判断是否能够成功建立 HTTPS 连接并接收到响应。
@@ -28,3 +29,36 @@ def 测试Google可访问性(超时秒: float = 3.0) -> bool:
         return 响应对象.status_code == 200
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    # 所有响应均在本机生成。
+    响应 = Mock(status_code=200, text="OK")
+
+    # 示例1：检查是否能读取测试页面
+    with patch("requests.get", return_value=响应):
+        print(测试Google可访问性())
+
+    # 示例2：查看请求使用的超时与网址
+    with patch("requests.get", return_value=响应) as 请求:
+        测试Google可访问性()
+        print(请求.call_args)
+
+    # 示例3：服务返回限流状态
+    with patch("requests.get", return_value=Mock(status_code=429)):
+        print(测试Google可访问性())
+
+    # 示例4：网络读取超时
+    with patch("requests.get", side_effect=TimeoutError("读取超时")):
+        print(测试Google可访问性())
+
+    # 示例5：暂时停用的页面
+    with patch("requests.get", return_value=Mock(status_code=503)):
+        print(测试Google可访问性())
+
+    # 示例6：根据返回数据制作状态摘要
+    with patch("requests.get", return_value=响应):
+        结果 = 测试Google可访问性()
+        print("页面可访问" if 结果 else "暂缓任务")

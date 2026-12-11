@@ -29,27 +29,30 @@ def 获取外网IP():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取外网IP =====")
-    print("结果:", 获取外网IP())
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-配合说明文字输出 =====")
-    外网IP = 获取外网IP()
-    print("结果:", f"当前外网IP：{外网IP}")
+    with patch.object(requests, "get") as 请求:
+        print("示例1：服务返回地址")
+        请求.return_value = Mock(status_code=200, text="IP: 192.0.2.1")
+        print(获取外网IP())
 
-    print("\n===== 示例3：边界情况-判断是否成功获取 =====")
-    外网IP = 获取外网IP()
-    print("结果:", 外网IP is not None)
+        print("示例2：没有地址时返回文本")
+        请求.return_value.text = "unknown"
+        print(获取外网IP())
 
-    print("\n===== 示例4：边界情况-查看返回值类型 =====")
-    外网IP = 获取外网IP()
-    print("结果:", type(外网IP).__name__ if 外网IP is not None else None)
+        print("示例3：空响应")
+        请求.return_value.text = ""
+        print(获取外网IP())
 
-    print("\n===== 示例5：异常情况-网络失败时会返回None =====")
-    print("结果:", 获取外网IP())
+        print("示例4：服务器响应失败")
+        请求.return_value.status_code = 503
+        print(获取外网IP())
 
-    print("\n===== 示例6：应用场景-把当前公网地址写入服务器登记信息 =====")
-    服务器登记 = {
-        "节点名称": "采集节点01",
-        "外网IP": 获取外网IP(),
-    }
-    print("结果:", 服务器登记)
+        print("示例5：请求超时")
+        请求.side_effect = requests.Timeout("模拟超时")
+        print(获取外网IP())
+
+        print("示例6：应用场景：准备网络诊断记录")
+        请求.side_effect = None
+        请求.return_value = Mock(status_code=200, text="出口 192.0.2.8")
+        print({"出口": 获取外网IP() or "未知"})

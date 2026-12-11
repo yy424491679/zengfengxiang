@@ -5,6 +5,7 @@ def 取硬盘特征字():
     """获取一个基于系统文件内容生成的硬盘特征字。
 
     功能说明:
+        读取 Windows 系统文件 explorer.exe 的前 4096 字节，并将其 MD5 转为整数；系统文件变化后结果也可能变化。
         - 这个函数用于生成一个可重复获取的本机特征值，常用于做简单的设备标识。
         - 它当前不是直接读取硬盘序列号，而是读取系统文件的一部分内容后做哈希计算。
         - 如果读取失败或当前系统不支持，函数会返回 ``None``。
@@ -22,27 +23,30 @@ def 取硬盘特征字():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取硬盘特征字 =====")
-    print("结果:", 取硬盘特征字())
+    from unittest.mock import mock_open, patch
 
-    print("\n===== 示例2：基础用法-查看返回值类型 =====")
-    结果 = 取硬盘特征字()
-    print("结果:", type(结果).__name__ if 结果 is not None else None)
+    with patch("builtins.open", mock_open(read_data=b"demo")) as 打开:
+        print("示例1：固定的系统文件样本")
+        打开.return_value.read.return_value = b"demo"
+        print(取硬盘特征字())
 
-    print("\n===== 示例3：边界情况-判断是否获取成功 =====")
-    结果 = 取硬盘特征字()
-    print("结果:", 结果 is not None)
+        print("示例2：空文件也可计算")
+        打开.return_value.read.return_value = b""
+        print(取硬盘特征字())
 
-    print("\n===== 示例4：边界情况-转成字符串展示 =====")
-    结果 = 取硬盘特征字()
-    print("结果:", str(结果) if 结果 is not None else None)
+        print("示例3：内容变化后比较")
+        打开.return_value.read.return_value = b"updated"
+        print(取硬盘特征字())
 
-    print("\n===== 示例5：异常情况-不支持或失败时返回None =====")
-    print("结果:", 取硬盘特征字())
+        print("示例4：访问被拒绝")
+        打开.side_effect = PermissionError()
+        print(取硬盘特征字())
 
-    print("\n===== 示例6：应用场景-生成一条简单设备标识记录 =====")
-    设备记录 = {
-        "设备名": "收银机01",
-        "硬盘特征字": 取硬盘特征字(),
-    }
-    print("结果:", 设备记录)
+        print("示例5：系统文件不存在")
+        打开.side_effect = FileNotFoundError()
+        print(取硬盘特征字())
+
+        print("示例6：应用场景：检查两次读取是否一致")
+        打开.side_effect = None
+        首次 = 取硬盘特征字()
+        print("两次读取一致", 首次 == 取硬盘特征字())

@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 
+if __package__:
+    from ._取变量 import _取变量
+else:
+    from _取变量 import _取变量
+
+
 def 清空选中(单选变量: Any) -> bool:
     """
     功能说明:
@@ -21,12 +27,6 @@ def 清空选中(单选变量: Any) -> bool:
         return True
     except Exception:
         return False
-
-
-def _取变量(单选变量: Any) -> Any:
-    if isinstance(单选变量, (tuple, list)) and len(单选变量) >= 2:
-        return 单选变量[1]
-    return 单选变量
 
 
 if __name__ == "__main__":
@@ -66,4 +66,3 @@ if __name__ == "__main__":
     单选框模块.清空选中(变量)
     print("当前选择:", 单选框模块.取选中值(变量))
     窗口.destroy()
-

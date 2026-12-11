@@ -32,3 +32,25 @@ def 提取指定项_MySQL(序列: List[Tuple[Any, ...]], 索引: int) -> List[An
 
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    print("示例1 · 提取第二列")
+    print(提取指定项_MySQL([(1, "甲"), (2, "乙")], 1))
+
+    print("示例2 · 第一列索引为零")
+    print(提取指定项_MySQL([(1, "甲")], 0))
+
+    print("示例3 · 没有行")
+    print(提取指定项_MySQL([], 0))
+
+    print("示例4 · 索引超过列数")
+    print(提取指定项_MySQL([(1,)], 2))
+
+    print("示例5 · 缺少结果集")
+    print(提取指定项_MySQL(None, 0))
+
+    print("示例6 · 应用场景：从离线查询结果生成部门名单")
+    查询结果 = [(101, "财务"), (102, "研发"), (103, "客服")]
+    部门 = 提取指定项_MySQL(查询结果, 1)
+    print("部门清单", "、".join(部门))

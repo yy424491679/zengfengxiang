@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 
+if __package__:
+    from ._取变量 import _取变量
+else:
+    from _取变量 import _取变量
+
+
 def 选中(复选框变量: Any) -> bool:
     """
     功能说明:
@@ -22,12 +28,6 @@ def 选中(复选框变量: Any) -> bool:
         return True
     except Exception:
         return False
-
-
-def _取变量(复选框变量: Any) -> Any:
-    if isinstance(复选框变量, (tuple, list)) and len(复选框变量) >= 2:
-        return 复选框变量[1]
-    return 复选框变量
 
 
 if __name__ == "__main__":

@@ -87,29 +87,32 @@ def 取内存信息() -> dict:
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取内存信息 =====")
-    print("结果:", 取内存信息())
+    from unittest.mock import mock_open, patch
 
-    print("\n===== 示例2：基础用法-单独查看总内存 =====")
-    信息 = 取内存信息()
-    print("结果:", 信息.get("总内存_MB") if 信息 else None)
+    # 用虚构的 Linux 内存信息演示几种状态，不访问本机系统文件。
+    with patch.object(platform, "system", return_value="Linux"), patch.object(os.path, "exists", return_value=True), patch("builtins.open", mock_open()) as 读取:
+        print("示例1：查看总量和可用量")
+        读取.return_value.read.return_value = "MemTotal: 8192 kB\nMemAvailable: 4096 kB"
+        print(取内存信息())
 
-    print("\n===== 示例3：边界情况-获取失败时先判断空字典 =====")
-    信息 = 取内存信息()
-    print("是否为空字典:", 信息 == {})
+        print("示例2：只有旧版空闲字段")
+        读取.return_value.read.return_value = "MemTotal: 8192 kB\nMemFree: 2048 kB"
+        print(取内存信息())
 
-    print("\n===== 示例4：边界情况-查看内存使用率字段 =====")
-    信息 = 取内存信息()
-    print("结果:", 信息.get("使用率_%") if 信息 else None)
+        print("示例3：总量为零")
+        读取.return_value.read.return_value = "MemTotal: 0 kB"
+        print(取内存信息())
 
-    print("\n===== 示例5：异常情况-函数内部已做兜底处理 =====")
-    print("结果:", 取内存信息())
+        print("示例4：系统记录格式错误")
+        读取.return_value.read.return_value = "MemTotal: unknown"
+        print(取内存信息())
 
-    print("\n===== 示例6：应用场景-生成一条系统监控摘要 =====")
-    信息 = 取内存信息()
-    摘要 = {
-        "机器名": "办公主机A01",
-        "总内存_MB": 信息.get("总内存_MB") if 信息 else None,
-        "内存使用率_%": 信息.get("使用率_%") if 信息 else None,
-    }
-    print("结果:", 摘要)
+        print("示例5：文件访问被拒绝")
+        读取.side_effect = PermissionError()
+        print(取内存信息())
+
+        print("示例6：应用场景：给报告加入高负载提示")
+        读取.side_effect = None
+        读取.return_value.read.return_value = "MemTotal: 8192 kB\nMemAvailable: 512 kB"
+        占用 = 取内存信息().get("使用率_%", 0)
+        print("占用较高" if 占用 > 80 else "占用正常", 占用)

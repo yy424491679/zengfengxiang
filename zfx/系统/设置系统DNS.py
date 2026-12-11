@@ -85,34 +85,27 @@ def 设置系统DNS(适配器名: str, 主DNS: str, 备DNS: str = None) -> bool:
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-设置主DNS =====")
-    print("结果:", '例如：设置系统DNS("以太网", "8.8.8.8")')
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-同时设置主DNS和备DNS =====")
-    print("结果:", '例如：设置系统DNS("Wi-Fi", "223.5.5.5", "223.6.6.6")')
+    # 固定为 Windows 分支，并替换系统命令，示例不会写入网络设置。
+    with patch.object(platform, "system", return_value="Windows"), patch.object(subprocess, "run", return_value=Mock(returncode=0)) as 执行:
+        print("示例1：指定主服务器")
+        print(设置系统DNS("示例网卡", "192.0.2.53"))
 
-    print("\n===== 示例3：边界情况-示例默认不自动执行系统修改 =====")
-    是否执行 = False
-    if 是否执行:
-        print("结果:", 设置系统DNS("以太网", "8.8.8.8", "1.1.1.1"))
-    else:
-        print("结果:", "未执行 DNS 修改。")
+        print("示例2：同时指定备用")
+        print(设置系统DNS("示例网卡", "192.0.2.53", "192.0.2.54"))
 
-    print("\n===== 示例4：边界情况-通常需要管理员权限 =====")
-    print("结果:", "如果权限不足，函数会返回 False。")
+        print("示例3：非法主地址")
+        print(设置系统DNS("示例网卡", "bad"))
 
-    print("\n===== 示例5：异常情况-适配器名称写错也会失败 =====")
-    print("结果:", "例如适配器名不存在时，修改不会成功。")
+        print("示例4：非法备用地址")
+        print(设置系统DNS("示例网卡", "192.0.2.53", "bad"))
 
-    print("\n===== 示例6：应用场景-批量部署新电脑时按配置切换公共DNS =====")
-    配置 = {
-        "适配器名": "以太网",
-        "主DNS": "119.29.29.29",
-        "备DNS": "223.5.5.5",
-        "是否执行": False,
-    }
-    if 配置["是否执行"]:
-        结果 = 设置系统DNS(配置["适配器名"], 配置["主DNS"], 配置["备DNS"])
-        print("结果:", 结果)
-    else:
-        print("结果:", 配置)
+        print("示例5：命令返回失败")
+        执行.return_value.returncode = 1
+        print(设置系统DNS("示例网卡", "192.0.2.53"))
+
+        print("示例6：应用场景：为两个测试网卡登记配置结果")
+        执行.return_value.returncode = 0
+        for 名称 in ("办公", "测试"):
+            print(名称, 设置系统DNS(名称, "192.0.2.53"))

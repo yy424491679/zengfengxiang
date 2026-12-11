@@ -8,7 +8,8 @@ def 打印并退出(
         启用颜色: bool = True,
 ) -> None:
     """
-    打印内容后立即结束程序运行，可选彩色输出。
+    功能说明:
+        打印内容后立即结束程序运行，可选彩色输出。
     常用于开发调试阶段：快速输出信息后终止程序。
 
     支持的颜色名称如下（不区分大小写）：
@@ -104,3 +105,43 @@ def 打印并退出(
 
     finally:
         sys.exit(状态码)
+
+
+if __name__ == "__main__":
+    # 示例1：演示正常退出
+    try:
+        打印并退出("已保存")
+    except SystemExit as 结束:
+        print("退出码", 结束.code)
+
+    # 示例2：指定退出码
+    try:
+        打印并退出("输入错误", 状态码=2)
+    except SystemExit as 结束:
+        print(结束.code)
+
+    # 示例3：无消息退出
+    try:
+        打印并退出()
+    except SystemExit as 结束:
+        print(结束.code)
+
+    # 示例4：关闭终端配色
+    try:
+        打印并退出("完成", 启用颜色=False)
+    except SystemExit as 结束:
+        print(结束.code)
+
+    # 示例5：捕获失败退出而继续演示
+    try:
+        打印并退出("文件缺失", 状态码=1)
+    except SystemExit as 结束:
+        print("本次操作失败", 结束.code)
+
+    # 示例6：应用场景：校验导入表的列名
+    列名 = ["姓名"]
+    try:
+        if "编号" not in 列名:
+            打印并退出("缺少编号列", 状态码=2)
+    except SystemExit as 结束:
+        print("导入已结束，状态", 结束.code)

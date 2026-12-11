@@ -1,6 +1,7 @@
 def 获取最新一封邮件(服务器对象):
     """
-    从已连接的 POP3 服务器中获取最新的一封邮件内容。
+    功能说明:
+        从已连接的 POP3 服务器中获取最新的一封邮件内容。
 
     参数：
         - 服务器对象 (poplib.POP3)：已连接并登录的 POP3 服务器对象。
@@ -40,3 +41,42 @@ def 获取最新一封邮件(服务器对象):
         return 邮件完整内容  # 返回邮件的原始内容（字节序列）
     except Exception:
         return False  # 捕获异常并返回 False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 这里构造 POP3 服务器答复，不连接真实邮箱。
+    邮箱 = Mock()
+    邮箱.retr.side_effect = lambda 编号: (b"+OK", [f"Subject: mail-{编号}".encode(), b"", b"body"], 0)
+
+    # 示例1：读取当前邮箱的一封邮件
+    邮箱.stat.return_value = (1, 1 * 40)
+    print(获取最新一封邮件(邮箱))
+
+    # 示例2：有多封邮件时确定编号和顺序
+    邮箱.stat.return_value = (4, 4 * 40)
+    print(获取最新一封邮件(邮箱))
+
+    # 示例3：邮箱中没有邮件
+    邮箱.stat.return_value = (0, 0 * 40)
+    print(获取最新一封邮件(邮箱))
+
+    # 示例4：邮件只有一行
+    邮箱.stat.return_value = (1, 1 * 40)
+    邮箱.retr.side_effect = None
+    邮箱.retr.return_value = (b"+OK", [b"Subject: hello"], 0)
+    print(获取最新一封邮件(邮箱))
+
+    # 示例5：读取过程中断
+    邮箱.stat.return_value = (2, 2 * 40)
+    邮箱.retr.side_effect = OSError("连接中断")
+    print(获取最新一封邮件(邮箱))
+
+    # 示例6：从原文整理邮件主题清单
+    from email.parser import BytesParser
+    邮箱.stat.return_value = (3, 3 * 40)
+    邮箱.retr.side_effect = lambda 编号: (b"+OK", [f"Subject: mail-{编号}".encode(), b"", b"body"], 0)
+    结果 = 获取最新一封邮件(邮箱)
+    if 结果:
+        print(BytesParser().parsebytes(结果)["Subject"])

@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "zfx.文件"
+
+
 from typing import Iterable
 
 if __package__:
@@ -67,30 +75,44 @@ def 封装代码_普通编译V3(
 
 
 if __name__ == "__main__":
-    print("===== 示例1：普通命令行程序 =====")
-    print(
-        '''封装代码_普通编译V3(
-    脚本路径=r"D:\\Python源码\\主程序.py",
-    控制台模式="显示",
-)'''
-    )
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
 
-    print("\n===== 示例2：GUI程序、图标和自定义名称 =====")
-    print(
-        '''封装代码_普通编译V3(
-    脚本路径=r"D:\\Python源码\\界面程序.py",
-    程序名称="我的软件",
-    图标路径=r"D:\\Python源码\\图标.ico",
-    控制台模式="自动",
-)'''
-    )
+    with TemporaryDirectory() as 临时目录:
+        根目录 = Path(临时目录)
+        import os
+        import subprocess
+        from unittest.mock import patch
 
-    print("\n===== 示例3：携带资源和隐藏导入 =====")
-    print(
-        '''封装代码_普通编译V3(
-    脚本路径=r"D:\\Python源码\\主程序.py",
-    附加文件={r"D:\\Python源码\\配置.json": "."},
-    隐藏导入=["requests", "pandas"],
-    排除模块=["pytest"],
-)'''
-    )
+        脚本 = 根目录 / "报表.py"
+        脚本.write_text("print(42)", encoding="utf-8")
+        输出 = 根目录 / "dist"
+        输出.mkdir()
+        # 用样本产物代替真正的构建，让示例可以核对程序路径。
+        产物目录 = 输出 / "报表"
+        产物目录.mkdir(exist_ok=True)
+        产物 = 产物目录 / ("报表.exe" if os.name == "nt" else "报表")
+        产物.touch()
+        with patch.object(subprocess, "run") as 打包:
+            print("示例1：普通打包请求")
+            print(封装代码_普通编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False))
+
+            print("示例2：默认入口和额外导入")
+            print(封装代码_普通编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False, 隐藏导入=["csv"]))
+
+            print("示例3：保留已有输出")
+            print(封装代码_普通编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False, 覆盖输出=False))
+
+            print("示例4：入口不存在")
+            print(封装代码_普通编译V3(根目录 / "缺失.py", 输出目录=str(根目录 / "dist"), 显示命令=False))
+
+            print("示例5：工具执行失败")
+            打包.side_effect = subprocess.CalledProcessError(2, "模拟打包")
+            print(封装代码_普通编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False))
+
+            print("示例6：应用场景：为报表程序一并收集资源")
+            打包.side_effect = None
+            模板 = 根目录 / "模板.txt"
+            模板.write_text("金额", encoding="utf-8")
+            结果 = 封装代码_普通编译V3(脚本, 输出目录=str(根目录 / "dist"), 显示命令=False, 附加文件={str(模板): "assets"})
+            print("构建记录", 结果)

@@ -6,7 +6,7 @@ def 求平方根(数值: SupportsFloat) -> Optional[float]:
     """
     计算数值的平方根。
 
-    功能说明：
+    功能说明:
         - 使用 math.sqrt 计算平方根。
         - 支持所有可转换为 float 的输入类型（如 int、float、可数值字符串等）。
         - 若输入为负数，或无法转换为浮点数，则返回 None。
@@ -31,3 +31,26 @@ def 求平方根(数值: SupportsFloat) -> Optional[float]:
         return math.sqrt(x)
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 正整数")
+    print(求平方根(9))
+
+    print("示例2 · 零值")
+    print(求平方根(0))
+
+    print("示例3 · 负数超出定义域")
+    print(求平方根(-1))
+
+    print("示例4 · 带小数的数值")
+    print(求平方根(2.5))
+
+    print("示例5 · 非数值输入")
+    print(求平方根("未知"))
+
+    print("示例6 · 应用场景：给输入表中的数值生成结果列")
+    输入表 = [1, 4, 9, -1]
+    for 编号, 数值 in enumerate(输入表, start=1):
+        结果 = 求平方根(数值)
+        print(编号, 数值, "无法计算" if 结果 is None else 结果)

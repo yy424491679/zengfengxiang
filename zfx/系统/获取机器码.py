@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "zfx.系统"
+
+# 保留旧版脚本可以从本模块导入的辅助名称。
 import hashlib
 import uuid
 from typing import List, Optional
@@ -8,6 +16,8 @@ try:
     import winreg
 except Exception:
     winreg = None
+from ._win_取_machine_guid import _win_取_machine_guid
+from ._取_mac_十六进制 import _取_mac_十六进制
 
 
 def 获取机器码(长度: int = 16, 分组: int = 0) -> Optional[str]:
@@ -55,55 +65,25 @@ def 获取机器码(长度: int = 16, 分组: int = 0) -> Optional[str]:
         return None
 
 
-def _win_取_machine_guid() -> Optional[str]:
-    try:
-        if winreg is None:
-            return None
-
-        键对象 = winreg.OpenKey(
-            winreg.HKEY_LOCAL_MACHINE,
-            r"SOFTWARE\Microsoft\Cryptography",
-            0,
-            winreg.KEY_READ,
-        )
-        值, _ = winreg.QueryValueEx(键对象, "MachineGuid")
-        if isinstance(值, str):
-            值 = 值.strip()
-            return 值 if 值 else None
-        return None
-    except Exception:
-        return None
-
-
-def _取_mac_十六进制() -> Optional[str]:
-    try:
-        node = uuid.getnode()
-        if not isinstance(node, int) or node <= 0:
-            return None
-        return f"{node:012X}"
-    except Exception:
-        return None
-
-
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-使用默认参数获取机器码 =====")
-    print("结果:", 获取机器码())
+    from unittest.mock import patch
 
-    print("\n===== 示例2：基础用法-自定义长度 =====")
-    print("结果:", 获取机器码(24))
+    with patch("__main__._win_取_machine_guid", return_value="示例机器"), patch("__main__._取_mac_十六进制", return_value="020000000001"):
+        print("示例1：默认长度")
+        print(获取机器码())
 
-    print("\n===== 示例3：边界情况-按4位分组显示 =====")
-    print("结果:", 获取机器码(16, 4))
+        print("示例2：截取八码")
+        print(获取机器码(8))
 
-    print("\n===== 示例4：边界情况-非法长度会返回None =====")
-    print("结果:", 获取机器码(0))
+        print("示例3：分组显示")
+        print(获取机器码(12, 4))
 
-    print("\n===== 示例5：异常情况-非法分组参数会返回None =====")
-    print("结果:", 获取机器码(16, -1))
+        print("示例4：长度为零")
+        print(获取机器码(0))
 
-    print("\n===== 示例6：应用场景-生成一条设备授权登记信息 =====")
-    授权信息 = {
-        "客户名称": "演示客户A",
-        "机器码": 获取机器码(16, 4),
-    }
-    print("结果:", 授权信息)
+        print("示例5：不合法的分组")
+        print(获取机器码(8, -1))
+
+        print("示例6：应用场景：为设备台账生成可读编号")
+        编号 = 获取机器码(16, 4)
+        print({"资产编号": 编号, "用途": "报表终端"})

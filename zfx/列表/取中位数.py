@@ -46,3 +46,25 @@ def 取中位数(序列: List[Any]) -> Tuple[Any, bool]:
 
     except Exception:
         return None, False
+
+
+if __name__ == "__main__":
+    print("示例1 · 三个读数")
+    print(取中位数([3, 1, 8]))
+
+    print("示例2 · 只有一个值")
+    print(取中位数([5]))
+
+    print("示例3 · 没有读数")
+    print(取中位数([]))
+
+    print("示例4 · 包含负数和零")
+    print(取中位数([-3, 0, 3]))
+
+    print("示例5 · 缺少列表")
+    print(取中位数(None))
+
+    print("示例6 · 应用场景：按班次整理温度读数")
+    每日记录 = {"早班": [17, 18, 20], "晚班": [19, 17, 16]}
+    for 班次, 温度 in 每日记录.items():
+        print(班次, "统计结果", 取中位数(温度))

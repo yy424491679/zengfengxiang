@@ -3,7 +3,8 @@ import poplib
 
 def 登录(服务器地址, 用户名, 密码):
     """
-    尝试连接到指定的 POP3 服务器并登录邮箱账户（仅支持使用 110 端口的非加密协议）。
+    功能说明:
+        尝试连接到指定的 POP3 服务器并登录邮箱账户（仅支持使用 110 端口的非加密协议）。
 
     参数：
         - 服务器地址 (str)：POP3 服务器的地址，例如 'pop.服务器.com'。
@@ -42,3 +43,44 @@ def 登录(服务器地址, 用户名, 密码):
             return False  # 登录失败
     except Exception:
         return False  # 捕获异常并返回 False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    服务 = Mock()
+    服务.user.return_value = b"+OK"
+    服务.pass_.return_value = b"+OK"
+
+    # 示例1：登录取得连接
+    with patch("poplib.POP3", return_value=服务):
+        print(登录("mail.example.org", "reader", "示例密码") is 服务)
+
+    # 示例2：确认服务端口
+    with patch("poplib.POP3", return_value=服务) as 建立连接:
+        登录("mail.example.org", "reader", "示例密码")
+        print(建立连接.call_args)
+
+    # 示例3：用户被拒绝
+    服务.user.return_value = b"-ERR"
+    with patch("poplib.POP3", return_value=服务):
+        print(登录("mail.example.org", "", "示例密码"))
+
+    # 示例4：密码被拒绝
+    服务.user.return_value = b"+OK"
+    服务.pass_.return_value = b"-ERR"
+    with patch("poplib.POP3", return_value=服务):
+        print(登录("mail.example.org", "reader", ""))
+
+    # 示例5：无法连接
+    with patch("poplib.POP3", side_effect=ConnectionError()):
+        print(登录("mail.example.org", "reader", "示例密码"))
+
+    # 示例6：登录后统计邮件并退出
+    服务.pass_.return_value = b"+OK"
+    服务.stat.return_value = (4, 2000)
+    with patch("poplib.POP3", return_value=服务):
+        连接 = 登录("mail.example.org", "reader", "示例密码")
+        if 连接:
+            print("未删除的邮件数", 连接.stat()[0])
+            连接.quit()

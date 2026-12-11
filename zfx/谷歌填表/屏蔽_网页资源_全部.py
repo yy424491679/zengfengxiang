@@ -1,11 +1,12 @@
 def 屏蔽_网页资源_全部(驱动器对象):
     """
-    屏蔽网页中的所有高开销资源类型，包括图片、视频、字体、图标等，适用于极致加载优化场景。
+    功能说明:
+        屏蔽网页中的所有高开销资源类型，包括图片、视频、字体、图标等，适用于极致加载优化场景。
 
     参数：
         - 驱动器对象：Selenium Chrome 浏览器驱动对象（webdriver.Chrome 实例）
 
-    功能说明：
+    使用说明：
         本函数通过 Chrome DevTools 协议（CDP）屏蔽常见的媒体与视觉资源，
         可在执行自动化任务、表单填报、数据提取时大幅提升页面加载速度、减少带宽占用。
 
@@ -57,3 +58,38 @@ def 屏蔽_网页资源_全部(驱动器对象):
         })
     except Exception:
         pass
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 驱动和元素都是模拟对象，不会打开浏览器。
+    驱动 = Mock()
+    元素 = Mock()
+
+    # 示例1：查看下发给浏览器的资源规则
+    屏蔽_网页资源_全部(驱动)
+    print(驱动.execute_cdp_cmd.call_args)
+
+    # 示例2：在独立会话应用规则
+    第二页 = Mock()
+    屏蔽_网页资源_全部(第二页)
+    print(第二页.execute_cdp_cmd.call_count)
+
+    # 示例3：观察此接口的返回值
+    print(屏蔽_网页资源_全部(驱动))
+
+    # 示例4：浏览器不可用
+    print(屏蔽_网页资源_全部(None))
+
+    # 示例5：驱动不支持网络控制命令
+    驱动.execute_cdp_cmd.side_effect = RuntimeError("模拟旧驱动")
+    print(屏蔽_网页资源_全部(驱动))
+
+    # 示例6：核对测试资源是否会被规则匹配
+    from fnmatch import fnmatch
+    驱动.execute_cdp_cmd.side_effect = None
+    屏蔽_网页资源_全部(驱动)
+    规则 = 驱动.execute_cdp_cmd.call_args.args[1]["urls"]
+    for 文件 in ["cover.png", "intro.mp4", "icon.svg", "font.woff", "index.html"]:
+        print(文件, "匹配规则" if any(fnmatch(文件, 项) for 项 in 规则) else "放行")

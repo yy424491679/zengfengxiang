@@ -32,3 +32,26 @@ def 插入元素(序列: List[Any], 位置: int, 元素: Any) -> Tuple[List[Any]
         return 新序列, True
     except Exception:
         return [], False
+
+
+if __name__ == "__main__":
+    print("示例1 · 插入中间")
+    print(插入元素(["甲", "丙"], 1, "乙"))
+
+    print("示例2 · 空列表中插入")
+    print(插入元素([], 0, "首项"))
+
+    print("示例3 · 插到开头")
+    print(插入元素([1, 2], 0, 0))
+
+    print("示例4 · 索引越过末尾")
+    print(插入元素([1], 9, 2))
+
+    print("示例5 · 缺少列表")
+    print(插入元素(None, 0, 1))
+
+    print("示例6 · 应用场景：插入临时会议并核对新顺序")
+    日程 = ["晨会", "交接"]
+    新日程, 成功 = 插入元素(日程, 1, "客户会议")
+    for 序号, 会议 in enumerate(新日程, start=1):
+        print(序号, 会议)

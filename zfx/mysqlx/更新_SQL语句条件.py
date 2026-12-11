@@ -10,9 +10,11 @@ def 更新_SQL语句条件(
     值字典: Mapping[str, Any],
     条件: str,
 ) -> bool:
-    """根据值字典与 WHERE 条件更新指定表的数据。
-
+    """
     功能说明:
+        根据值字典与 WHERE 条件更新指定表的数据。
+
+    使用说明：
         - 将 值字典 转换为 UPDATE 的 SET 子句（参数化 %s）；
         - 条件为原生 SQL WHERE 字符串（不包含 WHERE 关键字）；
         - 执行成功返回 True，失败返回 False；
@@ -61,3 +63,35 @@ def 更新_SQL语句条件(
 
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.rowcount = 1
+
+    # 示例1：向模拟数据库提交一次操作
+    print(更新_SQL语句条件(连接, "books", {"copies": 2}, "id = 17"))
+
+    # 示例2：查看实际的 SQL 与参数
+    更新_SQL语句条件(连接, "books", {"copies": 2}, "id = 17")
+    print(游标.execute.call_args)
+
+    # 示例3：空表名、字段、条件或 SQL
+    print(更新_SQL语句条件(连接, "books", {}, "id = 17"))
+
+    # 示例4：数据库拒绝操作
+    游标.execute.side_effect = PermissionError("模拟拒绝写入")
+    print(更新_SQL语句条件(连接, "books", {"copies": 2}, "id = 17"))
+
+    # 示例5：调用时连接已经断开
+    print(更新_SQL语句条件(None, "books", {"copies": 2}, "id = 17"))
+
+    # 示例6：为应用记录提交结果与事务状态
+    游标.execute.side_effect = None
+    连接.reset_mock()
+    已完成 = 更新_SQL语句条件(连接, "books", {"copies": 2}, "id = 17")
+    print({"结果": "库存已调整" if 已完成 else "待复查", "已提交": 连接.commit.called})

@@ -25,21 +25,31 @@ def 取剪辑版内容到十六进制():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-普通文本转十六进制 =====")
-    pyperclip.copy("ABC")
-    print("结果:", 取剪辑版内容到十六进制())
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-中文文本转十六进制 =====")
-    pyperclip.copy("你好")
-    print("结果:", 取剪辑版内容到十六进制())
+    with patch.object(pyperclip, "paste") as 粘贴:
+        print("示例1：普通文本")
+        粘贴.return_value = "order"
+        print(取剪辑版内容到十六进制())
 
-    print("\n===== 示例3：边界情况-空字符串转十六进制 =====")
-    pyperclip.copy("")
-    print("结果:", 取剪辑版内容到十六进制())
+        print("示例2：中文文本")
+        粘贴.return_value = "订单"
+        print(取剪辑版内容到十六进制())
 
-    print("\n===== 示例4：边界情况-带空格文本也能转换 =====")
-    pyperclip.copy("A B")
-    print("结果:", 取剪辑版内容到十六进制())
+        print("示例3：空内容")
+        粘贴.return_value = ""
+        print(取剪辑版内容到十六进制())
 
-    print("\n===== 示例5：异常情况-函数内部失败时返回None =====")
-    print("结果:", 取剪辑版内容到十六进制())
+        print("示例4：保留换行")
+        粘贴.return_value = "早班\n晚班"
+        print(取剪辑版内容到十六进制())
+
+        print("示例5：当前无法读取")
+        粘贴.side_effect = RuntimeError("模拟占用")
+        print(取剪辑版内容到十六进制())
+
+        print("示例6：应用场景：读取订单编号供下一步校验")
+        粘贴.side_effect = None
+        粘贴.return_value = "ORD-12"
+        编号 = 取剪辑版内容到十六进制()
+        print({"订单记录": 编号} if 编号 else "没有可用编号")

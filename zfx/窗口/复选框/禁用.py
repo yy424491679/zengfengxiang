@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 
+if __package__:
+    from ._取控件 import _取控件
+else:
+    from _取控件 import _取控件
+
+
 def 禁用(复选框对象: Any) -> bool:
     """
     功能说明:
@@ -22,12 +28,6 @@ def 禁用(复选框对象: Any) -> bool:
         return True
     except Exception:
         return False
-
-
-def _取控件(复选框对象: Any) -> Any:
-    if isinstance(复选框对象, (tuple, list)) and len(复选框对象) >= 1:
-        return 复选框对象[0]
-    return 复选框对象
 
 
 if __name__ == "__main__":

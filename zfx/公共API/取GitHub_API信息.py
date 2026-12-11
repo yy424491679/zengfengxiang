@@ -3,9 +3,10 @@ import requests
 
 def 取GitHub_API信息() -> dict | None:
     """
-    获取 GitHub 公共 API 根端点信息。
-
     功能说明:
+        获取 GitHub 公共 API 根端点信息。
+
+    使用说明：
         访问 GitHub 官方公共接口:
             https://api.github.com
         该接口为 GitHub REST API 的根端点，无需认证即可访问。
@@ -33,3 +34,39 @@ def 取GitHub_API信息() -> dict | None:
         return None
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    # 所有响应均在本机生成。
+    响应 = Mock(status_code=200, text="")
+    响应.json.return_value = {"repository_url": "https://api.example.org/repos/{owner}/{repo}"}
+
+    # 示例1：读取模拟服务记录
+    with patch("requests.get", return_value=响应):
+        print(取GitHub_API信息())
+
+    # 示例2：查看请求使用的超时与网址
+    with patch("requests.get", return_value=响应) as 请求:
+        取GitHub_API信息()
+        print(请求.call_args)
+
+    # 示例3：服务返回限流状态
+    with patch("requests.get", return_value=Mock(status_code=429)):
+        print(取GitHub_API信息())
+
+    # 示例4：网络读取超时
+    with patch("requests.get", side_effect=TimeoutError("读取超时")):
+        print(取GitHub_API信息())
+
+    # 示例5：服务返回空对象
+    空响应 = Mock(status_code=200)
+    空响应.json.return_value = {}
+    with patch("requests.get", return_value=空响应):
+        print(取GitHub_API信息())
+
+    # 示例6：根据返回数据制作状态摘要
+    with patch("requests.get", return_value=响应):
+        结果 = 取GitHub_API信息()
+        print(结果.get("repository_url") if isinstance(结果, dict) else "服务未返回数据")

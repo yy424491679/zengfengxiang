@@ -5,7 +5,7 @@ def 求次方(基数: SupportsFloat, 指数: SupportsFloat) -> Optional[float]:
     """
     计算基数的指定次方（base ** exponent）。
 
-    功能说明：
+    功能说明:
         - 执行幂运算：基数 ** 指数。
         - 支持所有可转换为 float 的类型，例如 int、float、可数值字符串等。
         - 当运算结果数学上无定义（如负数开小数次方）、或输入无法转换为数值时返回 None。
@@ -33,3 +33,25 @@ def 求次方(基数: SupportsFloat, 指数: SupportsFloat) -> Optional[float]:
         return float(x ** y)
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 计算立方")
+    print(求次方(2, 3))
+
+    print("示例2 · 指数为零")
+    print(求次方(5, 0))
+
+    print("示例3 · 负指数")
+    print(求次方(2, -2))
+
+    print("示例4 · 平方根形式")
+    print(求次方(9, 0.5))
+
+    print("示例5 · 无效底数")
+    print(求次方("无", 3))
+
+    print("示例6 · 应用场景：估算材料数量的逐轮增长")
+    初始数量 = 3
+    for 轮数 in [1, 2, 3]:
+        print("第", 轮数, "轮数量", 初始数量 * 求次方(2, 轮数))

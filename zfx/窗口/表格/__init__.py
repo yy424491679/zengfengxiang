@@ -1,10 +1,10 @@
-from .删除选中行 import 删除选中行
-from .取全部行 import 取全部行
-from .取列名列表 import 取列名列表
-from .取行数 import 取行数
-from .取选中行 import 取选中行
-from .添加 import 添加
-from .添加列 import 添加列
-from .添加行 import 添加行
-from .清空 import 清空
-from .设置列宽 import 设置列宽
+from .删除选中行 import 删除选中行 as 删除选中行
+from .取全部行 import 取全部行 as 取全部行
+from .取列名列表 import 取列名列表 as 取列名列表
+from .取行数 import 取行数 as 取行数
+from .取选中行 import 取选中行 as 取选中行
+from .添加 import 添加 as 添加
+from .添加列 import 添加列 as 添加列
+from .添加行 import 添加行 as 添加行
+from .清空 import 清空 as 清空
+from .设置列宽 import 设置列宽 as 设置列宽

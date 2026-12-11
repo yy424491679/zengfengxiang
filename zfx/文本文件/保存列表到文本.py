@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from typing import Any, List
 
 if __name__ == "__main__" and not __package__:

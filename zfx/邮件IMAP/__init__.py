@@ -1,16 +1,16 @@
-from .删除邮件 import 删除邮件
-from .搜索邮件_取当日邮件 import 搜索邮件_取当日邮件
-from .搜索邮件_按主题 import 搜索邮件_按主题
-from .搜索邮件_按发件人 import 搜索邮件_按发件人
-from .搜索邮件_按收件人 import 搜索邮件_按收件人
-from .搜索邮件_按收件人和日期 import 搜索邮件_按收件人和日期
-from .搜索邮件_按日期 import 搜索邮件_按日期
-from .搜索邮件_自定义条件 import 搜索邮件_自定义条件
-from .搜索邮件_获取全部 import 搜索邮件_获取全部
-from .登录邮箱 import 登录邮箱
-from .获取文件夹列表 import 获取文件夹列表
-from .读取邮件内容_智能解析 import 读取邮件内容_智能解析
-from .读取邮件内容_原始内容 import 读取邮件内容_原始内容
-from .连接服务器 import 连接服务器
-from .退出邮箱 import 退出邮箱
-from .选择文件夹 import 选择文件夹
+from .删除邮件 import 删除邮件 as 删除邮件
+from .搜索邮件_取当日邮件 import 搜索邮件_取当日邮件 as 搜索邮件_取当日邮件
+from .搜索邮件_按主题 import 搜索邮件_按主题 as 搜索邮件_按主题
+from .搜索邮件_按发件人 import 搜索邮件_按发件人 as 搜索邮件_按发件人
+from .搜索邮件_按收件人 import 搜索邮件_按收件人 as 搜索邮件_按收件人
+from .搜索邮件_按收件人和日期 import 搜索邮件_按收件人和日期 as 搜索邮件_按收件人和日期
+from .搜索邮件_按日期 import 搜索邮件_按日期 as 搜索邮件_按日期
+from .搜索邮件_自定义条件 import 搜索邮件_自定义条件 as 搜索邮件_自定义条件
+from .搜索邮件_获取全部 import 搜索邮件_获取全部 as 搜索邮件_获取全部
+from .登录邮箱 import 登录邮箱 as 登录邮箱
+from .获取文件夹列表 import 获取文件夹列表 as 获取文件夹列表
+from .读取邮件内容_原始内容 import 读取邮件内容_原始内容 as 读取邮件内容_原始内容
+from .读取邮件内容_智能解析 import 读取邮件内容_智能解析 as 读取邮件内容_智能解析
+from .连接服务器 import 连接服务器 as 连接服务器
+from .退出邮箱 import 退出邮箱 as 退出邮箱
+from .选择文件夹 import 选择文件夹 as 选择文件夹

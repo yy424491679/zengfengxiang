@@ -1,6 +1,6 @@
 def 页面_获取元素列表(页面, 容器选择器: str, 标签: str = None):
     """
-    功能：
+    功能说明:
         获取指定容器下的多个元素对象，并以列表形式返回。
         可用于批量处理，如遍历商品卡片、列表项等。
 
@@ -54,3 +54,37 @@ def 页面_获取元素列表(页面, 容器选择器: str, 标签: str = None):
     except Exception as e:
         print(f"获取元素列表失败：容器={容器选择器}, 标签={标签}, 错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+    页面.query_selector_all.return_value = [Mock(), Mock()]
+
+    # 示例1：读取一个模拟页面
+    print(页面_获取元素列表(页面, "#items", "li"))
+
+    # 示例2：更换选择器或读取选项
+    print(页面_获取元素列表(页面, ".card"))
+
+    # 示例3：空内容或无匹配节点
+    页面.query_selector_all.return_value = []
+    print(页面_获取元素列表(页面, "#empty", "li"))
+
+    # 示例4：无页面对象
+    print(页面_获取元素列表(None, "#items", "li"))
+
+    # 示例5：页面关闭导致操作失败
+    页面.query_selector_all.side_effect = RuntimeError("页面已关闭")
+    print(页面_获取元素列表(页面, "#items", "li"))
+
+    # 示例6：整理书目页的读取结果
+    页面.query_selector_all.side_effect = None
+    页面.query_selector_all.return_value = [Mock(), Mock()]
+    for 节点, 书名 in zip(页面.query_selector_all.return_value, ["春日", "夏夜"]):
+        节点.inner_text.return_value = 书名
+    结果 = 页面_获取元素列表(页面, "#items", "li")
+    for 编号, 节点 in enumerate(结果 or [], 1):
+        print("书目", 编号, 节点.inner_text())

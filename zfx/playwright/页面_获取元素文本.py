@@ -1,7 +1,7 @@
 def 页面_获取元素文本(页面, 选择器: str, 等待可见: bool = True, 超时毫秒: int = 30000,
                去除首尾空白: bool = True, 折叠空白: bool = True):
     """
-    功能：
+    功能说明:
         获取指定元素的可见文本（Playwright 的 page.inner_text()）。
         默认在获取前等待元素“可见”，并对文本做基础清洗（去首尾空白、折叠连续空白）。
 
@@ -46,3 +46,34 @@ def 页面_获取元素文本(页面, 选择器: str, 等待可见: bool = True,
     except Exception as e:
         print(f"获取元素文本失败：selector={选择器}，错误：{e}")
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 模拟已打开的页面，示例不会启动浏览器。
+    页面 = Mock()
+    页面.inner_text.return_value = "  春日\n  新品  "
+
+    # 示例1：读取一个模拟页面
+    print(页面_获取元素文本(页面, ".title"))
+
+    # 示例2：更换选择器或读取选项
+    print(页面_获取元素文本(页面, ".title", 去除首尾空白=False, 折叠空白=False))
+
+    # 示例3：空内容或无匹配节点
+    页面.inner_text.return_value = ""
+    print(页面_获取元素文本(页面, ".title", 等待可见=False))
+
+    # 示例4：无页面对象
+    print(页面_获取元素文本(None, ".title"))
+
+    # 示例5：页面关闭导致操作失败
+    页面.inner_text.side_effect = RuntimeError("页面已关闭")
+    print(页面_获取元素文本(页面, ".title"))
+
+    # 示例6：整理书目页的读取结果
+    页面.inner_text.side_effect = None
+    页面.inner_text.return_value = "  春日\n  新品  "
+    结果 = 页面_获取元素文本(页面, ".title")
+    print({"标题": 结果} if 结果 else "待补标题")

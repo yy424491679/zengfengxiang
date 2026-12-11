@@ -1,4 +1,4 @@
-﻿from typing import List
+from typing import List
 
 
 def 取包含关键词的行(文件路径: str, 关键词: str) -> List[str]:

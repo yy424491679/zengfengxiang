@@ -16,29 +16,35 @@ def 强制重启():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-本函数无参数 =====")
-    print("结果:", "直接调用 强制重启() 就会执行重启命令。")
+    from unittest.mock import patch
 
-    print("\n===== 示例2：边界情况-示例默认不自动执行危险操作 =====")
-    是否执行 = False
-    if 是否执行:
+    # 用模拟命令记录调用，系统不会实际执行。
+    with patch.object(os, "system", return_value=0) as 系统命令:
+        print("示例1：查看一次操作")
+        结果 = 强制重启()
+        print(系统命令.call_count, 结果)
+
+        print("示例2：检查指令内容")
         强制重启()
-    else:
-        print("结果:", "未执行重启命令。")
+        print(系统命令.call_args.args[0])
 
-    print("\n===== 示例3：边界情况-适合更新后重启 =====")
-    print("结果:", "例如安装补丁完成后再判断是否重启。")
+        print("示例3：命令返回非零状态")
+        系统命令.return_value = 1
+        print(强制重启())
 
-    print("\n===== 示例4：异常情况-命令失败时函数内部会忽略异常 =====")
-    print("结果:", "如果环境不支持或权限不足，函数不会主动抛错。")
+        print("示例4：系统拒绝执行")
+        系统命令.side_effect = PermissionError("模拟拒绝")
+        print(强制重启())
 
-    print("\n===== 示例5：异常情况-调用前请先保存当前工作 =====")
-    print("结果:", "重启会中断当前程序和文档。")
-
-    print("\n===== 示例6：应用场景-自动更新结束后按条件决定是否重启 =====")
-    更新是否完成 = True
-    是否执行重启 = False
-    if 更新是否完成 and 是否执行重启:
+        print("示例5：恢复可用后重新请求")
+        系统命令.side_effect = None
+        系统命令.return_value = 0
         强制重启()
-    else:
-        print("结果:", {"更新是否完成": 更新是否完成, "是否执行重启": 是否执行重启})
+        print(系统命令.called)
+
+        print("示例6：应用场景：在维护流程中核对操作记录")
+        系统命令.reset_mock()
+        已确认维护窗口 = True
+        if 已确认维护窗口:
+            强制重启()
+        print("已发出指令", 系统命令.call_count, "次")

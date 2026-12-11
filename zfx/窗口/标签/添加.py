@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from typing import Any, Optional
 import tkinter as tk
@@ -88,7 +88,7 @@ if __name__ == "__main__":
     窗口.destroy()
 
     print("\n===== 示例5：父容器无效 =====")
-    print("结果:", 标签模块.添加(None, "文字"))
+    print("结果:", 标签模块.添加(object(), "文字"))
 
     print("\n===== 示例6：应用场景-添加表单说明文字 =====")
     窗口 = 父窗口模块.创建("登录", "320x200")

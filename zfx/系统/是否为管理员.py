@@ -19,29 +19,30 @@ def 是否为管理员():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接判断当前权限 =====")
-    print("结果:", 是否为管理员())
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-配合说明文字输出 =====")
-    if 是否为管理员():
-        print("结果:", "当前是管理员权限。")
-    else:
-        print("结果:", "当前不是管理员权限。")
+    with patch.object(ctypes, "windll", Mock(), create=True) as 系统库:
+        print("示例1：管理员账户")
+        系统库.shell32.IsUserAnAdmin.return_value = 1
+        print(是否为管理员())
 
-    print("\n===== 示例3：边界情况-查看返回值类型 =====")
-    结果 = 是否为管理员()
-    print("结果:", type(结果).__name__)
+        print("示例2：普通账户")
+        系统库.shell32.IsUserAnAdmin.return_value = 0
+        print(是否为管理员())
 
-    print("\n===== 示例4：边界情况-用于决定是否继续执行高权限操作 =====")
-    结果 = 是否为管理员()
-    print("结果:", {"是否允许继续": 结果})
+        print("示例3：系统返回其他非零值")
+        系统库.shell32.IsUserAnAdmin.return_value = 2
+        print(是否为管理员())
 
-    print("\n===== 示例5：异常情况-检测失败时会返回False =====")
-    print("结果:", 是否为管理员())
+        print("示例4：接口不存在")
+        系统库.shell32.IsUserAnAdmin.side_effect = AttributeError()
+        print(是否为管理员())
 
-    print("\n===== 示例6：应用场景-执行系统设置前先判断权限 =====")
-    if 是否为管理员():
-        处理结果 = "可以继续执行管理员操作"
-    else:
-        处理结果 = "请先以管理员身份运行程序"
-    print("结果:", 处理结果)
+        print("示例5：查询失败")
+        系统库.shell32.IsUserAnAdmin.side_effect = PermissionError()
+        print(是否为管理员())
+
+        print("示例6：应用场景：根据权限选择可用的菜单")
+        系统库.shell32.IsUserAnAdmin.side_effect = None
+        系统库.shell32.IsUserAnAdmin.return_value = 0
+        print("显示管理菜单" if 是否为管理员() else "显示普通菜单")

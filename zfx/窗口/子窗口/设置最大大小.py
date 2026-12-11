@@ -6,6 +6,12 @@ from typing import Any, Optional, Sequence, Tuple, Union
 窗口大小类型 = Union[str, Sequence[int], int]
 
 
+if __package__:
+    from ._解析宽高限制 import _解析窗口大小
+else:
+    from _解析宽高限制 import _解析窗口大小
+
+
 def 设置最大大小(子窗口对象: Any, 大小: 窗口大小类型, 高度: Optional[int] = None) -> bool:
     """
     功能说明:
@@ -31,31 +37,6 @@ def 设置最大大小(子窗口对象: Any, 大小: 窗口大小类型, 高度:
         return True
     except Exception:
         return False
-
-
-def _解析窗口大小(大小: 窗口大小类型, 高度: Optional[int] = None) -> Optional[Tuple[int, int]]:
-    try:
-        if 高度 is not None:
-            宽度值 = int(大小)
-            高度值 = int(高度)
-        elif isinstance(大小, str):
-            标准大小 = 大小.lower().replace(" ", "")
-            if "x" not in 标准大小:
-                return None
-            宽度文本, 高度文本 = 标准大小.split("x", 1)
-            宽度值 = int(宽度文本)
-            高度值 = int(高度文本)
-        elif isinstance(大小, Sequence) and len(大小) == 2:
-            宽度值 = int(大小[0])
-            高度值 = int(大小[1])
-        else:
-            return None
-
-        if 宽度值 <= 0 or 高度值 <= 0:
-            return None
-        return 宽度值, 高度值
-    except Exception:
-        return None
 
 
 if __name__ == "__main__":

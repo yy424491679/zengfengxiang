@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any, Callable
 
 
+if __package__:
+    from ._执行回调 import _执行回调
+else:
+    from _执行回调 import _执行回调
+
+
 def 绑定点击事件(单选框对象: Any, 回调函数: Callable[..., Any]) -> bool:
     """
     功能说明:
@@ -24,10 +30,6 @@ def 绑定点击事件(单选框对象: Any, 回调函数: Callable[..., Any]) -
         return True
     except Exception:
         return False
-
-
-def _执行回调(回调函数: Callable[..., Any]) -> None:
-    回调函数()
 
 
 if __name__ == "__main__":
@@ -74,4 +76,3 @@ if __name__ == "__main__":
         单选框模块.绑定点击事件(控件, lambda: print("当前模式:", 单选框模块.取选中值(变量)))
     print("模式切换事件已绑定")
     窗口.destroy()
-

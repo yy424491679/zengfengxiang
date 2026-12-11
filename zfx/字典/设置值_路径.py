@@ -32,6 +32,15 @@ def 设置值_路径(
     返回值
         成功时原地写入并返回 ``True``。路径无效时返回 ``False``，原容器中的内容保持原样。
     """
+
+    def _写入(容器, 键, 值):
+        if isinstance(容器, list) and 键 >= len(容器):
+            新成员 = [None] * (键 - len(容器))
+            新成员.append(值)
+            容器.extend(新成员)
+        else:
+            容器[键] = 值
+
     try:
         if isinstance(键路径, str):
             if 键路径 == "":
@@ -88,15 +97,6 @@ def 设置值_路径(
         return False
     except Exception:
         return False
-
-
-def _写入(容器, 键, 值):
-    if isinstance(容器, list) and 键 >= len(容器):
-        新成员 = [None] * (键 - len(容器))
-        新成员.append(值)
-        容器.extend(新成员)
-    else:
-        容器[键] = 值
 
 
 if __name__ == "__main__":

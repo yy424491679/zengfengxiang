@@ -2,9 +2,11 @@ from __future__ import annotations
 
 
 def 数据库连接_是否活跃(连接对象) -> bool:
-    """检查 PyMySQL 数据库连接是否仍处于活跃状态。
-
+    """
     功能说明:
+        检查 PyMySQL 数据库连接是否仍处于活跃状态。
+
+    使用说明：
         - 基于 PyMySQL 的 ping() 方法实现连接存活检测；
         - 不自动重连，仅检测当前连接是否可用；
         - 若连接对象为 None、已关闭或网络异常，返回 False；
@@ -36,3 +38,33 @@ def 数据库连接_是否活跃(连接对象) -> bool:
 
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    连接 = Mock()
+
+    # 示例1：检查模拟连接
+    print(数据库连接_是否活跃(连接))
+
+    # 示例2：核对驱动收到的操作
+    数据库连接_是否活跃(连接)
+    print(连接.ping.call_args)
+
+    # 示例3：没有连接对象
+    print(数据库连接_是否活跃(None))
+
+    # 示例4：驱动拒绝命令
+    连接.ping.side_effect = RuntimeError()
+    print(数据库连接_是否活跃(连接))
+
+    # 示例5：网络中断
+    连接.ping.side_effect = ConnectionError()
+    print(数据库连接_是否活跃(连接))
+
+    # 示例6：汇总两项数据库任务的连接状态
+    连接.ping.side_effect = [None, OSError("模拟断线")]
+    for 名称 in ["书目库", "借阅库"]:
+        结果 = 数据库连接_是否活跃(连接)
+        print(名称, "完成" if 结果 else "待复查")

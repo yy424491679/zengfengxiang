@@ -2,6 +2,14 @@ from __future__ import annotations
 
 from typing import Any
 
+# 按文件运行下方示例时，也能找到同分类的函数。
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    __package__ = "zfx.窗口.单选框"
+
 from .设置选中值 import 设置选中值
 
 

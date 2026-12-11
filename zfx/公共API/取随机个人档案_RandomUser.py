@@ -3,9 +3,10 @@ import requests
 
 def 取随机个人档案_RandomUser() -> dict | None:
     """
-    获取随机个人档案的**原始 JSON**数据（randomuser.me，Cloudflare 全球 CDN 托管）。
-
     功能说明:
+        获取随机个人档案的**原始 JSON**数据（randomuser.me，Cloudflare 全球 CDN 托管）。
+
+    使用说明：
         - 通过 HTTPS 请求 `https://randomuser.me/api/`，直接返回接口的**完整原始 JSON** 数据结构，不做任何字段裁剪、
           重命名、类型转换或二次解析，便于上层调用者自行处理。
         - 该服务用于生成**虚拟测试数据**（并非真实个人），常用于 UI 占位、表单测试、自动化脚本模拟等。
@@ -90,3 +91,39 @@ def 取随机个人档案_RandomUser() -> dict | None:
         return None
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    # 所有响应均在本机生成。
+    响应 = Mock(status_code=200, text="")
+    响应.json.return_value = {"results": [{"name": {"first": "示例", "last": "用户"}}]}
+
+    # 示例1：读取模拟服务记录
+    with patch("requests.get", return_value=响应):
+        print(取随机个人档案_RandomUser())
+
+    # 示例2：查看请求使用的超时与网址
+    with patch("requests.get", return_value=响应) as 请求:
+        取随机个人档案_RandomUser()
+        print(请求.call_args)
+
+    # 示例3：服务返回限流状态
+    with patch("requests.get", return_value=Mock(status_code=429)):
+        print(取随机个人档案_RandomUser())
+
+    # 示例4：网络读取超时
+    with patch("requests.get", side_effect=TimeoutError("读取超时")):
+        print(取随机个人档案_RandomUser())
+
+    # 示例5：服务返回空对象
+    空响应 = Mock(status_code=200)
+    空响应.json.return_value = {}
+    with patch("requests.get", return_value=空响应):
+        print(取随机个人档案_RandomUser())
+
+    # 示例6：根据返回数据制作状态摘要
+    with patch("requests.get", return_value=响应):
+        结果 = 取随机个人档案_RandomUser()
+        print(结果.get("results") if isinstance(结果, dict) else "服务未返回数据")

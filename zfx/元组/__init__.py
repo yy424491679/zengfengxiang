@@ -1,72 +1,72 @@
-from .二维元组取列数量 import 二维元组取列数量
-from .二维元组取指定列 import 二维元组取指定列
-from .二维元组取第1列 import 二维元组取第1列
-from .二维元组取第2列 import 二维元组取第2列
-from .二维元组取行数量 import 二维元组取行数量
-from .二维元组按列转字典 import 二维元组按列转字典
-from .二维元组转置 import 二维元组转置
-from .保序去交集 import 保序去交集
-from .切片 import 切片
-from .到字典 import 到字典
-from .去除重复 import 去除重复
-from .反转 import 反转
-from .取不可哈希成员数量 import 取不可哈希成员数量
-from .取中位数 import 取中位数
-from .取中间项 import 取中间项
-from .取众数 import 取众数
-from .取倒数第N项 import 取倒数第N项
-from .取元素出现次数 import 取元素出现次数
-from .取全部众数 import 取全部众数
-from .取前N项 import 取前N项
-from .取前半部分 import 取前半部分
-from .取可哈希成员数量 import 取可哈希成员数量
-from .取后N项 import 取后N项
-from .取后半部分 import 取后半部分
-from .取唯一成员数量 import 取唯一成员数量
-from .取唯一率 import 取唯一率
-from .取头项 import 取头项
-from .取子元组 import 取子元组
-from .取字符串成员数量 import 取字符串成员数量
-from .取尾项 import 取尾项
-from .取平均值 import 取平均值
-from .取总和与平均值 import 取总和与平均值
-from .取成员索引 import 取成员索引
-from .取指定索引区间 import 取指定索引区间
-from .取指定索引成员 import 取指定索引成员
-from .取数字成员数量 import 取数字成员数量
-from .取最大值 import 取最大值
-from .取最大值及索引 import 取最大值及索引
-from .取最小值 import 取最小值
-from .取最小值及索引 import 取最小值及索引
-from .取极差 import 取极差
-from .取空值成员数量 import 取空值成员数量
-from .取连续区段 import 取连续区段
-from .取重复成员列表 import 取重复成员列表
-from .取重复成员数量 import 取重复成员数量
-from .取重复率 import 取重复率
-from .取长度 import 取长度
-from .取非空成员数量 import 取非空成员数量
-from .取频率最低前N项 import 取频率最低前N项
-from .取频率最高前N项 import 取频率最高前N项
-from .取首个重复成员 import 取首个重复成员
-from .拼接 import 拼接
-from .按固定大小分组 import 按固定大小分组
-from .排序 import 排序
-from .是否为空 import 是否为空
-from .是否全为可哈希对象 import 是否全为可哈希对象
-from .是否全为字符串 import 是否全为字符串
-from .是否包含 import 是否包含
-from .是否包含任意成员 import 是否包含任意成员
-from .是否包含全部成员 import 是否包含全部成员
-from .是否可转为字典键值对 import 是否可转为字典键值对
-from .求和 import 求和
-from .统计_占比 import 统计_占比
-from .统计_累计占比 import 统计_累计占比
-from .统计_频率 import 统计_频率
-from .转列表 import 转列表
-from .转字符串 import 转字符串
-from .转集合 import 转集合
-from .验证_全为同类型 import 验证_全为同类型
-from .验证_全为数字 import 验证_全为数字
-from .验证_无重复元素 import 验证_无重复元素
-from .验证_是否等长二维元组 import 验证_是否等长二维元组
+from .二维元组取列数量 import 二维元组取列数量 as 二维元组取列数量
+from .二维元组取指定列 import 二维元组取指定列 as 二维元组取指定列
+from .二维元组取第1列 import 二维元组取第1列 as 二维元组取第1列
+from .二维元组取第2列 import 二维元组取第2列 as 二维元组取第2列
+from .二维元组取行数量 import 二维元组取行数量 as 二维元组取行数量
+from .二维元组按列转字典 import 二维元组按列转字典 as 二维元组按列转字典
+from .二维元组转置 import 二维元组转置 as 二维元组转置
+from .保序去交集 import 保序去交集 as 保序去交集
+from .切片 import 切片 as 切片
+from .到字典 import 到字典 as 到字典
+from .去除重复 import 去除重复 as 去除重复
+from .反转 import 反转 as 反转
+from .取不可哈希成员数量 import 取不可哈希成员数量 as 取不可哈希成员数量
+from .取中位数 import 取中位数 as 取中位数
+from .取中间项 import 取中间项 as 取中间项
+from .取众数 import 取众数 as 取众数
+from .取倒数第N项 import 取倒数第N项 as 取倒数第N项
+from .取元素出现次数 import 取元素出现次数 as 取元素出现次数
+from .取全部众数 import 取全部众数 as 取全部众数
+from .取前N项 import 取前N项 as 取前N项
+from .取前半部分 import 取前半部分 as 取前半部分
+from .取可哈希成员数量 import 取可哈希成员数量 as 取可哈希成员数量
+from .取后N项 import 取后N项 as 取后N项
+from .取后半部分 import 取后半部分 as 取后半部分
+from .取唯一成员数量 import 取唯一成员数量 as 取唯一成员数量
+from .取唯一率 import 取唯一率 as 取唯一率
+from .取头项 import 取头项 as 取头项
+from .取子元组 import 取子元组 as 取子元组
+from .取字符串成员数量 import 取字符串成员数量 as 取字符串成员数量
+from .取尾项 import 取尾项 as 取尾项
+from .取平均值 import 取平均值 as 取平均值
+from .取总和与平均值 import 取总和与平均值 as 取总和与平均值
+from .取成员索引 import 取成员索引 as 取成员索引
+from .取指定索引区间 import 取指定索引区间 as 取指定索引区间
+from .取指定索引成员 import 取指定索引成员 as 取指定索引成员
+from .取数字成员数量 import 取数字成员数量 as 取数字成员数量
+from .取最大值 import 取最大值 as 取最大值
+from .取最大值及索引 import 取最大值及索引 as 取最大值及索引
+from .取最小值 import 取最小值 as 取最小值
+from .取最小值及索引 import 取最小值及索引 as 取最小值及索引
+from .取极差 import 取极差 as 取极差
+from .取空值成员数量 import 取空值成员数量 as 取空值成员数量
+from .取连续区段 import 取连续区段 as 取连续区段
+from .取重复成员列表 import 取重复成员列表 as 取重复成员列表
+from .取重复成员数量 import 取重复成员数量 as 取重复成员数量
+from .取重复率 import 取重复率 as 取重复率
+from .取长度 import 取长度 as 取长度
+from .取非空成员数量 import 取非空成员数量 as 取非空成员数量
+from .取频率最低前N项 import 取频率最低前N项 as 取频率最低前N项
+from .取频率最高前N项 import 取频率最高前N项 as 取频率最高前N项
+from .取首个重复成员 import 取首个重复成员 as 取首个重复成员
+from .拼接 import 拼接 as 拼接
+from .按固定大小分组 import 按固定大小分组 as 按固定大小分组
+from .排序 import 排序 as 排序
+from .是否为空 import 是否为空 as 是否为空
+from .是否全为可哈希对象 import 是否全为可哈希对象 as 是否全为可哈希对象
+from .是否全为字符串 import 是否全为字符串 as 是否全为字符串
+from .是否包含 import 是否包含 as 是否包含
+from .是否包含任意成员 import 是否包含任意成员 as 是否包含任意成员
+from .是否包含全部成员 import 是否包含全部成员 as 是否包含全部成员
+from .是否可转为字典键值对 import 是否可转为字典键值对 as 是否可转为字典键值对
+from .求和 import 求和 as 求和
+from .统计_占比 import 统计_占比 as 统计_占比
+from .统计_累计占比 import 统计_累计占比 as 统计_累计占比
+from .统计_频率 import 统计_频率 as 统计_频率
+from .转列表 import 转列表 as 转列表
+from .转字符串 import 转字符串 as 转字符串
+from .转集合 import 转集合 as 转集合
+from .验证_全为同类型 import 验证_全为同类型 as 验证_全为同类型
+from .验证_全为数字 import 验证_全为数字 as 验证_全为数字
+from .验证_无重复元素 import 验证_无重复元素 as 验证_无重复元素
+from .验证_是否等长二维元组 import 验证_是否等长二维元组 as 验证_是否等长二维元组

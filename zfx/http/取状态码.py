@@ -5,7 +5,8 @@ from typing import Optional, Any
 
 def 取状态码(响应对象: Any) -> Optional[int]:
     """
-    从 HTTP 响应对象中安全获取状态码。
+    功能说明:
+        从 HTTP 响应对象中安全获取状态码。
 
     常见状态码说明：
         - 200：请求成功，服务器正常返回了结果（最常见）
@@ -45,3 +46,28 @@ def 取状态码(响应对象: Any) -> Optional[int]:
         return None
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：正常页面
+    print(取状态码(SimpleNamespace(status_code=200)))
+
+    # 示例2：资源不存在
+    print(取状态码(SimpleNamespace(status_code=404)))
+
+    # 示例3：未收到响应
+    print(取状态码(None))
+
+    # 示例4：没有状态码属性
+    print(取状态码({}))
+
+    # 示例5：状态码是文本
+    print(取状态码(SimpleNamespace(status_code="200")))
+
+    # 示例6：将一批任务按返回状态分组
+    任务 = [SimpleNamespace(status_code=200), SimpleNamespace(status_code=503), None]
+    for 响应 in 任务:
+        状态 = 取状态码(响应)
+        print("保留" if 状态 == 200 else "需要复查", 状态)

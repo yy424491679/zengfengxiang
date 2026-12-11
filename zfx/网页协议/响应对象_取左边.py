@@ -1,6 +1,6 @@
 def 响应对象_取左边(响应对象, 目标文本):
     """
-    功能：
+    功能说明:
         从服务器响应对象的文本中，查找第一次出现的目标文本，
         并返回其左边的所有内容。如果未找到目标文本，则返回空字符串。
 
@@ -44,3 +44,26 @@ def 响应对象_取左边(响应对象, 目标文本):
         return 文本内容[:目标位置]
     except Exception:
         return ''
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：处理有内容的输入
+    print(响应对象_取左边(SimpleNamespace(text="标题: 公告"), ":"))
+
+    # 示例2：检查分隔符或换行边界
+    print(响应对象_取左边(SimpleNamespace(text=":"), ":"))
+
+    # 示例3：空文本
+    print(响应对象_取左边(SimpleNamespace(text=""), ":"))
+
+    # 示例4：没有收到响应
+    print(响应对象_取左边(None, ":"))
+
+    # 示例5：格式不符合预期
+    print(响应对象_取左边(object(), ":"))
+
+    # 示例6：从业务数据中提取字段
+    值 = 响应对象_取左边(SimpleNamespace(text="通知:图书到馆"), ":")
+    print({"栏目": 值 or "未分类"})

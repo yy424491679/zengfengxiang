@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import tkinter as tk
 from typing import Any, Optional, Sequence
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     print(列表框4)
 
     # ===== 示例5：异常情况，父容器无效会返回 None =====
-    print(列表框模块.添加(None, ["A", "B"]))
+    print(列表框模块.添加(object(), ["A", "B"]))
 
     # ===== 示例6：稍复杂场景，商品选择列表 =====
     窗口6 = 父窗口模块.创建("商品选择", "360x280")

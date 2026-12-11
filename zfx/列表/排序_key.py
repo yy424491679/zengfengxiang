@@ -43,3 +43,28 @@ def 排序_key(序列: List[Any], key函数: Callable[[Any], Any]) -> Tuple[List
         return 新列表, True
     except Exception:
         return [], False
+
+
+if __name__ == "__main__":
+    print("示例1 · 按长度")
+    print(排序_key(["甲乙", "丙"], len))
+
+    print("示例2 · 忽略英文大小写")
+    print(排序_key(["a", "B"], str.lower))
+
+    print("示例3 · 空列表")
+    print(排序_key([], len))
+
+    print("示例4 · 按绝对值")
+    print(排序_key([3, -2, -5], abs))
+
+    print("示例5 · 某条记录缺少排名字段，读取排序键失败")
+    记录 = [{"分数": 86}, {"姓名": "小林"}]
+    print(排序_key(记录, lambda 行: 行["分数"]))  # 返回 ([], False)
+
+    print("示例6 · 应用场景：按工单优先级安排处理顺序")
+    工单 = [{"号": "A", "优先级": 3}, {"号": "B", "优先级": 1}]
+    有序工单, 成功 = 排序_key(工单, lambda 行: 行["优先级"])
+    if 成功:
+        for 项 in 有序工单:
+            print("待处理工单", 项["号"])

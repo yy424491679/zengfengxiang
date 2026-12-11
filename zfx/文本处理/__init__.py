@@ -1,75 +1,75 @@
-from .从中间往右取 import 从中间往右取
-from .从中间往左取 import 从中间往左取
-from .从右往左取 import 从右往左取
-from .从左往右取 import 从左往右取
-from .保留转义符 import 保留转义符
-from .分割文本 import 分割文本
-from .分割文本_多分隔符 import 分割文本_多分隔符
-from .分割文本_按次数 import 分割文本_按次数
-from .分割文本_按空白 import 分割文本_按空白
-from .分割文本_按长度 import 分割文本_按长度
-from .到大写 import 到大写
-from .到小写 import 到小写
-from .加密 import 加密
-from .十六进制替换 import 十六进制替换
-from .去除制表符 import 去除制表符
-from .去除尾空 import 去除尾空
-from .去除所有空白 import 去除所有空白
-from .去除指定字符 import 去除指定字符
-from .去除指定字符串_末次出现 import 去除指定字符串_末次出现
-from .去除指定字符串_自定义位置 import 去除指定字符串_自定义位置
-from .去除指定字符串_首次出现 import 去除指定字符串_首次出现
-from .去除换行符 import 去除换行符
-from .去除数字 import 去除数字
-from .去除英文 import 去除英文
-from .去除每行首尾空白 import 去除每行首尾空白
-from .去除汉字 import 去除汉字
-from .去除空格 import 去除空格
-from .去除空格和换行符 import 去除空格和换行符
-from .去除空行 import 去除空行
-from .去除符号 import 去除符号
-from .去除连续空行 import 去除连续空行
-from .去除重复字符 import 去除重复字符
-from .去除重复行 import 去除重复行
-from .去除首尾空 import 去除首尾空
-from .去除首空 import 去除首空
-from .取出中间文本 import 取出中间文本
-from .取出中间文本_批量 import 取出中间文本_批量
-from .取出现次数 import 取出现次数
-from .取右边 import 取右边
-from .取左边 import 取左边
-from .取引号内容 import 取引号内容
-from .取括号内容 import 取括号内容
-from .取括号内容_批量 import 取括号内容_批量
-from .取指定变量文本行 import 取指定变量文本行
-from .取指定行范围 import 取指定行范围
-from .取文本所在行 import 取文本所在行
-from .取文本所有出现位置 import 取文本所有出现位置
-from .取文本指定次数出现的位置 import 取文本指定次数出现的位置
-from .取文本最后出现的位置 import 取文本最后出现的位置
-from .取文本首次出现的位置 import 取文本首次出现的位置
-from .取最短行 import 取最短行
-from .取最长行 import 取最长行
-from .取相似度 import 取相似度
-from .取行数 import 取行数
-from .取长度 import 取长度
-from .取随机字符 import 取随机字符
-from .取随机范围小数 import 取随机范围小数
-from .取随机范围数字 import 取随机范围数字
-from .取连续数字 import 取连续数字
-from .取连续汉字 import 取连续汉字
-from .取连续英文 import 取连续英文
-from .只取数字 import 只取数字
-from .只取汉字 import 只取汉字
-from .只取符号 import 只取符号
-from .国家代码转语言代码 import 国家代码转语言代码
-from .国家代码转货币代码 import 国家代码转货币代码
-from .字符串替换 import 字符串替换
-from .微软方式加密邮箱 import 微软方式加密邮箱
-from .替换行内容 import 替换行内容
-from .生成随机密码 import 生成随机密码
-from .统一换行符 import 统一换行符
-from .规范化空白 import 规范化空白
-from .解密 import 解密
-from .货币代码转国家代码 import 货币代码转国家代码
-from .颠倒 import 颠倒
+from .从中间往右取 import 从中间往右取 as 从中间往右取
+from .从中间往左取 import 从中间往左取 as 从中间往左取
+from .从右往左取 import 从右往左取 as 从右往左取
+from .从左往右取 import 从左往右取 as 从左往右取
+from .保留转义符 import 保留转义符 as 保留转义符
+from .分割文本 import 分割文本 as 分割文本
+from .分割文本_多分隔符 import 分割文本_多分隔符 as 分割文本_多分隔符
+from .分割文本_按次数 import 分割文本_按次数 as 分割文本_按次数
+from .分割文本_按空白 import 分割文本_按空白 as 分割文本_按空白
+from .分割文本_按长度 import 分割文本_按长度 as 分割文本_按长度
+from .到大写 import 到大写 as 到大写
+from .到小写 import 到小写 as 到小写
+from .加密 import 加密 as 加密
+from .十六进制替换 import 十六进制替换 as 十六进制替换
+from .去除制表符 import 去除制表符 as 去除制表符
+from .去除尾空 import 去除尾空 as 去除尾空
+from .去除所有空白 import 去除所有空白 as 去除所有空白
+from .去除指定字符 import 去除指定字符 as 去除指定字符
+from .去除指定字符串_末次出现 import 去除指定字符串_末次出现 as 去除指定字符串_末次出现
+from .去除指定字符串_自定义位置 import 去除指定字符串_自定义位置 as 去除指定字符串_自定义位置
+from .去除指定字符串_首次出现 import 去除指定字符串_首次出现 as 去除指定字符串_首次出现
+from .去除换行符 import 去除换行符 as 去除换行符
+from .去除数字 import 去除数字 as 去除数字
+from .去除每行首尾空白 import 去除每行首尾空白 as 去除每行首尾空白
+from .去除汉字 import 去除汉字 as 去除汉字
+from .去除空格 import 去除空格 as 去除空格
+from .去除空格和换行符 import 去除空格和换行符 as 去除空格和换行符
+from .去除空行 import 去除空行 as 去除空行
+from .去除符号 import 去除符号 as 去除符号
+from .去除英文 import 去除英文 as 去除英文
+from .去除连续空行 import 去除连续空行 as 去除连续空行
+from .去除重复字符 import 去除重复字符 as 去除重复字符
+from .去除重复行 import 去除重复行 as 去除重复行
+from .去除首尾空 import 去除首尾空 as 去除首尾空
+from .去除首空 import 去除首空 as 去除首空
+from .取出中间文本 import 取出中间文本 as 取出中间文本
+from .取出中间文本_批量 import 取出中间文本_批量 as 取出中间文本_批量
+from .取出现次数 import 取出现次数 as 取出现次数
+from .取右边 import 取右边 as 取右边
+from .取左边 import 取左边 as 取左边
+from .取引号内容 import 取引号内容 as 取引号内容
+from .取括号内容 import 取括号内容 as 取括号内容
+from .取括号内容_批量 import 取括号内容_批量 as 取括号内容_批量
+from .取指定变量文本行 import 取指定变量文本行 as 取指定变量文本行
+from .取指定行范围 import 取指定行范围 as 取指定行范围
+from .取文本所在行 import 取文本所在行 as 取文本所在行
+from .取文本所有出现位置 import 取文本所有出现位置 as 取文本所有出现位置
+from .取文本指定次数出现的位置 import 取文本指定次数出现的位置 as 取文本指定次数出现的位置
+from .取文本最后出现的位置 import 取文本最后出现的位置 as 取文本最后出现的位置
+from .取文本首次出现的位置 import 取文本首次出现的位置 as 取文本首次出现的位置
+from .取最短行 import 取最短行 as 取最短行
+from .取最长行 import 取最长行 as 取最长行
+from .取相似度 import 取相似度 as 取相似度
+from .取行数 import 取行数 as 取行数
+from .取连续数字 import 取连续数字 as 取连续数字
+from .取连续汉字 import 取连续汉字 as 取连续汉字
+from .取连续英文 import 取连续英文 as 取连续英文
+from .取长度 import 取长度 as 取长度
+from .取随机字符 import 取随机字符 as 取随机字符
+from .取随机范围小数 import 取随机范围小数 as 取随机范围小数
+from .取随机范围数字 import 取随机范围数字 as 取随机范围数字
+from .只取数字 import 只取数字 as 只取数字
+from .只取汉字 import 只取汉字 as 只取汉字
+from .只取符号 import 只取符号 as 只取符号
+from .国家代码转语言代码 import 国家代码转语言代码 as 国家代码转语言代码
+from .国家代码转货币代码 import 国家代码转货币代码 as 国家代码转货币代码
+from .字符串替换 import 字符串替换 as 字符串替换
+from .微软方式加密邮箱 import 微软方式加密邮箱 as 微软方式加密邮箱
+from .替换行内容 import 替换行内容 as 替换行内容
+from .生成随机密码 import 生成随机密码 as 生成随机密码
+from .统一换行符 import 统一换行符 as 统一换行符
+from .规范化空白 import 规范化空白 as 规范化空白
+from .解密 import 解密 as 解密
+from .货币代码转国家代码 import 货币代码转国家代码 as 货币代码转国家代码
+from .颠倒 import 颠倒 as 颠倒

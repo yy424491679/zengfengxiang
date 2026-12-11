@@ -9,9 +9,11 @@ def 查询_条件查找(
     表名: str,
     条件: str,
 ) -> List[Tuple[Any, ...]]:
-    """根据给定条件查询指定 MySQL 表的记录。
-
+    """
     功能说明:
+        根据给定条件查询指定 MySQL 表的记录。
+
+    使用说明：
         - 使用原生 SQL 条件字符串进行查询；
         - 条件语法需完全符合 MySQL WHERE 子句规则；
         - 查询成功返回记录列表；
@@ -50,3 +52,36 @@ def 查询_条件查找(
 
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.fetchall.return_value = [(17, "春日"), (29, "夏夜")]
+
+    # 示例1：读取图书馆样例数据
+    print(查询_条件查找(连接, "books", "copies > 0"))
+
+    # 示例2：查看表、字段和筛选参数
+    查询_条件查找(连接, "books", "copies > 0")
+    print(游标.execute.call_args)
+
+    # 示例3：数据库中没有匹配记录
+    游标.fetchall.return_value = []
+    print(查询_条件查找(连接, "books", "copies > 0"))
+
+    # 示例4：不合法的表名或空 SQL
+    print(查询_条件查找(连接, "表 名", "copies > 0"))
+
+    # 示例5：数据库断线时的返回值
+    游标.execute.side_effect = ConnectionError("模拟数据库断线")
+    print(查询_条件查找(连接, "books", "copies > 0"))
+
+    # 示例6：利用查询结果整理图书信息
+    游标.execute.side_effect = None
+    游标.fetchall.return_value = [(17, "春日"), (29, "夏夜")]
+    结果 = 查询_条件查找(连接, "books", "copies > 0")
+    print("可借书目", [行[1] for 行 in 结果])

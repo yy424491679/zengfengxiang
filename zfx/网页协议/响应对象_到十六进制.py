@@ -1,6 +1,6 @@
 def 响应对象_到十六进制(响应对象):
     """
-    功能：
+    功能说明:
         将服务器响应对象中的文本内容转换为十六进制字符串。
         每个字节用两个字符表示，中间以空格分隔，便于观察和调试。
 
@@ -40,3 +40,27 @@ def 响应对象_到十六进制(响应对象):
         return 十六进制文本
     except Exception:
         return ''
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：处理有内容的输入
+    print(响应对象_到十六进制(SimpleNamespace(text="OK")))
+
+    # 示例2：检查分隔符或换行边界
+    print(响应对象_到十六进制(SimpleNamespace(text="中")))
+
+    # 示例3：空文本
+    print(响应对象_到十六进制(SimpleNamespace(text="")))
+
+    # 示例4：没有收到响应
+    print(响应对象_到十六进制(None))
+
+    # 示例5：格式不符合预期
+    print(响应对象_到十六进制(object()))
+
+    # 示例6：从业务数据中提取字段
+    值 = 响应对象_到十六进制(SimpleNamespace(text="仓库A"))
+    分段 = 值.split()
+    print({"UTF-8字节数": len(分段), "内容": 值})

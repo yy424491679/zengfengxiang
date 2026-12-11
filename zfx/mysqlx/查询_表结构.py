@@ -10,9 +10,11 @@ def 查询_表结构(
     连接对象,
     表名: str,
 ) -> List[Dict[str, Any]]:
-    """查询指定 MySQL 表的结构信息（字段定义）。
-
+    """
     功能说明:
+        查询指定 MySQL 表的结构信息（字段定义）。
+
+    使用说明：
         - 执行 DESCRIBE `表名` 获取字段结构；
         - 返回字段名称、类型、是否允许 NULL、键类型、默认值、扩展信息等；
         - 失败返回空列表，不抛异常、不打印。
@@ -62,3 +64,36 @@ def 查询_表结构(
 
     except Exception:
         return []
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    游标.fetchall.return_value = [{"Field": "id", "Type": "int", "Key": "PRI"}, {"Field": "title", "Type": "varchar(80)"}]
+
+    # 示例1：读取图书馆样例数据
+    print(查询_表结构(连接, "books"))
+
+    # 示例2：查看表、字段和筛选参数
+    查询_表结构(连接, "books")
+    print(游标.execute.call_args)
+
+    # 示例3：数据库中没有匹配记录
+    游标.fetchall.return_value = []
+    print(查询_表结构(连接, "books"))
+
+    # 示例4：不合法的表名或空 SQL
+    print(查询_表结构(连接, "表 名"))
+
+    # 示例5：数据库断线时的返回值
+    游标.execute.side_effect = ConnectionError("模拟数据库断线")
+    print(查询_表结构(连接, "books"))
+
+    # 示例6：利用查询结果整理图书信息
+    游标.execute.side_effect = None
+    游标.fetchall.return_value = [{"Field": "id", "Type": "int", "Key": "PRI"}, {"Field": "title", "Type": "varchar(80)"}]
+    结果 = 查询_表结构(连接, "books")
+    print("主键列", [列["Field"] for 列 in 结果 if 列.get("Key") == "PRI"])

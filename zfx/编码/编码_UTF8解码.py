@@ -11,8 +11,34 @@ else:
 
 
 def 编码_UTF8解码(字节串):
-    """沿用 UTF8解码 的参数、结果及异常约定。"""
+    """功能说明:
+        把 UTF-8 字节串还原成文本。遇到无效字节时返回 False。
+        保留旧函数名和关键字参数，详细参数与返回值可用 help() 查看。
+    """
     return _实现(字节串)
 
 
 编码_UTF8解码.__doc__ = _实现.__doc__
+
+
+if __name__ == "__main__":
+    print("示例1 · 英文数据")
+    print(编码_UTF8解码(b"Hi"))
+
+    print("示例2 · 中文数据")
+    print(编码_UTF8解码("中文".encode("utf-8")))
+
+    print("示例3 · 空字节串")
+    print(编码_UTF8解码(b""))
+
+    print("示例4 · 换行符")
+    print(编码_UTF8解码(b"A\nB"))
+
+    print("示例5 · 损坏的字节")
+    print(编码_UTF8解码(b"\xff"))
+
+    print("示例6 · 应用场景：批量还原文本并标注无效数据")
+    待解析 = [b"OK", "已完成".encode("utf-8"), b"\xff"]
+    for 序号, 数据 in enumerate(待解析, start=1):
+        结果 = 编码_UTF8解码(数据)
+        print(序号, "无效数据" if 结果 is None or 结果 is False else 结果)

@@ -19,9 +19,11 @@ def 查询_保存表数据到文本(
     *,
     编码: str = "utf-8",
 ) -> bool:
-    """查询指定 MySQL 表的数据，并按 JSON Lines 格式保存到本地文本文件。
-
+    """
     功能说明:
+        查询指定 MySQL 表的数据，并按 JSON Lines 格式保存到本地文本文件。
+
+    使用说明：
         - 可指定字段列表，仅导出这些字段；
         - 不传字段列表时，默认导出整张表的所有字段；
         - 保存格式为 JSON Lines：一行一条记录，每行是一个 JSON 对象；
@@ -116,3 +118,54 @@ def 查询_保存表数据到文本(
                 os.unlink(临时路径)
             except OSError:
                 pass
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    游标.description = [("title",)]
+
+    # 示例1：按默认字段导出
+    with TemporaryDirectory() as 目录:
+        目标 = Path(目录) / "书目.jsonl"
+        游标.fetchmany.side_effect = [[("春日",)], []]
+        print(查询_保存表数据到文本(连接, "books", 目标))
+
+    # 示例2：选择要保存的字段
+    with TemporaryDirectory() as 目录:
+        目标 = Path(目录) / "书目.jsonl"
+        游标.fetchmany.side_effect = [[("夏夜",)], []]
+        print(查询_保存表数据到文本(连接, "books", ["title"], 目标))
+
+    # 示例3：空表生成空文件
+    with TemporaryDirectory() as 目录:
+        目标 = Path(目录) / "书目.jsonl"
+        游标.fetchmany.side_effect = [[]]
+        查询_保存表数据到文本(连接, "books", 目标)
+        print(目标.stat().st_size)
+
+    # 示例4：拒绝非法字段
+    with TemporaryDirectory() as 目录:
+        目标 = Path(目录) / "书目.jsonl"
+        print(查询_保存表数据到文本(连接, "books", ["bad field"], 目标))
+
+    # 示例5：断线保留旧文件
+    with TemporaryDirectory() as 目录:
+        目标 = Path(目录) / "书目.jsonl"
+        目标.write_text("旧书目", encoding="utf-8")
+        游标.fetchmany.side_effect = OSError()
+        print(查询_保存表数据到文本(连接, "books", 目标), 目标.read_text(encoding="utf-8"))
+
+    # 示例6：导出后重读图书名称
+    with TemporaryDirectory() as 目录:
+        目标 = Path(目录) / "书目.jsonl"
+        import json
+        游标.fetchmany.side_effect = [[{"title": "春日"}, {"title": "夏夜"}], []]
+        if 查询_保存表数据到文本(连接, "books", 目标):
+            print([json.loads(行)["title"] for 行 in 目标.read_text(encoding="utf-8").splitlines()])

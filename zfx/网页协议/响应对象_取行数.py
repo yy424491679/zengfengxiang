@@ -1,6 +1,6 @@
 def 响应对象_取行数(响应对象):
-    """
-    功能：
+    r"""
+    功能说明:
         从服务器响应对象的文本中，统计总行数。
         行数按换行符进行分割，自动兼容 \n / \r\n / \r。
 
@@ -41,3 +41,26 @@ def 响应对象_取行数(响应对象):
         return len(文本内容.splitlines())
     except Exception:
         return 0
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：处理有内容的输入
+    print(响应对象_取行数(SimpleNamespace(text="第一行\n第二行")))
+
+    # 示例2：检查分隔符或换行边界
+    print(响应对象_取行数(SimpleNamespace(text="第一行\n")))
+
+    # 示例3：空文本
+    print(响应对象_取行数(SimpleNamespace(text="")))
+
+    # 示例4：没有收到响应
+    print(响应对象_取行数(None))
+
+    # 示例5：格式不符合预期
+    print(响应对象_取行数(object()))
+
+    # 示例6：从业务数据中提取字段
+    值 = 响应对象_取行数(SimpleNamespace(text="时间,温度\n09:00,18\n10:00,20"))
+    print("记录条数", max(0, 值 - 1))

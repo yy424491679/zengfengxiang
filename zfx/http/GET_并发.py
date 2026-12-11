@@ -18,7 +18,8 @@ def GET_并发(
     max_workers: int = 20,
 ) -> List[Optional[requests.Response]]:
     """
-    并发发送多条 HTTP GET 请求，返回与输入等长的响应列表。
+    功能说明:
+        并发发送多条 HTTP GET 请求，返回与输入等长的响应列表。
 
     设计原则：
         - 并发数量可控，默认最大 20 个通道
@@ -95,3 +96,39 @@ def GET_并发(
             结果[idx] = resp
 
     return 结果
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.get", return_value=响应):
+        print([项.status_code if 项 is not None else None for 项 in GET_并发([网址, 网址 + "/2"])])
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.get", return_value=响应) as 请求:
+        GET_并发([网址, 网址 + "/2"], params_list=[{"page": 1}, {"page": 2}])
+        print(请求.call_args)
+
+    # 示例3：空任务列表
+    print(GET_并发([]))
+
+    # 示例4：连接中断
+    with patch("requests.get", side_effect=TimeoutError("读取超时")), patch("time.sleep"):
+        print(GET_并发([网址, 网址 + "/2"]))
+
+    # 示例5：检查服务端的失败响应
+    错误响应 = Mock(status_code=503, text="维护中")
+    错误响应.raise_for_status.side_effect = RuntimeError("服务暂停")
+    with patch("requests.get", return_value=错误响应):
+        print([项.status_code if 项 is not None else None for 项 in GET_并发([网址, 网址 + "/2"])])
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.get", return_value=响应):
+        结果 = GET_并发([网址, 网址 + "/2"], params_list=[{"page": 1}, {"page": 2}])
+        书单 = [书名 for 项 in 结果 if 项 is not None for 书名 in 项.json()["books"]]
+        print(书单)

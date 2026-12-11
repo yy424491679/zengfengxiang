@@ -1,6 +1,7 @@
 def 新建空白页(驱动器对象, 切换到新标签页=False):
     """
-    新建一个空白标签页，并根据用户选择决定是否切换到该标签页。
+    功能说明:
+        新建一个空白标签页，并根据用户选择决定是否切换到该标签页。
 
     参数：
         - 驱动器对象: 浏览器驱动对象。
@@ -21,3 +22,34 @@ def 新建空白页(驱动器对象, 切换到新标签页=False):
         return True
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock
+
+    # 驱动和元素都是模拟对象，不会打开浏览器。
+    驱动 = Mock()
+    元素 = Mock()
+    驱动.window_handles = ["list", "detail"]
+
+    # 示例1：操作模拟页面或元素
+    print(新建空白页(驱动))
+
+    # 示例2：指定另一个目标或操作方式
+    print(新建空白页(驱动, 切换到新标签页=True))
+
+    # 示例3：边界参数或默认行为
+    print(新建空白页(驱动, 切换到新标签页=False))
+
+    # 示例4：缺少页面或元素
+    print(新建空白页(None))
+
+    # 示例5：模拟驱动已断开
+    驱动.execute_script.side_effect = RuntimeError("模拟驱动断开")
+    print(新建空白页(驱动))
+
+    # 示例6：根据操作结果更新任务记录
+    驱动.execute_script.side_effect = None
+    驱动.reset_mock()
+    if 新建空白页(驱动, 切换到新标签页=True):
+        print("当前切换目标", 驱动.switch_to.window.call_args.args[0])

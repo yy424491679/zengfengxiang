@@ -21,26 +21,31 @@ def 取时区():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取系统时区 =====")
-    print("结果:", 取时区())
+    from unittest.mock import patch
 
-    print("\n===== 示例2：基础用法-配合当前时间一起输出 =====")
-    print("结果:", {"当前时间": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "时区": 取时区()})
+    with patch.object(datetime, "datetime") as 时钟:
+        print("示例1：协调世界时")
+        本地 = 时钟.now.return_value.astimezone.return_value
+        本地.tzinfo = datetime.timezone.utc
+        print(取时区())
 
-    print("\n===== 示例3：边界情况-判断是否成功获取时区 =====")
-    结果 = 取时区()
-    print("结果:", 结果 is not None)
+        print("示例2：东八区")
+        本地.tzinfo = datetime.timezone(datetime.timedelta(hours=8))
+        print(取时区())
 
-    print("\n===== 示例4：边界情况-查看返回值类型 =====")
-    结果 = 取时区()
-    print("结果:", type(结果).__name__ if 结果 is not None else None)
+        print("示例3：带半小时偏移的时区")
+        本地.tzinfo = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+        print(取时区())
 
-    print("\n===== 示例5：异常情况-函数失败时会返回None =====")
-    print("结果:", 取时区())
+        print("示例4：没有时区信息")
+        本地.tzinfo = None
+        print(取时区())
 
-    print("\n===== 示例6：应用场景-生成带时区的环境信息 =====")
-    环境信息 = {
-        "服务器名称": "本机",
-        "系统时区": 取时区(),
-    }
-    print("结果:", 环境信息)
+        print("示例5：时钟不可用")
+        时钟.now.side_effect = OSError("模拟失败")
+        print(取时区())
+
+        print("示例6：应用场景：在跨时区日报中标示记录来源")
+        时钟.now.side_effect = None
+        本地.tzinfo = datetime.timezone.utc
+        print({"报告": "值班日报", "时间基准": 取时区() or "未知"})

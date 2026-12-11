@@ -1,24 +1,24 @@
-from .取字体 import 取字体
-from .取宽度 import 取宽度
-from .取文字 import 取文字
-from .取文字颜色 import 取文字颜色
-from .取是否禁用 import 取是否禁用
-from .取状态 import 取状态
-from .取背景颜色 import 取背景颜色
-from .取高度 import 取高度
-from .启用 import 启用
-from .添加 import 添加
-from .清空图片 import 清空图片
-from .点击 import 点击
-from .禁用 import 禁用
-from .绑定回车事件 import 绑定回车事件
-from .绑定鼠标事件 import 绑定鼠标事件
-from .聚焦 import 聚焦
-from .设置图片 import 设置图片
-from .设置字体 import 设置字体
-from .设置宽度 import 设置宽度
-from .设置文字 import 设置文字
-from .设置文字颜色 import 设置文字颜色
-from .设置点击事件 import 设置点击事件
-from .设置背景颜色 import 设置背景颜色
-from .设置高度 import 设置高度
+from .取字体 import 取字体 as 取字体
+from .取宽度 import 取宽度 as 取宽度
+from .取文字 import 取文字 as 取文字
+from .取文字颜色 import 取文字颜色 as 取文字颜色
+from .取是否禁用 import 取是否禁用 as 取是否禁用
+from .取状态 import 取状态 as 取状态
+from .取背景颜色 import 取背景颜色 as 取背景颜色
+from .取高度 import 取高度 as 取高度
+from .启用 import 启用 as 启用
+from .添加 import 添加 as 添加
+from .清空图片 import 清空图片 as 清空图片
+from .点击 import 点击 as 点击
+from .禁用 import 禁用 as 禁用
+from .绑定回车事件 import 绑定回车事件 as 绑定回车事件
+from .绑定鼠标事件 import 绑定鼠标事件 as 绑定鼠标事件
+from .聚焦 import 聚焦 as 聚焦
+from .设置图片 import 设置图片 as 设置图片
+from .设置字体 import 设置字体 as 设置字体
+from .设置宽度 import 设置宽度 as 设置宽度
+from .设置文字 import 设置文字 as 设置文字
+from .设置文字颜色 import 设置文字颜色 as 设置文字颜色
+from .设置点击事件 import 设置点击事件 as 设置点击事件
+from .设置背景颜色 import 设置背景颜色 as 设置背景颜色
+from .设置高度 import 设置高度 as 设置高度

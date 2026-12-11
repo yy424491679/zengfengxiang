@@ -5,7 +5,7 @@ def 打印并等待输入(提示: Any) -> Optional[str]:
     """
     打印提示内容后等待用户输入。
 
-    功能说明：
+    功能说明:
         - 先将提示内容打印到控制台；
         - 等待用户输入一行内容并返回；
         - 将“打印提示”和“等待输入”两个动作合并为一次调用；
@@ -32,26 +32,28 @@ def 打印并等待输入(提示: Any) -> Optional[str]:
 
 
 if __name__ == "__main__":
-    print("===== 示例1：等待输入姓名 =====")
-    姓名 = 打印并等待输入("请输入姓名：")
-    print("收到姓名:", 姓名)
+    # 示例1：读取回答
+    from unittest.mock import patch
+    with patch("builtins.input", return_value="同意"):
+        print(打印并等待输入("是否同意？"))
 
-    print("\n===== 示例2：等待输入数字文本 =====")
-    年龄 = 打印并等待输入("请输入年龄：")
-    print("收到年龄:", 年龄)
+    # 示例2：保留数字文本
+    with patch("builtins.input", return_value="007"):
+        print(打印并等待输入("编号"))
 
-    print("\n===== 示例3：等待输入确认 =====")
-    确认 = 打印并等待输入("是否继续？请输入 y 或 n：")
-    print("确认结果:", 确认)
+    # 示例3：直接按回车
+    with patch("builtins.input", return_value=""):
+        print(repr(打印并等待输入("可留空")))
 
-    print("\n===== 示例4：提示内容使用数字 =====")
-    结果 = 打印并等待输入(2026)
-    print("输入结果:", 结果)
+    # 示例4：保留输入的空格
+    with patch("builtins.input", return_value=" 备注 "):
+        print(repr(打印并等待输入("备注")))
 
-    print("\n===== 示例5：直接回车输入空文本 =====")
-    空内容 = 打印并等待输入("请直接按回车：")
-    print("输入结果:", repr(空内容))
+    # 示例5：输入流断开时
+    with patch("builtins.input", side_effect=EOFError):
+        print(打印并等待输入("继续？"))
 
-    print("\n===== 示例6：应用场景-暂停流程等待用户继续 =====")
-    打印并等待输入("检查完成后按回车继续执行：")
-    print("流程继续")
+    # 示例6：应用场景：收集两项表单内容
+    with patch("builtins.input", side_effect=["小林", "成都"]):
+        资料 = {字段: 打印并等待输入(字段) for 字段 in ["昵称", "城市"]}
+    print(资料)

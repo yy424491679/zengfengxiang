@@ -22,27 +22,30 @@ def 取CPU型号() -> str:
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接获取CPU型号 =====")
-    print("结果:", 取CPU型号())
+    from unittest.mock import patch
 
-    print("\n===== 示例2：基础用法-配合说明文字一起输出 =====")
-    CPU型号 = 取CPU型号()
-    print("当前CPU型号:", CPU型号)
+    with patch.object(platform, "processor") as 读取:
+        print("示例1：查看示例处理器")
+        读取.return_value = "Demo CPU 4C"
+        print(取CPU型号())
 
-    print("\n===== 示例3：边界情况-查看返回值类型 =====")
-    结果 = 取CPU型号()
-    print("结果:", 结果, "类型:", type(结果).__name__)
+        print("示例2：自动去除首尾空格")
+        读取.return_value = "  Demo CPU 4C  "
+        print(取CPU型号())
 
-    print("\n===== 示例4：边界情况-判断是否成功获取到内容 =====")
-    结果 = 取CPU型号()
-    print("是否为空字符串:", 结果 == "")
+        print("示例3：空型号")
+        读取.return_value = ""
+        print(取CPU型号())
 
-    print("\n===== 示例5：异常情况-函数内部会自行兜底 =====")
-    print("结果:", 取CPU型号())
+        print("示例4：意外的数据类型")
+        读取.return_value = None
+        print(取CPU型号())
 
-    print("\n===== 示例6：应用场景-生成一条设备登记信息 =====")
-    设备信息 = {
-        "设备名称": "办公电脑01",
-        "CPU型号": 取CPU型号(),
-    }
-    print("结果:", 设备信息)
+        print("示例5：系统读取失败")
+        读取.side_effect = OSError("模拟失败")
+        print(取CPU型号())
+
+        print("示例6：应用场景：生成设备清单中的型号列")
+        读取.side_effect = None
+        读取.return_value = "Demo CPU 8C"
+        print({"型号": 取CPU型号() or "未识别"})

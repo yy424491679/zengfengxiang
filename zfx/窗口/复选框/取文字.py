@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any, Optional
 
 
+if __package__:
+    from ._取控件 import _取控件
+else:
+    from _取控件 import _取控件
+
+
 def 取文字(复选框对象: Any) -> Optional[str]:
     """
     功能说明:
@@ -21,12 +27,6 @@ def 取文字(复选框对象: Any) -> Optional[str]:
         return str(复选框对象.cget("text"))
     except Exception:
         return None
-
-
-def _取控件(复选框对象: Any) -> Any:
-    if isinstance(复选框对象, (tuple, list)) and len(复选框对象) >= 1:
-        return 复选框对象[0]
-    return 复选框对象
 
 
 if __name__ == "__main__":

@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any, Callable
 
 
+if __package__:
+    from ._执行回调 import _执行回调
+else:
+    from _执行回调 import _执行回调
+
+
 def 绑定获得焦点事件(输入框对象: Any, 回调函数: Callable[..., Any]) -> bool:
     """
     功能说明:
@@ -24,13 +30,6 @@ def 绑定获得焦点事件(输入框对象: Any, 回调函数: Callable[..., A
         return True
     except Exception:
         return False
-
-
-def _执行回调(回调函数: Callable[..., Any], 事件: Any) -> None:
-    try:
-        回调函数(事件)
-    except TypeError:
-        回调函数()
 
 
 if __name__ == "__main__":
@@ -72,4 +71,3 @@ if __name__ == "__main__":
     输入框模块.绑定获得焦点事件(名称框, lambda: 输入框模块.设置背景颜色(名称框, "#e8f5ff"))
     print("获得焦点高亮已绑定")
     窗口.destroy()
-

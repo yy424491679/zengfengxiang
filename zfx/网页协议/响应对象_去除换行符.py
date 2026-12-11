@@ -1,6 +1,6 @@
 def 响应对象_去除换行符(响应对象):
-    """
-    功能：
+    r"""
+    功能说明:
         从服务器响应对象中获取文本内容，并移除其中的所有换行符
         （包括 '\n' 和 '\r'），返回一行连续的字符串。
 
@@ -37,3 +37,26 @@ def 响应对象_去除换行符(响应对象):
         return 文本内容.replace('\n', '').replace('\r', '')
     except Exception:
         return ''
+
+
+if __name__ == "__main__":
+    from types import SimpleNamespace
+
+    # 示例1：处理有内容的输入
+    print(响应对象_去除换行符(SimpleNamespace(text="甲\n乙")))
+
+    # 示例2：检查分隔符或换行边界
+    print(响应对象_去除换行符(SimpleNamespace(text="甲\r\n乙")))
+
+    # 示例3：空文本
+    print(响应对象_去除换行符(SimpleNamespace(text="")))
+
+    # 示例4：没有收到响应
+    print(响应对象_去除换行符(None))
+
+    # 示例5：格式不符合预期
+    print(响应对象_去除换行符(object()))
+
+    # 示例6：从业务数据中提取字段
+    值 = 响应对象_去除换行符(SimpleNamespace(text="交易号:\nA001\r\n"))
+    print(值.removeprefix("交易号:"))

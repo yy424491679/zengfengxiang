@@ -4,6 +4,12 @@ from typing import Any, List, Optional, Sequence
 import tkinter.ttk as ttk
 
 
+if __package__:
+    from ._整理列名列表 import _整理列名列表
+else:
+    from _整理列名列表 import _整理列名列表
+
+
 def 添加(
     父容器: Any,
     列名列表: Sequence[Any] = ("值",),
@@ -51,15 +57,6 @@ def 添加(
         return None
 
 
-def _整理列名列表(列名列表: Any) -> List[str]:
-    if isinstance(列名列表, (str, bytes)):
-        return [str(列名列表)]
-    try:
-        return [str(列名) for 列名 in 列名列表 if str(列名) != ""]
-    except Exception:
-        return []
-
-
 if __name__ == "__main__":
     from zfx.窗口 import 父窗口 as 父窗口模块, 表格 as 表格模块
 
@@ -99,4 +96,3 @@ if __name__ == "__main__":
     print("结果:", 表格 is not None)
     if 窗口:
         窗口.destroy()
-

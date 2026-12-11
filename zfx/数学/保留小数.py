@@ -6,7 +6,7 @@ def 保留小数(数值: SupportsFloat, 位数: int) -> Optional[float]:
     """
     将数值保留至指定的小数位数（四舍五入）。
 
-    功能说明：
+    功能说明:
         - 从数值的字符串表示构建 Decimal，按十进制舍入，再返回 float。
         - 使用 ROUND_HALF_UP，恰在中间时向远离零的方向舍入。
         - 若输入数值无法转换、或位数非法，则返回 None。
@@ -44,3 +44,25 @@ def 保留小数(数值: SupportsFloat, 位数: int) -> Optional[float]:
 
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 保留两位小数")
+    print(保留小数(3.14159, 2))
+
+    print("示例2 · 逢五保留整数")
+    print(保留小数("2.5", 0))
+
+    print("示例3 · 负数逢五")
+    print(保留小数("-2.5", 0))
+
+    print("示例4 · 非法小数位数")
+    print(保留小数(3.14, -1))
+
+    print("示例5 · 无效数字")
+    print(保留小数("错误", 2))
+
+    print("示例6 · 应用场景：生成两位小数的价格标签")
+    原价 = {"茶包": "12.345", "水杯": "8.005"}
+    for 商品, 价格 in 原价.items():
+        print(f"{商品}：{保留小数(价格, 2):.2f} 元")

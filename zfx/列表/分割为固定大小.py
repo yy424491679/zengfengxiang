@@ -34,3 +34,26 @@ def 分割为固定大小(序列: List[Any], 大小: int) -> Tuple[List[List[Any
 
     except Exception:
         return [], False
+
+
+if __name__ == "__main__":
+    print("示例1 · 末组未满")
+    print(分割为固定大小([1, 2, 3, 4, 5], 2))
+
+    print("示例2 · 组大小超过总数")
+    print(分割为固定大小([1, 2], 8))
+
+    print("示例3 · 空数据")
+    print(分割为固定大小([], 2))
+
+    print("示例4 · 每组一项")
+    print(分割为固定大小([1, 2], 1))
+
+    print("示例5 · 非法组大小")
+    print(分割为固定大小([1, 2], 0))
+
+    print("示例6 · 应用场景：生成分批处理计划")
+    订单号 = ["A01", "A02", "A03", "A04", "A05"]
+    批次列表, 成功 = 分割为固定大小(订单号, 2)
+    for 批号, 本批 in enumerate(批次列表, start=1):
+        print("第", 批号, "批", 本批)

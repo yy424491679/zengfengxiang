@@ -5,8 +5,8 @@ from selenium.webdriver.common.keys import Keys
 
 def 键盘单击(driver: Any, 按键: str) -> bool:
     """
-    向当前页面发送一次键盘按键事件。
-
+    功能说明:
+        向当前页面发送一次键盘按键事件。
     本函数用于 Selenium 浏览器自动化操作中模拟用户键盘输入行为，
     例如在输入账号密码后通过按下 Enter 键直接提交表单，而无需
     再定位并点击“登录 / 下一步 / 确认”等按钮。
@@ -53,3 +53,34 @@ def 键盘单击(driver: Any, 按键: str) -> bool:
 
     except Exception:
         return False
+
+
+if __name__ == "__main__":
+    import sys
+    from unittest.mock import Mock, patch
+
+    驱动 = Mock()
+    动作 = Mock()
+
+    # 示例1：发送回车键
+    with patch.object(sys.modules[__name__], "ActionChains", return_value=动作):
+        print(键盘单击(驱动, "ENTER"))
+
+    # 示例2：小写名称也能识别
+    with patch.object(sys.modules[__name__], "ActionChains", return_value=动作):
+        print(键盘单击(驱动, "tab"))
+
+    # 示例3：未知按键
+    print(键盘单击(驱动, "不存在的键"))
+
+    # 示例4：空名称
+    print(键盘单击(驱动, ""))
+
+    # 示例5：浏览器拒绝执行动作
+    with patch.object(sys.modules[__name__], "ActionChains", side_effect=RuntimeError()):
+        print(键盘单击(驱动, "ESCAPE"))
+
+    # 示例6：按顺序完成键盘导航
+    with patch.object(sys.modules[__name__], "ActionChains", return_value=动作):
+        for 按键名 in ["TAB", "TAB", "ENTER"]:
+            print(按键名, 键盘单击(驱动, 按键名))

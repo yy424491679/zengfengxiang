@@ -9,9 +9,11 @@ def 查询_随机取出一条记录(
     连接对象,
     表名: str,
 ) -> Optional[Tuple[Any, ...]]:
-    """从指定 MySQL 表中随机取出一条记录。
-
+    """
     功能说明:
+        从指定 MySQL 表中随机取出一条记录。
+
+    使用说明：
         - 从表中随机选取一条记录并返回；
         - 若表为空、查询失败或发生异常，返回 None；
         - 游标在函数内部创建并自动释放；
@@ -51,3 +53,34 @@ def 查询_随机取出一条记录(
 
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    from unittest.mock import MagicMock
+
+    # 记录发出的 SQL，并模拟返回值。所有示例均在本机运行。
+    连接 = MagicMock()
+    游标 = 连接.cursor.return_value.__enter__.return_value
+
+    # 示例1：从非空表抽一条
+    游标.fetchone.side_effect = [(3,), (11, "春日")]
+    print(查询_随机取出一条记录(连接, "books"))
+
+    # 示例2：只有一条候选
+    游标.fetchone.side_effect = [(1,), (17, "夏夜")]
+    print(查询_随机取出一条记录(连接, "books"))
+
+    # 示例3：没有记录
+    游标.fetchone.side_effect = [(0,)]
+    print(查询_随机取出一条记录(连接, "books"))
+
+    # 示例4：表名不合法
+    print(查询_随机取出一条记录(连接, "表 名"))
+
+    # 示例5：连接异常
+    print(查询_随机取出一条记录(None, "books"))
+
+    # 示例6：生成今日阅读推荐
+    游标.fetchone.side_effect = [(2,), (15, "山河")]
+    图书 = 查询_随机取出一条记录(连接, "books")
+    print("今日推荐", 图书[1] if 图书 else "等待图书入库")

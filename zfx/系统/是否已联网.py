@@ -20,28 +20,29 @@ def 是否已联网():
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-直接判断是否联网 =====")
-    print("结果:", 是否已联网())
+    from unittest.mock import MagicMock, patch
 
-    print("\n===== 示例2：基础用法-配合说明文字输出 =====")
-    if 是否已联网():
-        print("结果:", "当前网络可用。")
-    else:
-        print("结果:", "当前网络不可用。")
+    with patch.object(socket, "create_connection", return_value=MagicMock()) as 连接:
+        print("示例1：允许建立连接")
+        连接.side_effect = None
+        print(是否已联网())
 
-    print("\n===== 示例3：边界情况-查看返回值类型 =====")
-    结果 = 是否已联网()
-    print("结果:", type(结果).__name__)
+        print("示例2：模拟超时")
+        连接.side_effect = TimeoutError()
+        print(是否已联网())
 
-    print("\n===== 示例4：边界情况-作为前置检查条件 =====")
-    print("结果:", {"是否允许继续请求接口": 是否已联网()})
+        print("示例3：对端拒绝")
+        连接.side_effect = ConnectionRefusedError()
+        print(是否已联网())
 
-    print("\n===== 示例5：异常情况-检测失败时会返回False =====")
-    print("结果:", 是否已联网())
+        print("示例4：本地不可达")
+        连接.side_effect = OSError("不可达")
+        print(是否已联网())
 
-    print("\n===== 示例6：应用场景-联网后再决定是否启动同步任务 =====")
-    if 是否已联网():
-        处理结果 = "开始同步远程数据"
-    else:
-        处理结果 = "暂不执行同步，等待网络恢复"
-    print("结果:", 处理结果)
+        print("示例5：网络恢复后重试")
+        连接.side_effect = None
+        print(是否已联网())
+
+        print("示例6：应用场景：为同步任务选择状态")
+        可用 = 是否已联网()
+        print("可以开始同步" if 可用 else "保留任务等待重试")

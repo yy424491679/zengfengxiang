@@ -23,22 +23,27 @@ def 置剪辑版内容(参数):
 
 
 if __name__ == "__main__":
-    print("===== 示例1：基础用法-把普通文本放入剪贴板 =====")
-    print("结果:", 置剪辑版内容("Hello, ZFX"))
+    from unittest.mock import Mock, patch
 
-    print("\n===== 示例2：基础用法-把数字放入剪贴板 =====")
-    print("结果:", 置剪辑版内容(123456))
+    with patch.object(pyperclip, "copy") as 复制:
+        print("示例1：复制文字")
+        print(置剪辑版内容("日报"), 复制.call_args.args)
 
-    print("\n===== 示例3：边界情况-把空字符串放入剪贴板 =====")
-    print("结果:", 置剪辑版内容(""))
+        print("示例2：传入数字")
+        print(置剪辑版内容(12), 复制.call_args.args)
 
-    print("\n===== 示例4：边界情况-把列表放入剪贴板 =====")
-    print("结果:", 置剪辑版内容(["苹果", "香蕉", "橙子"]))
+        print("示例3：传入空字符串")
+        print(置剪辑版内容(""), 复制.call_args.args)
 
-    print("\n===== 示例5：异常情况-写入失败时会返回False =====")
-    print("结果:", 置剪辑版内容({"订单号": "A1001"}))
+        print("示例4：传入多行文字")
+        print(置剪辑版内容("早班\n晚班"), 复制.call_args.args)
 
-    print("\n===== 示例6：应用场景-把登录验证码自动复制到剪贴板 =====")
-    验证码 = "674921"
-    复制结果 = 置剪辑版内容(验证码)
-    print("结果:", {"验证码": 验证码, "复制结果": 复制结果})
+        print("示例5：剪贴板被占用")
+        复制.side_effect = RuntimeError("模拟占用")
+        print(置剪辑版内容("草稿"))
+
+        print("示例6：应用场景：生成可复制的交接摘要")
+        复制.side_effect = None
+        摘要 = "已完成：" + "、".join(["收款", "对账"])
+        if 置剪辑版内容(摘要):
+            print(复制.call_args.args[0])

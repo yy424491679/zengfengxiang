@@ -1,4 +1,4 @@
-﻿from typing import List
+from typing import List
 
 
 def 读取文本为列表(文件路径: str) -> List[str]:

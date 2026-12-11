@@ -24,3 +24,26 @@ def 排序(序列: List[Any], 逆序: bool = False) -> Tuple[List[Any], bool]:
         return 结果, True
     except Exception:
         return [], False
+
+
+if __name__ == "__main__":
+    print("示例1 · 升序")
+    print(排序([8, 2, 3]))
+
+    print("示例2 · 降序")
+    print(排序([8, 2, 3], 逆序=True))
+
+    print("示例3 · 空列表")
+    print(排序([]))
+
+    print("示例4 · 有重复值")
+    print(排序([2, 2, 1]))
+
+    print("示例5 · 混有不可比较的值")
+    print(排序([1, "二"]))
+
+    print("示例6 · 应用场景：整理前台候诊号码")
+    候诊号 = [8, 2, 5, 9]
+    排队顺序, 成功 = 排序(候诊号)
+    for 次序, 号码 in enumerate(排队顺序, start=1):
+        print("第", 次序, "位", 号码)

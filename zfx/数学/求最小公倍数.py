@@ -6,7 +6,7 @@ def 求最小公倍数(a: SupportsInt, b: SupportsInt) -> Optional[int]:
     """
     计算两个整数的最小公倍数（Least Common Multiple, LCM）。
 
-    功能说明：
+    功能说明:
         - 使用公式 lcm(a, b) = |a * b| // gcd(a, b) 计算最小公倍数。
         - 输入将自动转换为整数；若无法转换则返回 None。
         - 若任一输入为 0，则最小公倍数为 0（符合数学定义）。
@@ -39,3 +39,25 @@ def 求最小公倍数(a: SupportsInt, b: SupportsInt) -> Optional[int]:
 
     except Exception:
         return None
+
+
+if __name__ == "__main__":
+    print("示例1 · 两个周期")
+    print(求最小公倍数(6, 8))
+
+    print("示例2 · 两个相同周期")
+    print(求最小公倍数(4, 4))
+
+    print("示例3 · 有一个零")
+    print(求最小公倍数(0, 12))
+
+    print("示例4 · 包含负数")
+    print(求最小公倍数(-6, 9))
+
+    print("示例5 · 无效数值")
+    print(求最小公倍数("无", 4))
+
+    print("示例6 · 应用场景：计算设备再次同时巡检的时间")
+    甲周期, 乙周期 = 6, 8
+    间隔 = 求最小公倍数(甲周期, 乙周期)
+    print("两台设备在第", 间隔, "分钟再次同时巡检")

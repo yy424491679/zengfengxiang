@@ -1,18 +1,18 @@
-from .提取所有a标签 import 提取所有a标签
-from .提取所有div标签 import 提取所有div标签
-from .提取所有li标签 import 提取所有li标签
-from .提取所有p标签 import 提取所有p标签
-from .提取所有span标签 import 提取所有span标签
-from .提取所有ul标签 import 提取所有ul标签
-from .提取所有图像 import 提取所有图像
-from .提取所有字典 import 提取所有字典
-from .提取所有指定标签 import 提取所有指定标签
-from .提取所有文本内容 import 提取所有文本内容
-from .提取所有标题 import 提取所有标题
-from .提取所有链接 import 提取所有链接
-from .通用查找 import 通用查找
-from .通用查找_多个属性 import 通用查找_多个属性
-from .通用查找_属性值匹配 import 通用查找_属性值匹配
-from .通用查找_标签和属性值匹配 import 通用查找_标签和属性值匹配
-from .通用查找_长度上限 import 通用查找_长度上限
-from .通用查找_长度下限 import 通用查找_长度下限
+from .提取所有a标签 import 提取所有a标签 as 提取所有a标签
+from .提取所有div标签 import 提取所有div标签 as 提取所有div标签
+from .提取所有li标签 import 提取所有li标签 as 提取所有li标签
+from .提取所有p标签 import 提取所有p标签 as 提取所有p标签
+from .提取所有span标签 import 提取所有span标签 as 提取所有span标签
+from .提取所有ul标签 import 提取所有ul标签 as 提取所有ul标签
+from .提取所有图像 import 提取所有图像 as 提取所有图像
+from .提取所有字典 import 提取所有字典 as 提取所有字典
+from .提取所有指定标签 import 提取所有指定标签 as 提取所有指定标签
+from .提取所有文本内容 import 提取所有文本内容 as 提取所有文本内容
+from .提取所有标题 import 提取所有标题 as 提取所有标题
+from .提取所有链接 import 提取所有链接 as 提取所有链接
+from .通用查找 import 通用查找 as 通用查找
+from .通用查找_多个属性 import 通用查找_多个属性 as 通用查找_多个属性
+from .通用查找_属性值匹配 import 通用查找_属性值匹配 as 通用查找_属性值匹配
+from .通用查找_标签和属性值匹配 import 通用查找_标签和属性值匹配 as 通用查找_标签和属性值匹配
+from .通用查找_长度上限 import 通用查找_长度上限 as 通用查找_长度上限
+from .通用查找_长度下限 import 通用查找_长度下限 as 通用查找_长度下限

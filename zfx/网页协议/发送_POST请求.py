@@ -9,10 +9,11 @@ def 发送_POST请求(
     **kwargs: Any
 ) -> Union[Response, str]:
     """
-    安全发送 HTTP POST 请求。如果请求成功那么返回的一定是Response 响应对象，如果请求失败就返回错误信息，
+    功能说明:
+        安全发送 HTTP POST 请求。如果请求成功那么返回的一定是Response 响应对象，如果请求失败就返回错误信息，
     所以只要检测返回值是不是字符串，就能判断是否请求失败。
 
-    功能说明：
+    使用说明：
         封装 requests.post()，在功能上完全兼容原生接口，
         但在出现异常（网络错误、超时、SSL错误等）时不会抛出异常，
         而是返回错误信息字符串。可选“严格模式”控制状态码判断。
@@ -77,3 +78,43 @@ def 发送_POST请求(
         return resp
     except Exception as e:
         return f"请求失败: {repr(e)}"
+
+
+if __name__ == "__main__":
+    from unittest.mock import Mock, patch
+
+    网址 = "https://example.org/books"
+    响应 = Mock(status_code=200, text="书单")
+    响应.json.return_value = {"books": ["春日", "夏夜"]}
+
+    # 示例1：发起一次模拟请求
+    with patch("requests.post", return_value=响应):
+        结果 = 发送_POST请求(网址)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例2：传入查询、正文或请求头
+    with patch("requests.post", return_value=响应) as 请求:
+        发送_POST请求(网址, json={"title": "春日"})
+        print(请求.call_args)
+
+    # 示例3：关闭严格模式查看错误页面
+    with patch("requests.post", return_value=Mock(status_code=404, text="页面不存在")):
+        结果 = 发送_POST请求(网址, 严格模式=False)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例4：连接中断
+    with patch("requests.post", side_effect=TimeoutError("读取超时")):
+        print(发送_POST请求(网址))
+
+    # 示例5：检查服务端的失败响应
+    错误响应 = Mock(status_code=503, text="维护中")
+    错误响应.raise_for_status.side_effect = RuntimeError("服务暂停")
+    with patch("requests.post", return_value=错误响应):
+        结果 = 发送_POST请求(网址)
+        print(getattr(结果, "status_code", 结果))
+
+    # 示例6：将响应整理成书单或执行结果
+    with patch("requests.post", return_value=响应):
+        结果 = 发送_POST请求(网址, json={"title": "春日"})
+        if getattr(结果, "status_code", None) == 200:
+            print("、".join(结果.json()["books"]))

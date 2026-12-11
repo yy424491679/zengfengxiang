@@ -3,6 +3,12 @@ from __future__ import annotations
 from typing import Any
 
 
+if __package__:
+    from ._取变量 import _取变量
+else:
+    from _取变量 import _取变量
+
+
 def 取是否选中(单选变量: Any, 值: Any) -> bool:
     """
     功能说明:
@@ -22,12 +28,6 @@ def 取是否选中(单选变量: Any, 值: Any) -> bool:
         return str(单选变量.get()) == str(值)
     except Exception:
         return False
-
-
-def _取变量(单选变量: Any) -> Any:
-    if isinstance(单选变量, (tuple, list)) and len(单选变量) >= 2:
-        return 单选变量[1]
-    return 单选变量
 
 
 if __name__ == "__main__":
@@ -66,4 +66,3 @@ if __name__ == "__main__":
     if 单选框模块.取是否选中(变量, "txt"):
         print("保存为文本文件")
     窗口.destroy()
-
