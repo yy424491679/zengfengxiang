@@ -4,20 +4,18 @@ from typing import Any
 
 
 def 启用(下拉框对象: Any, *, 是否只读: bool = True) -> bool:
-    """
+    """启用被禁用的下拉框。
+
     功能说明:
         启用被禁用的下拉框，让用户可以重新选择或输入内容。
 
-    参数:
-        下拉框对象:
-            由 下拉框.添加() 创建出来的下拉框对象。
-        是否只读:
-            True 表示启用后只能选择，不能自己输入。
-            False 表示启用后可以自己输入。
+    Args:
+        下拉框对象 (ttk.Combobox): 由 下拉框.添加() 创建出来的下拉框对象。
+        是否只读 (bool): True 表示启用后只能选择，不能自己输入。
+            False 表示启用后可以自己输入。 默认值为 True。
 
-    返回:
-        启用成功返回 True。
-        启用失败返回 False。
+    Returns:
+        bool: 启用成功返回 True。启用失败返回 False。
     """
     try:
         下拉框对象.configure(state="readonly" if 是否只读 else "normal")

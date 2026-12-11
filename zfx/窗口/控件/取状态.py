@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取状态(控件对象: Any) -> Optional[str]:
-    """
+    """获取控件当前状态。
+
     功能说明:
         获取控件当前状态，适合判断按钮、输入框、列表框等控件是否可操作。
 
-    参数:
-        控件对象:
-            要读取状态的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取状态的控件对象。
 
-    返回:
-        成功时返回状态字符串，常见结果有 "normal"、"disabled"；失败返回 None。
+    Returns:
+        str | None: 成功时返回状态字符串，常见结果有 "normal"、"disabled"。失败返回 None。
     """
     try:
         return str(控件对象.cget("state"))

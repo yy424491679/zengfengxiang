@@ -5,9 +5,20 @@ from typing import Iterable
 
 
 def _生成附加文件参数(附加文件: dict[str, str] | Iterable[tuple[str, str]] | None) -> list[str]:
-    """功能说明:
+    """为要随程序携带的资源生成命令行参数。
+
+    功能说明:
         把资源路径和包内目录转换为 PyInstaller 可以识别的附加文件参数。
 
+    Args:
+        附加文件 (dict[str, str] | Iterable[tuple[str, str]] | None): 源路径与打包内目标目录的映射。
+
+    Returns:
+        list[str]: 交替包含 --add-data 和对应路径参数；无资源时返回空列表。
+
+    Raises:
+        FileNotFoundError: 指定的资源文件或目录不存在。
+        ValueError: 资源在包内的目标目录为空。
     """
     if not 附加文件:
         return []

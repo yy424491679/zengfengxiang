@@ -4,18 +4,16 @@ from typing import Any, Optional
 
 
 def 取状态(下拉框对象: Any) -> Optional[str]:
-    """
+    """获取下拉框当前状态。
+
     功能说明:
         获取下拉框当前状态，适合判断下拉框现在是可输入、只读还是禁用。
 
-    参数:
-        下拉框对象:
-            由 下拉框.添加() 创建出来的下拉框对象。
+    Args:
+        下拉框对象 (ttk.Combobox): 由 下拉框.添加() 创建出来的下拉框对象。
 
-    返回:
-        成功时返回状态字符串。
-        常见结果有 "normal"、"readonly"、"disabled"。
-        获取失败返回 None。
+    Returns:
+        str | None: 成功时返回状态字符串。常见结果有 "normal"、"readonly"、"disabled"。获取失败返回 None。
     """
     try:
         return str(下拉框对象.cget("state"))

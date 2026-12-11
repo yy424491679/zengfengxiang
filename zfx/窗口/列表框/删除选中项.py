@@ -4,17 +4,16 @@ from typing import Any
 
 
 def 删除选中项(列表框对象: Any) -> bool:
-    """
+    """删除列表框中当前被选中的项目。
+
     功能说明:
         删除列表框中当前被选中的项目，支持单选和多选列表框。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        删除成功返回 True。
-        删除失败返回 False。
+    Returns:
+        bool: 删除成功返回 True。删除失败返回 False。
     """
     try:
         选中索引 = list(列表框对象.curselection())

@@ -2,17 +2,18 @@ import multiprocessing
 
 
 def 创建管理器(*, 启动方式=None):
-    """功能说明:
+    """启动管理器子进程，供多个工作进程通过代理共享字典、列表和队列。
+
+    功能说明:
         启动管理器子进程，供多个工作进程通过代理共享字典、列表和队列。
 
-    参数：
-        启动方式：可设为 "spawn"。在 Windows 上请在主入口保护内创建管理器。
+    Args:
+        启动方式 (str | None): 可设为 "spawn"。在 Windows 上请在主入口保护内创建管理器。
 
-    返回值：
-        返回已启动的 SyncManager。推荐使用 with，离开时会关闭管理器。
-        手动创建时应在 finally 中调用 shutdown()。启动方式无效时抛出 ValueError。
+    Returns:
+        multiprocessing.managers.SyncManager: 返回已启动的 SyncManager。推荐使用 with，离开时会关闭管理器。手动创建时应在 finally 中调用 shutdown()。启动方式无效时抛出 ValueError。
 
-    使用说明：
+    Notes:
         代理通过进程间通信读写数据。退出上下文前先把要保留的结果复制为普通 dict 或 list。
         要求多个操作整体完成时，所有工作进程应共同使用同一把锁。
     """

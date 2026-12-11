@@ -6,18 +6,20 @@ from selenium.webdriver.chrome.webdriver import WebDriver
 
 
 def 初始化_普通模式V2(浏览器路径, 驱动器路径, 启动参数=None):
-    """
+    """初始化 Chrome 浏览器并返回浏览器驱动对象。
+
     功能说明:
         初始化 Chrome 浏览器并返回浏览器驱动对象。
-    参数
-        浏览器路径: Chrome 可执行文件路径。
-        驱动器路径: ChromeDriver 可执行文件路径。
-        启动参数: 单个启动参数、字符串列表、字符串元组或 ``None``。
 
-    返回值
-        初始化成功时返回浏览器驱动对象，失败时打印原因并返回 ``False``。
+    Args:
+        浏览器路径 (str | None): Chrome 可执行文件路径。
+        驱动器路径 (str | None): ChromeDriver 可执行文件路径。
+        启动参数 (str | list[str] | tuple[str, ...] | None): 单个启动参数、字符串列表、字符串元组或 None。
 
-    示例
+    Returns:
+        WebDriver | Literal[False]: 成功返回可继续操作页面的 Chrome 驱动；初始化失败时返回 False。
+
+    Examples:
         驱动器对象 = zfx.谷歌填表.初始化_普通模式V2(
             浏览器路径,
             驱动器路径,

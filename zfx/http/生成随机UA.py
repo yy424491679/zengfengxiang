@@ -6,37 +6,36 @@ def 生成随机UA(
     浏览器: str | None = None,
     系统: str | None = None
 ) -> str:
-    """
+    """生成一个常见且合理的 User-Agent 字符串。
+
     功能说明:
-        生成一个常见且合理的 User-Agent 字符串。
-    本函数用于 HTTP 请求场景，减少被简单反爬或风控系统识别的概率。
-    生成的 UA 偏向主流浏览器与操作系统组合，不追求高度拟真，
-    但保证格式正确、语义合理。
+        本函数用于 HTTP 请求场景，减少被简单反爬或风控系统识别的概率。
+        生成的 UA 偏向主流浏览器与操作系统组合，不追求高度拟真，
+        但保证格式正确、语义合理。
 
-    参数说明：
-        - 浏览器：限制生成的浏览器类型
-        - 系统：限制生成的操作系统类型
-        - 当参数为 None 时，将在常见选项中随机选择
-
-    常见浏览器值：
-        - "Chrome"
-        - "Firefox"
-        - "Edge"
-        - "Safari"
-
-    常见系统值：
-        - "Windows"
-        - "macOS"
-        - "Linux"
-        - "Android"
-        - "iOS"
-
-    参数：
+    Args:
         浏览器 (str | None): 指定浏览器类型。
         系统 (str | None): 指定操作系统类型。
 
-    返回值：
+    Returns:
         str: User-Agent 字符串。
+
+    Notes:
+        常见浏览器值：
+            - "Chrome"
+            - "Firefox"
+            - "Edge"
+            - "Safari"
+
+
+        常见系统值：
+            - "Windows"
+            - "macOS"
+            - "Linux"
+            - "Android"
+            - "iOS"
+
+        - 当参数为 None 时，将在常见选项中随机选择
     """
 
     浏览器列表 = ["Chrome", "Firefox", "Edge", "Safari"]

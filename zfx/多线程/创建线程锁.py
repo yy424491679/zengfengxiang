@@ -3,16 +3,20 @@ from threading import Lock, RLock
 
 
 def 创建线程锁(可重入: bool = False) -> LockType | 可重入锁类型:
-    """功能说明:
+    """创建一把供同一进程内的线程共用的锁，使同一时间只有一个线程修改受保护的数据。
+
+    功能说明:
         创建一把供同一进程内的线程共用的锁，使同一时间只有一个线程修改受保护的数据。
 
-    参数：
-        可重入：默认 False，创建普通锁。传入 True 后，持锁线程可再次获取同一把锁。
-    返回值：
-        返回支持 with、acquire 和 release 的锁对象。每次调用都返回一把新锁；
+    Args:
+        可重入 (bool): 默认 False，创建普通锁。传入 True 后，持锁线程可再次获取同一把锁。
+
+    Returns:
+        LockType | RLock: 返回支持 with、acquire 和 release 的锁对象。每次调用都返回一把新锁；
         处理同一份共享数据时，应把同一个锁对象交给各线程。
-    异常：
-        可重入必须为布尔值，否则抛出 TypeError。
+
+    Raises:
+        TypeError: 可重入必须为布尔值，否则抛出 TypeError。
     """
     if not isinstance(可重入, bool):
         raise TypeError("可重入应为布尔值")

@@ -1,15 +1,15 @@
 def 读取邮件内容_原始内容(连接对象, 邮件ID):
-    """
+    """通过邮件ID获取邮件的原始内容。
+
     功能说明:
         通过邮件ID获取邮件的原始内容。
 
-    参数:
-        - 连接对象 (imaplib.IMAP4_SSL or imaplib.IMAP4): 已连接的IMAP服务器对象。
-        - 邮件ID (str): 要读取的邮件ID。
+    Args:
+        连接对象 (imaplib.IMAP4_SSL | imaplib.IMAP4): 已连接的IMAP服务器对象。
+        邮件ID (str): 要读取的邮件ID。
 
-    返回:
-        - bytes: 邮件的原始数据（RFC822格式），可以自行解析。
-        - 若读取失败，则返回 None。
+    Returns:
+        bytes | None: 返回 RFC822 格式的邮件原始字节；服务器未确认读取或发生异常时返回 None。
     """
     try:
         # 获取邮件的原始数据

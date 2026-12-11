@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 选中全部(输入框对象: Any) -> bool:
-    """
+    """选中输入框里的全部内容。
+
     功能说明:
         选中输入框里的全部内容，适合用户打开输入框后直接覆盖原内容。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        选中成功返回 True，失败返回 False。
+    Returns:
+        bool: 选中成功返回 True，失败返回 False。
     """
     try:
         输入框对象.selection_range(0, "end")

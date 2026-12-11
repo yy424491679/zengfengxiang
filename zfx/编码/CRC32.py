@@ -2,15 +2,16 @@ import zlib
 
 
 def CRC32(字符串):
-    """功能说明:
+    """计算输入文本的 UTF-8 字节所对应的 CRC32 整数校验值，可用于快速核对数据。
+
+    功能说明:
         计算输入文本的 UTF-8 字节所对应的 CRC32 整数校验值，可用于快速核对数据。
 
+    Args:
+        字符串 (str): 要计算校验和的字符串。
 
-    参数:
-        - 字符串 (str): 要计算校验和的字符串。
-
-    返回:
-        - CRC32 校验和 (int)。
+    Returns:
+        int | None: CRC32 校验和 (int)。
     """
     try:
         return zlib.crc32(字符串.encode('utf-8'))

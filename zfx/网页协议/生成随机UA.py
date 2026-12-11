@@ -5,30 +5,33 @@ def 生成随机UA(
     浏览器: str | None = None,
     系统: str | None = None
 ) -> str:
-    """
+    """生成一个随机的浏览器 User-Agent 字符串。
+
     功能说明:
         生成一个随机的浏览器 User-Agent 字符串。
 
-    使用说明：
+    Args:
+        浏览器 (str | None): 可选的浏览器名称。
+            支持值：'chrome'、'firefox'、'safari'、'edge'、'opera'。
+            默认为 None，表示随机选择一种浏览器。
+        系统 (str | None): 可选的操作系统名称。
+            支持值：'windows'、'macos'、'linux'、'android'、'ios'。
+            默认为 None，表示随机选择一种系统。
+
+    Returns:
+        str: 随机选择并组合生成的 User-Agent 字符串。
+
+    Notes:
         用于在爬虫或 HTTP 请求中伪装不同浏览器环境。
         可指定浏览器类型和操作系统；若不指定则随机选择。
         生成结果尽量贴近真实浏览器 UA 格式。
 
-    参数：
-        浏览器 (str | None):
-            可选的浏览器名称。
-            支持值：'chrome'、'firefox'、'safari'、'edge'、'opera'。
-            默认为 None，表示随机选择一种浏览器。
-        系统 (str | None):
-            可选的操作系统名称。
-            支持值：'windows'、'macos'、'linux'、'android'、'ios'。
-            默认为 None，表示随机选择一种系统。
 
-    返回：
-        str:
-            一个随机生成的 User-Agent 字符串。
+        1. 所有版本号均随机生成但保持合理区间。
+        2. 若需固定 UA，可自行缓存生成结果。
+        3. 本函数仅生成常见现代浏览器标识。
 
-    使用示例：
+    Examples:
         示例一：生成任意随机 UA
             ua = 生成随机UA()
             print(ua)
@@ -40,11 +43,6 @@ def 生成随机UA(
         示例三：生成 macOS + Safari 的 UA
             ua = 生成随机UA(浏览器="safari", 系统="macos")
             print(ua)
-
-    说明：
-        1. 所有版本号均随机生成但保持合理区间。
-        2. 若需固定 UA，可自行缓存生成结果。
-        3. 本函数仅生成常见现代浏览器标识。
     """
     浏览器列表 = ["chrome", "firefox", "safari", "edge", "opera"]
     系统列表 = ["windows", "macos", "linux", "android", "ios"]

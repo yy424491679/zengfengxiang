@@ -12,42 +12,39 @@ def 遍历_键_取层级和值(
     排序层级: bool = True,
     包含路径: bool = False,
 ) -> Union[Dict[int, List[Any]], Dict[int, List[Tuple[str, Any]]]]:
-    """功能说明:
+    """遍历嵌套数据结构，按层级聚合收集目标键的所有值。
+
+    功能说明:
         遍历嵌套数据结构，按层级聚合收集目标键的所有值。
 
-    本函数对嵌套的 dict / list 数据进行深度优先遍历（DFS），
-    当遍历到 dict 节点且包含目标键时，记录该键对应的值，
-    并按该 dict 节点所在层级（depth）进行聚合。
+        本函数对嵌套的 dict / list 数据进行深度优先遍历（DFS），
+        当遍历到 dict 节点且包含目标键时，记录该键对应的值，
+        并按该 dict 节点所在层级（depth）进行聚合。
 
-    层级定义：
-        - 根节点为第 0 层。
-        - 进入 dict 的 value，层级 +1。
-        - 进入 list 的 element，层级 +1。
-        - 仅 dict 节点具备键；list 仅作为结构容器参与层级计算。
-
-    参数
-        数据对象:
-            待遍历的数据结构，支持 dict、list，
+    Args:
+        数据对象 (Union[Dict[str, Any], List[Any], str, bytes, bytearray]): 待遍历的数据结构，支持 dict、list，
             以及可被解析为 JSON 的 str、bytes、bytearray。
-        目标键:
-            需要检索的键名，仅对 dict 节点生效。
-        去重值:
-            是否在“同一层级”内对收集到的值去重（保持原顺序）。
+        目标键 (str): 需要检索的键名，仅对 dict 节点生效。
+        去重值 (bool): 是否在“同一层级”内对收集到的值去重（保持原顺序）。
             默认 False。
-        排序层级:
-            是否对返回结果按层级升序排列（通过重新构造 dict 实现）。
+        排序层级 (bool): 是否对返回结果按层级升序排列（通过重新构造 dict 实现）。
             默认 True。
-        包含路径:
-            是否同时返回值的来源路径。
+        包含路径 (bool): 是否同时返回值的来源路径。
             - False：返回 {层级: [值...]}
             - True：返回 {层级: [(路径, 值)...]}
             默认 False。
 
-    返回值
-        dict:
-            - 包含路径=False：返回 Dict[int, List[Any]]，按层级聚合的值列表。
+    Returns:
+        Union[Dict[int, List[Any]], Dict[int, List[Tuple[str, Any]]]]: 包含路径=False：返回 Dict[int, List[Any]]，按层级聚合的值列表。
             - 包含路径=True：返回 Dict[int, List[Tuple[str, Any]]]，包含路径与值。
             - 未命中或发生异常时返回空字典 {}。
+
+    Notes:
+        层级定义：
+            - 根节点为第 0 层。
+            - 进入 dict 的 value，层级 +1。
+            - 进入 list 的 element，层级 +1。
+            - 仅 dict 节点具备键；list 仅作为结构容器参与层级计算。
     """
 
     def _递归收集_键层级和值(

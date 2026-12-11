@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 禁用(控件对象: Any) -> bool:
-    """
+    """禁用控件。
+
     功能说明:
         禁用控件，让按钮、输入框、列表框等控件暂时不能被用户操作。
 
-    参数:
-        控件对象:
-            要禁用的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要禁用的控件对象。
 
-    返回:
-        禁用成功返回 True，控件不支持或禁用失败返回 False。
+    Returns:
+        bool: 禁用成功返回 True，控件不支持或禁用失败返回 False。
     """
     try:
         控件对象.configure(state="disabled")

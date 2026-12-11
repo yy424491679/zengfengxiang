@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置背景颜色(控件对象: Any, 颜色: str) -> bool:
-    """
+    """设置控件背景颜色。
+
     功能说明:
         设置控件背景颜色，适合给按钮、标签、输入框、多行文本框等控件换背景色。
 
-    参数:
-        控件对象:
-            要设置背景颜色的控件对象。
-        颜色:
-            背景颜色，例如 "white"、"red"、"#f5f5f5"。
+    Args:
+        控件对象 (tk.Misc): 要设置背景颜色的控件对象。
+        颜色 (str): 背景颜色，例如 "white"、"red"、"#f5f5f5"。
 
-    返回:
-        设置成功返回 True，控件不支持或设置失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，控件不支持或设置失败返回 False。
     """
     try:
         控件对象.configure(bg=str(颜色))

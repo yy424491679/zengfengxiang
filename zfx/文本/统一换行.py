@@ -6,9 +6,21 @@ _换行模式 = re.compile(r"\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]")
 
 
 def 统一换行(文本: str, 换行符: str = "\n") -> str:
-    """功能说明:
-        把文本中的各种换行统一成指定形式，保留原来的行数、空行和末尾换行。
+    """把文本中的各种换行统一成指定形式，保留原来的行数、空行和末尾换行。
+
+    功能说明:
         可传 LF（"\\n"）、CRLF（"\\r\\n"）或 CR（"\\r"）。识别范围与 str.splitlines 一致，也能识别 Unicode 行分隔符。
+
+    Args:
+        文本 (str): 需要处理的原始字符串。
+        换行符 (str): 输出采用的换行形式，可选 LF、CRLF 或 CR。
+
+    Returns:
+        str: 采用同一种换行方式的文本。
+
+    Raises:
+        TypeError: 文本必须是字符串；换行符必须是字符串。
+        ValueError: 换行符应为 LF、CRLF 或 CR。
     """
     if not isinstance(文本, str):
         raise TypeError("文本必须是字符串")

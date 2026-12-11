@@ -10,11 +10,11 @@ def 时间转时分秒(时间字符串: str) -> tuple[int, int, int] | None:
         - 适合继续做时间显示、倒计时或条件判断。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间字符串: 标准时间字符串。
+    Args:
+        时间字符串 (str): 标准时间字符串。
 
-    返回值
-        成功时返回 ``(时, 分, 秒)``；失败时返回 ``None``。
+    Returns:
+        tuple[int, int, int] | None: 成功时返回 ``(时, 分, 秒)``；失败时返回 ``None``。
     """
     try:
         时间对象 = datetime.strptime(时间字符串.strip(), "%Y-%m-%d %H:%M:%S")

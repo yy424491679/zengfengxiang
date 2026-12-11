@@ -3,8 +3,16 @@ from typing import Any, Tuple
 
 
 def _整理选项(选项: Any) -> Tuple[str, str]:
-    """功能说明:
+    """把一个单选项转换成一对文本。
+
+    功能说明:
         把一个单选项转换成一对文本，分别用作界面标签和选中后的值。
+
+    Args:
+        选项 (Any): 单项内容，可以分别提供显示文字与选中值。
+
+    Returns:
+        tuple[str, str]: 依次为显示文字和选中值，两个元素都转为字符串。
     """
     if isinstance(选项, dict):
         文本 = 选项.get("文本", 选项.get("text", 选项.get("名称", "")))

@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 设置只读(输入框对象: Any) -> bool:
-    """
+    """把输入框设置为只读状态。
+
     功能说明:
         把输入框设置为只读状态，让用户可以看内容但不能手动修改内容。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         输入框对象.configure(state="readonly")

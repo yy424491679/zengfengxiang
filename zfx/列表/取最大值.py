@@ -2,8 +2,7 @@ from typing import Any, List, Tuple
 
 
 def 取最大值(序列: List[Any]) -> Tuple[float, bool]:
-    """
-    获取序列中的最大值。
+    """获取序列中的最大值。
 
     功能说明:
         - 序列必须非空。
@@ -11,12 +10,11 @@ def 取最大值(序列: List[Any]) -> Tuple[float, bool]:
         - 函数不会修改原序列。
         - 成功返回 (最大值, True)，失败返回 (-1, False)。
 
-    参数
-        序列 (list): 包含数字的序列。
+    Args:
+        序列 (List[Any]): 包含数字的序列。
 
-    返回值
-        tuple:
-            - 最大值 (float): 若失败则为 -1。
+    Returns:
+        Tuple[float, bool]: 最大值 (float): 若失败则为 -1。
             - 是否成功 (bool): 成功为 True；失败为 False。
     """
     try:

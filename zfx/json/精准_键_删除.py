@@ -14,25 +14,28 @@ def 精准_键_删除(
     递归向下: bool = True,
     删除所有出现: bool = True,
 ) -> Union[Dict[str, Any], List[Any]]:
-    """功能说明:
+    """在指定父路径下删除指定键（默认递归向下，删除所有出现的该键）。
+
+    功能说明:
         在指定父路径下删除指定键（默认递归向下，删除所有出现的该键）。
 
-    设计要点
-    - **父路径只限定“起点”**：从该路径命中的节点向下遍历。
-    - 支持模糊路径：`*`、`[数字]`、`[*]`，例如：`data.名单[*]`、`core2.products[*]`、`*.address[0]`。
-    - 默认会在起点之下的所有层级中**递归删除** `目标键`，可通过参数调整行为。
+    Args:
+        数据对象 (Union[Dict[str, Any], List[Any], str, bytes, bytearray]): dict/list/JSON 字符串/bytes。若为字符串/bytes，将先 `json.loads`。
+        父路径 (str): 起点路径(如 "data.第一层"、"*.address[0].details"、"core2.products[*]")。
+        目标键 (str): 要删除的键名(只对 dict 有效)。
+        递归向下 (bool): True 表示从起点开始向下所有层级递归删除；False 仅在“起点本身”尝试删除一次。
+        删除所有出现 (bool): True 表示删除遇到的**所有**同名键；False 表示每个起点仅删**第一次出现**后停止。
 
-    参数
-        数据对象: dict/list/JSON 字符串/bytes。若为字符串/bytes，将先 `json.loads`。
-        父路径: 起点路径（如 "data.第一层"、"*.address[0].details"、"core2.products[*]"）。
-        目标键: 要删除的键名（只对 dict 有效）。
-        递归向下: True 表示从起点开始向下所有层级递归删除；False 仅在“起点本身”尝试删除一次。
-        删除所有出现: True 表示删除遇到的**所有**同名键；False 表示每个起点仅删**第一次出现**后停止。
+    Returns:
+        Union[Dict[str, Any], List[Any]]: 删除后的数据对象；解析/处理失败时返回空 dict `{}`。
 
-    返回值
-        dict | list: 删除后的数据对象；解析/处理失败时返回空 dict `{}`。
+    Notes:
+        设计要点：
+        - **父路径只限定“起点”**：从该路径命中的节点向下遍历。
+        - 支持模糊路径：`*`、`[数字]`、`[*]`，例如：`data.名单[*]`、`core2.products[*]`、`*.address[0]`。
+        - 默认会在起点之下的所有层级中**递归删除** `目标键`，可通过参数调整行为。
 
-    示例:
+    Examples:
         数据 = {
             "data": {
                 "列表": [

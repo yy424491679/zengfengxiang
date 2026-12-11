@@ -11,13 +11,13 @@ def 设置系统DNS(适配器名: str, 主DNS: str, 备DNS: str = None) -> bool:
         - 它适合在网络排障、批量配置新电脑、自动化切换公共 DNS 时使用。
         - 这个函数会真正修改系统网络设置，通常需要管理员权限；执行失败时返回 ``False``。
 
-    参数
-        适配器名: 网络适配器或网络服务名称。
-        主DNS: 主 DNS 服务器地址。
-        备DNS: 备 DNS 服务器地址，可以不填。
+    Args:
+        适配器名 (str): 网络适配器或网络服务名称。
+        主DNS (str): 主 DNS 服务器地址。
+        备DNS (str): 备 DNS 服务器地址，可以不填。
 
-    返回值
-        修改成功时返回 ``True``；失败时返回 ``False``。
+    Returns:
+        bool: 修改成功时返回 ``True``；失败时返回 ``False``。
     """
     try:
         系统名称 = platform.system().lower()

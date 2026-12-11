@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取文字(标签对象: Any) -> Optional[str]:
-    """
+    """获取标签当前显示的文字。
+
     功能说明:
         获取标签当前显示的文字，适合读取标题、提示内容、状态文字。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        成功时返回标签文字，失败返回 None。
+    Returns:
+        str | None: 成功时返回标签文字，失败返回 None。
     """
     try:
         return str(标签对象.cget("text"))

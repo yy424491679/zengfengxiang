@@ -2,11 +2,17 @@ import requests
 
 
 def 取GitHub_API信息() -> dict | None:
-    """
+    """获取 GitHub 公共 API 根端点信息。
+
     功能说明:
         获取 GitHub 公共 API 根端点信息。
 
-    使用说明：
+    Returns:
+        dict | None:
+            - 成功时返回 GitHub API 根端点的 JSON 信息。
+            - 请求失败或异常时返回 None。
+
+    Notes:
         访问 GitHub 官方公共接口:
             https://api.github.com
         该接口为 GitHub REST API 的根端点，无需认证即可访问。
@@ -20,11 +26,6 @@ def 取GitHub_API信息() -> dict | None:
             - emojis_url / events_url: 其他公共资源。
         可用于检测 GitHub 网络连通性、API 状态或版本信息。
         若请求失败或返回异常，函数返回 None。
-
-    返回值
-        dict | None:
-            - 成功时返回 GitHub API 根端点的 JSON 信息。
-            - 请求失败或异常时返回 None。
     """
     url = "https://api.github.com"
     try:

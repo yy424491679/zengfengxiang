@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取背景颜色(输入框对象: Any) -> Optional[str]:
-    """
+    """获取输入框当前背景颜色。
+
     功能说明:
         获取输入框当前背景颜色，适合检查输入框是否被标记为必填、错误或只读。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        成功时返回颜色字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回颜色字符串，失败返回 None。
     """
     try:
         return str(输入框对象.cget("background"))

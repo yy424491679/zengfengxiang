@@ -2,17 +2,18 @@ import imaplib
 
 
 def 连接服务器(服务器地址, 加密方式=True, 端口=None):
-    """
+    """连接到IMAP服务器（支持加密和非加密连接）。
+
     功能说明:
         连接到IMAP服务器（支持加密和非加密连接）。
 
-    参数:
-        - 服务器地址 (str): IMAP服务器地址。
-        - 加密方式 (bool): 是否使用加密连接（默认为True，表示使用SSL加密）。
-        - 端口 (int, 可选): 自定义端口，若为None，则自动选择加密或非加密的标准端口。
+    Args:
+        服务器地址 (str): IMAP服务器地址。
+        加密方式 (bool): 是否使用加密连接（默认为True，表示使用SSL加密）。
+        端口 (int, 可选): 自定义端口，若为None，则自动选择加密或非加密的标准端口。
 
-    返回:
-        - IMAP4_SSL 或 IMAP4 或 None: 成功返回连接对象，失败返回None。
+    Returns:
+        imaplib.IMAP4_SSL | imaplib.IMAP4 | None: 连接成功返回所选模式的对象，失败时返回 None。
     """
     try:
         if 加密方式:

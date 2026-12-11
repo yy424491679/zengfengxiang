@@ -4,10 +4,22 @@ import os
 
 
 def 复制Windows访问权限(来源, 目标):
-    """功能说明:
+    """把已有文件的访问控制规则复制到暂存文件。
+
+    功能说明:
         把现有 Windows 文件的 DACL 和继承保护状态应用到暂存文件，再写入数据。
         调用方需要能读取来源的权限设置并修改目标的权限。发生错误会抛出 OSError。
         其他系统由原子写入函数按各自的文件模式处理，此处直接返回。
+
+    Args:
+        来源 (str | os.PathLike[str]): 已有权限模板的源文件路径。
+        目标 (str | os.PathLike[str]): 接收结果的目标路径。
+
+    Returns:
+        None: Windows 上完成权限设置后返回；其他系统直接返回。
+
+    Raises:
+        OSError: 系统拒绝读取或设置访问权限。
     """
     if os.name != "nt":
         return

@@ -12,15 +12,15 @@ def 重命名键(
         - 它主要返回 True 或 False，适合直接写在 if 判断里控制后续流程。
         - 当输入不符合要求时，函数会直接返回 False，方便你快速判断这次操作有没有成功。
 
-    参数
-        数据 (dict): 需要处理的字典对象。
-        旧键: 需要被重命名的键。
-        新键: 新的键名。
+    Args:
+        数据 (Dict[str, Any]): 需要处理的字典对象。
+        旧键 (Any): 需要被重命名的键。
+        新键 (Any): 新的键名。
 
-    返回值
-        bool:
-        True  - 重命名成功；
-        False - 重命名失败。"""
+    Returns:
+        bool: True  - 重命名成功；
+            False - 重命名失败。
+    """
     try:
         if not isinstance(数据, dict):
             return False

@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取文字颜色(输入框对象: Any) -> Optional[str]:
-    """
+    """获取输入框当前文字颜色。
+
     功能说明:
         获取输入框当前文字颜色，适合检查输入框文字是否被设置为错误色或提示色。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        成功时返回颜色字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回颜色字符串，失败返回 None。
     """
     try:
         return str(输入框对象.cget("foreground"))

@@ -2,14 +2,16 @@ import os
 
 
 def 取最后修改时间(文件完整路径):
-    """功能说明:
-        返回文件最后修改时间戳。
+    """返回文件最后修改时间戳。
 
-    参数
-        文件完整路径: 文件完整路径。
+    功能说明:
+        返回自 Unix 纪元起的秒数，可交给时间格式化函数转换成日期。
 
-    返回值
-        成功时返回 ``float`` 时间戳；失败时返回 ``None``。
+    Args:
+        文件完整路径 (str | os.PathLike[str]): 文件完整路径。
+
+    Returns:
+        float | None: 成功时返回 ``float`` 时间戳；失败时返回 ``None``。
     """
     try:
         return os.path.getmtime(文件完整路径)

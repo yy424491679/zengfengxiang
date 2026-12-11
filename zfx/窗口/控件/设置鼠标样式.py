@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置鼠标样式(控件对象: Any, 样式: str = "hand2") -> bool:
-    """
+    """设置鼠标移动到控件上时显示的样式。
+
     功能说明:
         设置鼠标移动到控件上时显示的样式，适合让按钮、标签等控件看起来更像可点击元素。
 
-    参数:
-        控件对象:
-            要设置鼠标样式的控件对象。
-        样式:
-            鼠标样式名称，例如 "hand2"、"arrow"、"xterm"、"watch"。
+    Args:
+        控件对象 (tk.Misc): 要设置鼠标样式的控件对象。
+        样式 (str): 鼠标样式名称，例如 "hand2"、"arrow"、"xterm"、"watch"。 默认值为 'hand2'。
 
-    返回:
-        设置成功返回 True，控件不支持或设置失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，控件不支持或设置失败返回 False。
     """
     try:
         控件对象.configure(cursor=str(样式))

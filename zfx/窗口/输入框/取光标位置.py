@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取光标位置(输入框对象: Any) -> Optional[int]:
-    """
+    """获取输入框当前光标位置。
+
     功能说明:
         获取输入框当前光标位置，位置从 0 开始。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        成功时返回光标位置整数，失败返回 None。
+    Returns:
+        int | None: 成功时返回光标位置整数，失败返回 None。
     """
     try:
         return int(输入框对象.index("insert"))

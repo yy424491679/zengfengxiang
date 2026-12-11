@@ -14,9 +14,19 @@ from ._提交 import _提交
 
 @contextmanager
 def _保管原件(源):
-    """功能说明:
+    """在移动过程中暂时保管源文件。
+
+    功能说明:
         将待移动的原件临时放在同一磁盘的私有目录中；失败时尽量还原到开始时的位置。
 
+    Args:
+        源 (str | os.PathLike[str]): 待暂存或移动的源文件路径。
+
+    Returns:
+        ContextManager[str]: 在 with 块中给出原件的临时路径。退出时若原件仍在且原路径空闲，会尝试还原。
+
+    Notes:
+        还原失败时会保留临时目录，供人工恢复。
     """
     保管目录 = tempfile.mkdtemp(prefix="zfx-移动待恢复-", dir=os.path.dirname(os.path.abspath(源)))
     原件 = os.path.join(保管目录, "原件")

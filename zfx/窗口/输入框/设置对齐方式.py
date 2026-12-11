@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置对齐方式(输入框对象: Any, 对齐方式: str = "left") -> bool:
-    """
+    """设置输入框内容对齐方式。
+
     功能说明:
         设置输入框内容对齐方式，适合让数字、金额、验证码等内容居中或靠右显示。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
-        对齐方式:
-            可写 "left"、"center"、"right"，也可以写 "左"、"居中"、"右"。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
+        对齐方式 (str): 可写 "left"、"center"、"right"，也可以写 "左"、"居中"、"右"。 默认值为 'left'。
 
-    返回:
-        设置成功返回 True，对齐方式无效或设置失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，对齐方式无效或设置失败返回 False。
     """
     try:
         映射 = {"左": "left", "居中": "center", "右": "right", "left": "left", "center": "center", "right": "right"}

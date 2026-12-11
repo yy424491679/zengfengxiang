@@ -2,27 +2,25 @@ from typing import Any, List, Callable, Tuple
 
 
 def 排序_key(序列: List[Any], key函数: Callable[[Any], Any]) -> Tuple[List[Any], bool]:
-    """
-    根据 key 函数对序列排序（不修改原序列）。
+    """根据 key 函数对序列排序（不修改原序列）。
 
     功能说明:
         - 按照 key 函数返回的值进行排序。
         - 返回排序后的新列表，原序列保持不变。
         - 序列可以是数字、字符串、字典等任意类型。
 
-    参数
-        序列 (list): 需要排序的列表。
-        key函数 (callable): 提供排序依据的函数，例如：
+    Args:
+        序列 (List[Any]): 需要排序的列表。
+        key函数 (Callable[[Any], Any]): 提供排序依据的函数，例如：
             - key=lambda x: x["price"]       （按字典的 price 排）
             - key=lambda x: len(x)           （按长度排）
             - key=lambda x: x.lower()        （按小写字母排序）
 
-    返回值
-        tuple:
-            - list: 排好序的列表；失败则为空列表。
+    Returns:
+        Tuple[List[Any], bool]: list: 排好序的列表；失败则为空列表。
             - bool: 成功返回 True，失败返回 False。
 
-    示例:
+    Examples:
         1) 序列中是字典，按价格排序：
             原序列 = [{"p": 30}, {"p": 10}, {"p": 20}]
             排序_key(原序列, key函数=lambda x: x["p"])

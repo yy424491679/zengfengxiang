@@ -10,11 +10,11 @@ def 取本周结束时间(时间字符串: str | None = None) -> str | None:
         - 如果不传参数，函数就按今天所在周来计算。
         - 输入内容不合法时，函数返回 ``None``。
 
-    参数
-        时间字符串: ``YYYY-MM-DD`` 或 ``YYYY-MM-DD HH:MM:SS`` 格式的日期时间字符串。
+    Args:
+        时间字符串 (str | None): ``YYYY-MM-DD`` 或 ``YYYY-MM-DD HH:MM:SS`` 格式的日期时间字符串。
 
-    返回值
-        成功时返回本周周日的时间字符串；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回本周周日的时间字符串；失败时返回 ``None``。
     """
     try:
         if 时间字符串 is None:

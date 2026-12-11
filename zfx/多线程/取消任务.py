@@ -4,13 +4,16 @@ from concurrent.futures import Future
 
 
 def 取消任务(任务: Future) -> bool:
-    """功能说明:
+    """尝试撤回一个尚未开始的线程池或进程池任务。
+
+    功能说明:
         尝试撤回一个尚未开始的线程池或进程池任务。
 
-    参数：
-        任务：要取消的原生 Future。
-    返回值：
-        取消成功或先前已取消时返回 True。已经开始执行或已经执行完毕则返回 False。
+    Args:
+        任务 (Future): 要取消的原生 Future。
+
+    Returns:
+        bool: 取消成功或先前已取消时返回 True。已经开始执行或已经执行完毕则返回 False。
         成功取消后，读取该任务的结果会抛出 CancelledError。
     """
     return 任务.cancel()

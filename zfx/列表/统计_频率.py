@@ -2,8 +2,7 @@ from typing import Any, List, Dict
 
 
 def 统计_频率(序列: List[Any]) -> Dict[Any, int]:
-    """
-    统计序列中每个元素的出现次数（频率统计）。
+    """统计序列中每个元素的出现次数（频率统计）。
 
     功能说明:
         - 遍历整个序列，对每个元素进行计数。
@@ -12,11 +11,11 @@ def 统计_频率(序列: List[Any]) -> Dict[Any, int]:
         - 若存在不可哈希类型（如 list、dict），会跳过计数。
         - 出现异常时返回空字典。
 
-    参数
-        序列 (list): 要统计的序列。
+    Args:
+        序列 (List[Any]): 要统计的序列。
 
-    返回值
-        dict: 键为元素、值为出现次数的统计结果。
+    Returns:
+        Dict[Any, int]: 键为元素、值为出现次数的统计结果。
     """
     try:
         结果: Dict[Any, int] = {}

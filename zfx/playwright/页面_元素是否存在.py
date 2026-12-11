@@ -1,21 +1,20 @@
 def 页面_元素是否存在(页面, 选择器: str, 等待毫秒: int = 0):
-    """
+    """判断页面中是否存在指定元素。
+
     功能说明:
-        判断页面中是否存在指定元素。
         可用于按钮、输入框、弹窗等元素是否出现的判断。
 
-    参数：
-        - 页面：Playwright 页面对象（sync）。
-        - 选择器：字符串，CSS 选择器。例如 "#login"、".btn-submit"。
-        - 等待毫秒：整数，可选。
+    Args:
+        页面 (playwright.sync_api.Page): Playwright 页面对象（sync）。
+        选择器 (str): 字符串，CSS 选择器。例如 "#login"、".btn-submit"。
+        等待毫秒 (int): 整数，可选。
             - 默认 0 → 立即判断是否存在。
             - >0    → 最多等待指定毫秒，看元素是否出现。
 
-    返回值：
-        - True  ：元素存在
-        - False ：元素不存在或异常
+    Returns:
+        bool: True 表示元素存在；False 表示元素不存在或异常。
 
-    使用示例：
+    Examples:
         if 页面_元素是否存在(页面, "button#login"):
             print("登录按钮存在")
 

@@ -4,16 +4,16 @@ from typing import Any, Optional, Tuple
 
 
 def 取大小(控件对象: Any) -> Optional[Tuple[int, int]]:
-    """
+    """获取控件当前实际显示大小。
+
     功能说明:
         获取控件当前实际显示大小，返回结果是 (宽度, 高度)，单位是像素。
 
-    参数:
-        控件对象:
-            要读取大小的控件对象，例如按钮、标签、输入框等。
+    Args:
+        控件对象 (tk.Misc): 要读取大小的控件对象，例如按钮、标签、输入框等。
 
-    返回:
-        成功时返回 (宽度, 高度)，失败返回 None。
+    Returns:
+        tuple[int, int] | None: 成功时返回 (宽度, 高度)，失败返回 None。
     """
     try:
         控件对象.update_idletasks()

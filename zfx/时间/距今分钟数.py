@@ -10,11 +10,11 @@ def 距今分钟数(时间字符串: str) -> float | None:
         - 适合做预约倒计时、超时提醒和剩余时间判断。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间字符串: 目标时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
+    Args:
+        时间字符串 (str): 目标时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
 
-    返回值
-        成功时返回分钟差；失败时返回 ``None``。
+    Returns:
+        float | None: 成功时返回分钟差；失败时返回 ``None``。
     """
     try:
         给定时间 = datetime.strptime(时间字符串.strip(), "%Y-%m-%d %H:%M:%S")

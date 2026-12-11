@@ -4,16 +4,16 @@ from typing import Any, Optional, Tuple
 
 
 def 取位置(控件对象: Any) -> Optional[Tuple[int, int]]:
-    """
+    """获取控件在父容器里的位置。
+
     功能说明:
         获取控件在父容器里的位置，返回结果是 (X坐标, Y坐标)。
 
-    参数:
-        控件对象:
-            要读取位置的控件对象，例如按钮、标签、输入框等。
+    Args:
+        控件对象 (tk.Misc): 要读取位置的控件对象，例如按钮、标签、输入框等。
 
-    返回:
-        成功时返回 (X坐标, Y坐标)，失败返回 None。
+    Returns:
+        tuple[int, int] | None: 成功时返回 (X坐标, Y坐标)，失败返回 None。
     """
     try:
         控件对象.update_idletasks()

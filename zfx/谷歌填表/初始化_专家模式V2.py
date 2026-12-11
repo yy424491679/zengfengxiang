@@ -22,40 +22,42 @@ def 初始化_专家模式V2(
     驱动器工厂=None,
     失败时抛出异常=False,
 ):
-    """
+    """启动 Chrome 并取得驱动对象。
+
     功能说明:
-        启动 Chrome 并取得驱动对象。可以指定浏览器路径、启动参数，以及启动前后要执行的操作。
-    前五个参数兼容基础专家模式。高级参数必须使用关键字传递。
+        可以指定浏览器路径、启动参数，以及启动前后要执行的操作。
+        前五个参数兼容基础专家模式。高级参数必须使用关键字传递。
 
-    配置顺序:
-        1. 使用传入的 ``浏览器选项``，未传时创建新的 ``Options``。
-        2. 依次叠加浏览器路径、启动参数、实验选项、能力设置和扩展。
-        3. 调用 ``配置选项``，允许使用者最终检查或修改 Options。
-        4. 使用 ``服务对象``，或根据驱动器路径与服务设置创建 Service。
-        5. 创建驱动器并调用 ``启动后执行``。
-
-    参数
-        浏览器路径: Chrome 可执行文件路径；为 ``None`` 时使用系统默认 Chrome。
-        驱动器路径: ChromeDriver 路径；为 ``None`` 时允许 Selenium Manager 自动处理。
-        启动参数: 单个启动参数、字符串列表、字符串元组或 ``None``。
-        实验选项: 传递给 ``Options.add_experimental_option`` 的字典。
-        能力设置: 传递给 ``Options.set_capability`` 的字典。
-        浏览器选项: 使用者预先创建的 Chrome ``Options`` 对象。
-        服务对象: 使用者预先创建的 Chrome ``Service`` 对象。
-        服务设置: 创建 Service 时使用的关键字参数字典。
-        扩展路径: 单个扩展路径，或扩展路径列表、元组。
-        保持连接: 传递给 WebDriver 的 ``keep_alive``。
-        配置选项: 创建驱动器前调用的函数，接收 Options；可以原地修改，
+    Args:
+        浏览器路径 (str | None): Chrome 可执行文件路径；为 None 时使用系统默认 Chrome。
+        驱动器路径 (str | None): ChromeDriver 路径；为 None 时允许 Selenium Manager 自动处理。
+        启动参数 (str | list[str] | tuple[str, ...] | None): 单个启动参数、字符串列表、字符串元组或 None。
+        实验选项 (dict | None): 传递给 Options.add_experimental_option 的字典。
+        能力设置 (dict | None): 传递给 Options.set_capability 的字典。
+        浏览器选项 (Options | None): 使用者预先创建的 Chrome Options 对象。
+        服务对象 (Service | None): 使用者预先创建的 Chrome Service 对象。
+        服务设置 (dict | None): 创建 Service 时使用的关键字参数字典。
+        扩展路径 (str | list[str] | tuple[str, ...] | None): 单个扩展路径，或扩展路径列表、元组。
+        保持连接 (bool): 传递给 WebDriver 的 keep_alive。
+        配置选项 (Callable | None): 创建驱动器前调用的函数，接收 Options；可以原地修改，
             也可以返回一个新的 Options 对象。
-        启动后执行: 驱动器创建后调用的函数，接收驱动器对象。
-        驱动器工厂: 自定义驱动器创建函数；默认使用 Chrome WebDriver。
+        启动后执行 (Callable | None): 驱动器创建后调用的函数，接收驱动器对象。
+        驱动器工厂 (Callable | None): 自定义驱动器创建函数；默认使用 Chrome WebDriver。
             调用时会收到 ``service``、``options`` 和 ``keep_alive`` 三个关键字参数。
-        失败时抛出异常: 为 ``True`` 时保留原始异常；否则打印原因并返回 ``False``。
+        失败时抛出异常 (bool): 为 True 时保留原始异常；否则打印原因并返回 False。
 
-    返回值
-        初始化成功时返回驱动器对象，失败时根据设置抛出异常或返回 ``False``。
+    Returns:
+        WebDriver | Literal[False]: 成功返回可继续操作页面的 Chrome 驱动；初始化失败时返回 False；启用出错时抛出的选项后由调用方处理异常。
 
-    示例
+    Notes:
+        配置顺序:
+            1. 使用传入的 ``浏览器选项``，未传时创建新的 ``Options``。
+            2. 依次叠加浏览器路径、启动参数、实验选项、能力设置和扩展。
+            3. 调用 ``配置选项``，允许使用者最终检查或修改 Options。
+            4. 使用 ``服务对象``，或根据驱动器路径与服务设置创建 Service。
+            5. 创建驱动器并调用 ``启动后执行``。
+
+    Examples:
         def 最终配置(选项):
             选项.page_load_strategy = "eager"
             选项.enable_bidi = True
@@ -71,7 +73,7 @@ def 初始化_专家模式V2(
             实验选项={"excludeSwitches": ["enable-automation"]},
             能力设置={"goog:loggingPrefs": {"performance": "ALL"}},
             服务设置={"log_output": "chromedriver.log"},
-            扩展路径=[r"D:\插件.crx"],
+            扩展路径=[r"D:\\插件.crx"],
             配置选项=最终配置,
             启动后执行=启动后配置,
         )

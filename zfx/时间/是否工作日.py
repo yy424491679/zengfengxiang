@@ -10,11 +10,11 @@ def 是否工作日(时间字符串: str | None = None) -> bool:
         - 这里只按星期判断，不额外区分法定节假日。
         - 输入格式不正确时，函数返回 ``False``。
 
-    参数
-        时间字符串: 要判断的时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``；不传时默认判断当前时间。
+    Args:
+        时间字符串 (str | None): 要判断的时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``；不传时默认判断当前时间。
 
-    返回值
-        是工作日返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 是工作日返回 ``True``，否则返回 ``False``。
     """
     try:
         if 时间字符串 is None:

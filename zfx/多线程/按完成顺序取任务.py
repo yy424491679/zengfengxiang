@@ -20,15 +20,18 @@ _统一回调 = None
 
 def 按完成顺序取任务(任务集合: Iterable[Future[_结果]],
              超时秒数: float | None = None) -> Generator[Future[_结果], None, None]:
-    """功能说明:
-        返回一个迭代器，哪个任务先发出完成通知就先交出哪个 Future。可用于逐项更新进度。
+    """返回一个迭代器，哪个任务先发出完成通知就先交出哪个 Future。
 
-    参数：
-        任务集合：同一个 Future 重复传入只交出一次。已完成、失败或已取消的任务都可领取。
-        超时秒数：从调用本函数时起计算整组等待预算，默认 None 表示一直等。
+    功能说明:
+        可用于逐项更新进度。
+
+    Args:
+        任务集合 (Iterable[Future[_结果]]): 同一个 Future 重复传入只交出一次。已完成、失败或已取消的任务都可领取。
+        超时秒数 (float | None): 从调用本函数时起计算整组等待预算，默认 None 表示一直等。
             传 0 可立即取走已经就绪的任务。遇到仍需等待的任务时抛出 TimeoutError。
-    返回值：
-        每次迭代返回原生 Future。读取其 result() 才会得到业务结果、原始异常或 CancelledError。
+
+    Returns:
+        Generator[Future[_结果], None, None]: 每次迭代返回原生 Future。读取其 result() 才会得到业务结果、原始异常或 CancelledError。
         调用前已经完成的任务可以立即领取，顺序不代表它们在过去的实际完成顺序。
         中途结束迭代不会取消尚未结束的任务。
     """

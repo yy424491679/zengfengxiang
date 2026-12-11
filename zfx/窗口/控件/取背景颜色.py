@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取背景颜色(控件对象: Any) -> Optional[str]:
-    """
+    """获取控件当前背景颜色。
+
     功能说明:
         获取控件当前背景颜色，适合检查按钮、标签、输入框等控件的背景颜色。
 
-    参数:
-        控件对象:
-            要读取背景颜色的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取背景颜色的控件对象。
 
-    返回:
-        成功时返回颜色字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回颜色字符串，失败返回 None。
     """
     try:
         return str(控件对象.cget("background"))

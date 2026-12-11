@@ -10,11 +10,11 @@ def 取一周第几天(时间字符串: str | None = None) -> int | None:
         - 支持传入完整时间，也可以不传参数直接判断今天。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间字符串: 时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``；不传时默认当前时间。
+    Args:
+        时间字符串 (str | None): 时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``；不传时默认当前时间。
 
-    返回值
-        成功时返回一周中的序号；失败时返回 ``None``。
+    Returns:
+        int | None: 成功时返回一周中的序号；失败时返回 ``None``。
     """
     try:
         if 时间字符串 is None:

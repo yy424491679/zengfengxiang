@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取宽度(控件对象: Any) -> Optional[int]:
-    """
+    """获取控件当前实际显示宽度。
+
     功能说明:
         获取控件当前实际显示宽度，单位是像素。
 
-    参数:
-        控件对象:
-            要读取宽度的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取宽度的控件对象。
 
-    返回:
-        成功时返回宽度整数，失败返回 None。
+    Returns:
+        int | None: 成功时返回宽度整数，失败返回 None。
     """
     try:
         控件对象.update_idletasks()

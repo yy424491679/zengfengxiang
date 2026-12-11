@@ -8,13 +8,13 @@ def 是否为空(数据: Dict[str, Any]) -> bool:
         - 它主要返回 True 或 False，适合直接写在 if 判断里控制后续流程。
         - 当输入不符合要求时，函数会直接返回 False，方便你快速判断这次操作有没有成功。
 
-    参数
-        数据 (dict): 需要判断是否为空的字典对象。
+    Args:
+        数据 (Dict[str, Any]): 需要判断是否为空的字典对象。
 
-    返回值
-        bool:
-        True  - 字典为空或数据非法；
-        False - 字典非空。"""
+    Returns:
+        bool: True  - 字典为空或数据非法；
+            False - 字典非空。
+    """
     try:
         if not isinstance(数据, dict):
             return True

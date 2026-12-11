@@ -2,20 +2,21 @@ from bs4 import BeautifulSoup
 
 
 def 通用查找(html文本, 标签名, 属性类型, 属性值):
-    """
+    """从给定的HTML文本中，根据标签名和单个属性中包含的多个属性值查找元素，并返回包含这些元素的列表。
+
     功能说明:
         从给定的HTML文本中，根据标签名和单个属性中包含的多个属性值查找元素，并返回包含这些元素的列表。
 
-    参数:
+    Args:
         html文本 (str): HTML 文本
         标签名 (str): 要查找的标签名（例如，a、p、div、span、img、ul、ol、li、table、tr、td、th、form、input、button、label、header、等等更多）
         属性类型 (str): 要查找的属性类型（例如，class、id、name 等）
         属性值 (str): 要查找的属性值，可以包含多个值，用空格隔开
 
-    返回:
-        list: 包含符合条件的元素的列表
+    Returns:
+        list[bs4.element.Tag]: 包含符合查询条件的标签的节点列表，可从节点读取属性和文字；没有命中或处理失败时返回空列表。
 
-    示例：
+    Examples:
         查找结果 = 通用查找_单属性多值匹配(响应文本, "div", "class", "MPoNoS d3kAJw")
         print(查找结果)
     """

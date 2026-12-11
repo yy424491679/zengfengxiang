@@ -5,20 +5,24 @@ from time import monotonic
 
 
 def 等待多个线程结束(线程集合: Iterable[Thread], 超时秒数: float | None = None) -> bool:
-    """功能说明:
+    """等待一组已经启动的线程，用同一个超时预算判断是否全部结束。
+
+    功能说明:
         等待一组已经启动的线程，用同一个超时预算判断是否全部结束。
 
-    参数：
-        线程集合：有限的线程列表、元组或其他可迭代对象。传入空集合也可以。
-        超时秒数：默认 None，等到全部结束。0 仅检查状态。等待第二个及后续线程时，
+    Args:
+        线程集合 (Iterable[Thread]): 有限的线程列表、元组或其他可迭代对象。传入空集合也可以。
+        超时秒数 (float | None): 默认 None，等到全部结束。0 仅检查状态。等待第二个及后续线程时，
             只能使用整组剩余的时间。若输入由生成器提供，生成器本身应能及时返回线程。
-    返回值：
-        全部结束时返回 True（包括空集合）；超时后仍有线程运行则返回 False。
+
+    Returns:
+        bool: 全部结束时返回 True（包括空集合）；超时后仍有线程运行则返回 False。
         等待不会取消任务。线程执行中抛出的异常由线程报告。
-    异常：
-        集合不能迭代、成员不是线程或秒数类型不合法时抛出 TypeError。
-        秒数为负数、非有限数或超过平台上限时抛出 ValueError。
-        集合包含当前线程或尚未启动的线程时抛出 RuntimeError。
+
+    Raises:
+        TypeError: 集合不能迭代、成员不是线程或秒数类型不合法时抛出 TypeError。
+        ValueError: 秒数为负数、非有限数或超过平台上限时抛出 ValueError。
+        RuntimeError: 集合包含当前线程或尚未启动的线程时抛出 RuntimeError。
     """
     if 超时秒数 is not None:
         if isinstance(超时秒数, bool) or not isinstance(超时秒数, (int, float)):

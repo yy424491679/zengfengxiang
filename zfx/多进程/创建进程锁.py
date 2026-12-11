@@ -2,15 +2,17 @@ import multiprocessing
 
 
 def 创建进程锁(可重入=False, *, 启动方式=None):
-    """功能说明:
-        创建一把进程之间共用的锁，用于保护共享数据的更新。推荐用 with 自动释放锁。
+    """创建一把进程之间共用的锁，用于保护共享数据的更新。
 
-    参数：
-        可重入：默认 False，一次只能取得一次锁。True 使用 RLock，持有锁的线程可以重复取得它。
-        启动方式：可指定 "spawn"。把锁传给子进程时，使用同一启动方式。
+    功能说明:
+        推荐用 with 自动释放锁。
 
-    返回值：
-        返回 multiprocessing 的 Lock 或 RLock。错误的类型或启动方式会抛出异常。
+    Args:
+        可重入 (bool): 默认 False，一次只能取得一次锁。True 使用 RLock，持有锁的线程可以重复取得它。
+        启动方式 (str | None): 可指定 "spawn"。把锁传给子进程时，使用同一启动方式。
+
+    Returns:
+        multiprocessing.synchronize.Lock | multiprocessing.synchronize.RLock: 返回 multiprocessing 的 Lock 或 RLock。错误的类型或启动方式会抛出异常。
     """
     if not isinstance(可重入, bool):
         raise TypeError("可重入必须是布尔值")

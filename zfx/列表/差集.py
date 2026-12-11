@@ -2,21 +2,19 @@ from typing import Any, List, Tuple
 
 
 def 差集(序列1: List[Any], 序列2: List[Any]) -> Tuple[List[Any], bool]:
-    """
-    获取两个序列的差集（序列1 - 序列2，顺序稳定）。
+    """获取两个序列的差集（序列1 - 序列2，顺序稳定）。
 
     功能说明:
         - 返回仅存在于序列1，且不在序列2中的元素。
         - 顺序保持与序列1一致。
         - 不修改原序列。
 
-    参数
-        序列1 (list): 基础序列。
-        序列2 (list): 需要排除的序列。
+    Args:
+        序列1 (List[Any]): 基础序列。
+        序列2 (List[Any]): 需要排除的序列。
 
-    返回值
-        tuple:
-            - list: 差集后的新序列。失败则为空列表。
+    Returns:
+        Tuple[List[Any], bool]: list: 差集后的新序列。失败则为空列表。
             - bool: 成功返回 True，失败返回 False。
     """
     try:

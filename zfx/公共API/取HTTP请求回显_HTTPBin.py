@@ -2,11 +2,17 @@ import requests
 
 
 def 取HTTP请求回显_HTTPBin() -> dict | None:
-    """
+    """获取 HTTP 请求回显信息（通过 httpbin.org 服务）。
+
     功能说明:
         获取 HTTP 请求回显信息（通过 httpbin.org 服务）。
 
-    使用说明：
+    Returns:
+        dict | None:
+            - 成功时返回回显的 JSON 数据字典。
+            - 请求失败或异常时返回 None。
+
+    Notes:
         访问 SmartBear 托管的公共接口:
             https://httpbin.org/get
         返回结果为 JSON 格式，内容为请求的回显信息。
@@ -17,11 +23,6 @@ def 取HTTP请求回显_HTTPBin() -> dict | None:
             - origin: 请求来源 IP。
             - url: 实际访问的 URL。
         若请求失败或发生异常，函数返回 None。
-
-    返回值
-        dict | None:
-            - 成功时返回回显的 JSON 数据字典。
-            - 请求失败或异常时返回 None。
     """
     url = "https://httpbin.org/get"
     try:

@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 禁用(按钮对象: Any) -> bool:
-    """
+    """禁用按钮。
+
     功能说明:
         禁用按钮，让用户暂时不能点击它，适合防止任务运行中重复点击。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        禁用成功返回 True，失败返回 False。
+    Returns:
+        bool: 禁用成功返回 True，失败返回 False。
     """
     try:
         按钮对象.configure(state="disabled")

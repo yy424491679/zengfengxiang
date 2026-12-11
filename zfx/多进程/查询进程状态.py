@@ -1,14 +1,14 @@
 def 查询进程状态(进程对象):
-    """功能说明:
+    """把一个进程的名称、PID、运行情况、退出代码和守护标记整理成字典。
+
+    功能说明:
         把一个进程的名称、PID、运行情况、退出代码和守护标记整理成字典。
 
-    参数：
-        进程对象：由启动进程或 multiprocessing.Process 创建的对象，通常在创建它的进程中查询。
+    Args:
+        进程对象 (multiprocessing.Process): 由启动进程或 multiprocessing.Process 创建的对象，通常在创建它的进程中查询。
 
-    返回值：
-        字典包含 名称、PID、是否运行、退出代码、守护进程。尚未启动时 PID 与退出代码为
-        None，运行中退出代码为 None，正常退出后为 0。状态是查询时的快照。
-        传入已关闭的进程对象会抛出 ValueError。
+    Returns:
+        dict[str, str | int | bool | None]: 字典包含 名称、PID、是否运行、退出代码、守护进程。尚未启动时 PID 与退出代码为None，运行中退出代码为 None，正常退出后为 0。状态是查询时的快照。传入已关闭的进程对象会抛出 ValueError。
     """
     运行中 = 进程对象.is_alive()
     退出代码 = 进程对象.exitcode

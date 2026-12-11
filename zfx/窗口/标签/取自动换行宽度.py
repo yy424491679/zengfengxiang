@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取自动换行宽度(标签对象: Any) -> Optional[int]:
-    """
+    """获取标签当前自动换行宽度。
+
     功能说明:
         获取标签当前自动换行宽度，单位是像素。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        成功时返回自动换行宽度整数，失败返回 None。
+    Returns:
+        int | None: 成功时返回自动换行宽度整数，失败返回 None。
     """
     try:
         return int(标签对象.cget("wraplength"))

@@ -3,49 +3,48 @@ def 彩色打印(
         级别: str = "info",
         启用颜色: bool = True,
 ) -> None:
-    """
+    """按不同级别以彩色打印文本（扩展多种颜色）。
+
     功能说明:
-        按不同级别以彩色打印文本（扩展多种颜色）。
+        支持级别（不区分大小写）：
+            info        → 青色
+            success     → 绿色
+            warning     → 黄色
+            error       → 红色
+            debug       → 紫色
+            plain       → 无色
 
-    支持级别（不区分大小写）：
-        info        → 青色
-        success     → 绿色
-        warning     → 黄色
-        error       → 红色
-        debug       → 紫色
-        plain       → 无色
+            blue        → 蓝色
+            cyan        → 青色（同 info）
+            magenta     → 洋红
+            gray        → 灰色
+            white       → 白色
+            bold        → 加粗无色文本
+            underline   → 下划线
 
-        blue        → 蓝色
-        cyan        → 青色（同 info）
-        magenta     → 洋红
-        gray        → 灰色
-        white       → 白色
-        bold        → 加粗无色文本
-        underline   → 下划线
+            bright_red      → 亮红色
+            bright_green    → 亮绿色
+            bright_yellow   → 亮黄色
+            bright_blue     → 亮蓝色
+            bright_magenta  → 亮紫色
+            bright_cyan     → 亮青色
+            bright_white    → 亮白色
 
-        bright_red      → 亮红色
-        bright_green    → 亮绿色
-        bright_yellow   → 亮黄色
-        bright_blue     → 亮蓝色
-        bright_magenta  → 亮紫色
-        bright_cyan     → 亮青色
-        bright_white    → 亮白色
+            bg_red          → 红色背景
+            bg_green        → 绿色背景
+            bg_yellow       → 黄色背景
+            bg_blue         → 蓝色背景
+            bg_magenta      → 紫色背景
+            bg_cyan         → 青色背景
+            bg_white        → 白色背景
 
-        bg_red          → 红色背景
-        bg_green        → 绿色背景
-        bg_yellow       → 黄色背景
-        bg_blue         → 蓝色背景
-        bg_magenta      → 紫色背景
-        bg_cyan         → 青色背景
-        bg_white        → 白色背景
-
-    参数
+    Args:
         文本 (str): 要打印的内容。
         级别 (str): 颜色名称。
         启用颜色 (bool): 是否启用彩色打印，默认 True。
 
-    返回值
-        None
+    Returns:
+        None: 将文本写到终端，完成后返回 None。
     """
     try:
         # foreground & background ANSI codes

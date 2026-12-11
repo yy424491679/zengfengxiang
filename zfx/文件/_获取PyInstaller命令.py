@@ -5,9 +5,13 @@ from pathlib import Path
 
 
 def _获取PyInstaller命令() -> list[str]:
-    """功能说明:
+    """确定本机如何启动 PyInstaller。
+
+    功能说明:
         找出运行打包工具的命令，优先使用系统路径或当前环境中的可执行文件。
 
+    Returns:
+        list[str]: 可作为 subprocess 参数开头的命令列表；找不到可执行文件时使用当前解释器的 -m PyInstaller。
     """
     pyinstaller路径 = shutil.which("pyinstaller")
     if pyinstaller路径:

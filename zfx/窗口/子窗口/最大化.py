@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 最大化(子窗口对象: Any) -> bool:
-    """
+    """将子窗口最大化。
+
     功能说明:
         将子窗口最大化，适合让详情窗口、编辑窗口临时占用更大屏幕空间。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        最大化成功返回 True，失败返回 False。
+    Returns:
+        bool: 最大化成功返回 True，失败返回 False。
     """
     try:
         子窗口对象.state("zoomed")

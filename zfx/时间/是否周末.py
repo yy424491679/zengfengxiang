@@ -10,11 +10,11 @@ def 是否周末(时间字符串: str | None = None) -> bool:
         - 周末指星期六和星期日。
         - 输入格式不正确时，函数返回 ``False``。
 
-    参数
-        时间字符串: 要判断的时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``；不传时默认判断当前时间。
+    Args:
+        时间字符串 (str | None): 要判断的时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``；不传时默认判断当前时间。
 
-    返回值
-        是周末返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 是周末返回 ``True``，否则返回 ``False``。
     """
     try:
         if 时间字符串 is None:

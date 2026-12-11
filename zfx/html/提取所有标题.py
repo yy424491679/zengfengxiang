@@ -2,15 +2,16 @@ from bs4 import BeautifulSoup
 
 
 def 提取所有标题(html文本):
-    """
+    """从给定的HTML文本中提取所有标题标签，并返回包含标题文本的列表。
+
     功能说明:
         从给定的HTML文本中提取所有标题标签，并返回包含标题文本的列表。
 
-    参数:
+    Args:
         html文本 (str): HTML 文本
 
-    返回:
-        list: 包含所有标题文本的列表
+    Returns:
+        list[str]: 从 h1 到 h6 依次收集的标题文本；没有匹配或解析失败时返回空列表。
     """
     try:
         soup = BeautifulSoup(html文本, 'html.parser')

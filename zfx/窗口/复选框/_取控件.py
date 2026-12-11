@@ -3,8 +3,16 @@ from typing import Any
 
 
 def _取控件(复选框对象: Any) -> Any:
-    """功能说明:
+    """从复选框的创建结果中取出控件本身。
+
+    功能说明:
         从复选框的创建结果中取出控件本身，供后续读取文字或设置状态。
+
+    Args:
+        复选框对象 (tk.Checkbutton | tuple | list): 复选框本身，或以控件为首项的创建结果。
+
+    Returns:
+        Any: 组合输入取第一项。其他输入原样返回。
     """
     if isinstance(复选框对象, (tuple, list)) and len(复选框对象) >= 1:
         return 复选框对象[0]

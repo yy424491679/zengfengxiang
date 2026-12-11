@@ -10,11 +10,11 @@ def 是否本周(时间字符串: str) -> bool:
         - 本周范围按照周一开始、周日结束来判断。
         - 输入格式不正确时，函数返回 ``False``。
 
-    参数
-        时间字符串: 要判断的时间字符串。
+    Args:
+        时间字符串 (str): 要判断的时间字符串。
 
-    返回值
-        属于本周返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 属于本周返回 ``True``，否则返回 ``False``。
     """
     try:
         输入日期 = datetime.strptime(时间字符串.strip(), "%Y-%m-%d %H:%M:%S").date()

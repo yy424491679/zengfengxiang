@@ -4,17 +4,16 @@ from typing import Any, Optional
 
 
 def 取选中数量(列表框对象: Any) -> Optional[int]:
-    """
+    """获取列表框当前选中了多少个项目。
+
     功能说明:
         获取列表框当前选中了多少个项目，适合多选列表框统计选择数量。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        成功时返回选中数量。
-        获取失败返回 None。
+    Returns:
+        int | None: 成功时返回选中数量。获取失败返回 None。
     """
     try:
         return len(列表框对象.curselection())

@@ -3,17 +3,16 @@ from pathlib import Path
 
 
 def 取目录最后修改时间(目录路径: str) -> str | None:
-    """
-    获取指定目录的最后修改时间。
+    """获取指定目录的最后修改时间。
 
     功能说明:
         - 返回结果格式固定为 "YYYY-MM-DD HH:MM:SS"。
         - 当路径不存在、不是目录或读取失败时，返回 None。
 
-    参数：
+    Args:
         目录路径 (str): 要读取的目录路径。
 
-    返回值：
+    Returns:
         str | None: 成功返回目录最后修改时间；失败返回 None。
     """
     try:

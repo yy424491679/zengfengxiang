@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取标题(子窗口对象: Any) -> Optional[str]:
-    """
+    """获取子窗口标题栏当前显示的文字。
+
     功能说明:
         获取子窗口标题栏当前显示的文字，适合读取设置窗口、详情窗口、弹出窗口的标题。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        成功时返回标题字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回标题字符串，失败返回 None。
     """
     try:
         return str(子窗口对象.title())

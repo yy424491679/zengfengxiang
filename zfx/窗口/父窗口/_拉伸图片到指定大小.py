@@ -4,8 +4,18 @@ import tkinter as tk
 
 
 def _拉伸图片到指定大小(原图: tk.PhotoImage, 目标宽度: int, 目标高度: int) -> tk.PhotoImage:
-    """功能说明:
+    """根据原图和目标宽高计算放大、缩小比例。
+
+    功能说明:
         根据原图和目标宽高计算放大、缩小比例，返回适合显示的 Tk 图片。
+
+    Args:
+        原图 (tk.PhotoImage): 需要显示或缩放的原始 Tk 图片。
+        目标宽度 (int): 调整后图片的目标宽度，单位为像素。
+        目标高度 (int): 调整后图片的目标高度，单位为像素。
+
+    Returns:
+        tk.PhotoImage: 用于显示的缩放图片。目标尺寸与原尺寸相同时复用原图。
     """
     原宽度 = max(int(原图.width()), 1)
     原高度 = max(int(原图.height()), 1)

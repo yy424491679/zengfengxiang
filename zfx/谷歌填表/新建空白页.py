@@ -1,15 +1,15 @@
 def 新建空白页(驱动器对象, 切换到新标签页=False):
-    """
+    """新建一个空白标签页，并根据用户选择决定是否切换到该标签页。
+
     功能说明:
         新建一个空白标签页，并根据用户选择决定是否切换到该标签页。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
-        - 切换到新标签页: 布尔值，默认为 False。为 True 时切换到新建的标签页。
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
+        切换到新标签页 (bool): 布尔值，默认为 False。为 True 时切换到新建的标签页。
 
-    返回值：
-        - 成功返回 True。
-        - 失败返回 False。
+    Returns:
+        bool: 成功返回 True；失败返回 False。
     """
     try:
         # 使用 JavaScript 打开一个新的空白标签页

@@ -23,6 +23,18 @@ class 公开接口标准测试(unittest.TestCase):
                 self.assertEqual(len(函数列表), 1)
                 函数 = 函数列表[0]
                 self.assertRegex(ast.get_docstring(函数) or "", r"功能说明:\s*\S")
+                文档 = ast.get_docstring(函数) or ""
+                self.assertRegex(文档, r"(?m)^(Returns|Yields):\n    \S")
+                参数 = 函数.args
+                形参 = [项.arg for 项 in (*参数.posonlyargs, *参数.args)]
+                if 参数.vararg:
+                    形参.append(参数.vararg.arg)
+                形参.extend(项.arg for 项 in 参数.kwonlyargs)
+                if 参数.kwarg:
+                    形参.append(参数.kwarg.arg)
+                参数段 = re.search(r"(?m)^Args:\n((?:(?:    .*|)\n)+)", 文档 + "\n")
+                条目 = re.findall(r"(?m)^    \**(\w+) \(.+?\): \S", 参数段[1]) if 参数段 else []
+                self.assertEqual(条目, 形参, "Args 中每个参数都需要类型和中文解释，并与签名顺序一致")
                 self.assertNotRegex(源码, r"新手提示\s*[:：]")
                 入口 = 语法树.body[-1]
                 self.assertIsInstance(入口, ast.If)

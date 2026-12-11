@@ -5,17 +5,24 @@ import requests
 
 
 def 创建会话(请求头: Mapping | None = None, *, cookies: CookieJar | None = None) -> requests.Session:
-    """功能说明:
+    """创建一个可重复使用的 HTTP 会话，在连续访问同一服务时共享连接、默认请求头和 cookie。
+
+    功能说明:
         创建一个可重复使用的 HTTP 会话，在连续访问同一服务时共享连接、默认请求头和 cookie。
 
-    参数：
+    Args:
+        请求头 (Mapping | None): 此会话后续请求默认携带的 HTTP 请求头。
+        cookies (CookieJar | None): 给新会话准备的 Cookie 容器，可省略。
+
+    Returns:
+        requests.Session: 返回 requests.Session。使用 with 创建会话() as 会话，结束时自动释放连接。
+        将会话传给 GET、POST 或 发送请求 的 会话 参数。每个线程单独创建自己的会话；
+        会话维护的 cookie 和默认请求头会随请求变化。
+
+    Notes:
         请求头为可选字典，如 {"Accept": "application/json"}。cookies 可传带域名的
         RequestsCookieJar，手动添加时用 jar.set(名称, 值, domain="example.org", path="/")。
         该域 cookie 可用于 example.org 及它的子域。互不相关的网站各自创建会话。
-    返回值：
-        返回 requests.Session。使用 with 创建会话() as 会话，结束时自动释放连接。
-        将会话传给 GET、POST 或 发送请求 的 会话 参数。每个线程单独创建自己的会话；
-        会话维护的 cookie 和默认请求头会随请求变化。
     """
     if 请求头 is not None and not isinstance(请求头, Mapping):
         raise TypeError("请求头应为映射，例如字典")

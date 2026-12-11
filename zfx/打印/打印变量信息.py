@@ -6,8 +6,7 @@ def 打印变量信息(
         启用颜色: bool = True,
         颜色_名称: str = "cyan",
 ) -> None:
-    """
-    打印变量的名称、类型与值，用于调试时快速查看变量的状态。
+    """打印变量的名称、类型与值，用于调试时快速查看变量的状态。
 
     功能说明:
         - 输出变量名称、变量类型、变量内容；
@@ -15,27 +14,32 @@ def 打印变量信息(
         - 支持彩色输出（内部独立实现 ANSI 颜色码，不依赖其他函数）；
         - 整个过程不抛出异常，适合作为底层调试工具。
 
-    支持颜色：
-        基础前景色：
-            red, green, yellow, blue, magenta, cyan, white, gray
-        亮色系：
-            bright_red, bright_green, bright_yellow, bright_blue,
-            bright_magenta, bright_cyan, bright_white
-        背景色：
-            bg_red, bg_green, bg_yellow, bg_blue, bg_magenta, bg_cyan, bg_white
-        文本样式：
-            bold, underline
-        plain（无颜色）
-
-    参数
+    Args:
         变量名称 (str): 变量的名称，作为打印时的提示。
-        变量值: 任意类型的变量。
+        变量值 (object): 任意类型的变量。
         最大展示长度 (int): 内容过长时的截断长度。默认 500。
         启用颜色 (bool): 是否打印彩色文本。默认 True。
         颜色_名称 (str): 对 “变量名称” 这一行使用的颜色，默认 cyan。
 
-    返回值
-        None
+    Returns:
+        None: 在终端显示变量及其类型，完成后返回 None。
+
+    Notes:
+        支持颜色：
+
+        基础前景色：
+                red, green, yellow, blue, magenta, cyan, white, gray
+
+        亮色系：
+                bright_red, bright_green, bright_yellow, bright_blue,
+                bright_magenta, bright_cyan, bright_white
+
+        背景色：
+                bg_red, bg_green, bg_yellow, bg_blue, bg_magenta, bg_cyan, bg_white
+
+        文本样式：
+                bold, underline
+            plain（无颜色）
     """
     try:
         # --- 内部颜色映射 ---

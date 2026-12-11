@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 启用(控件对象: Any) -> bool:
-    """
+    """启用控件。
+
     功能说明:
         启用控件，让按钮、输入框、列表框等控件恢复可操作状态。
 
-    参数:
-        控件对象:
-            要启用的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要启用的控件对象。
 
-    返回:
-        启用成功返回 True，控件不支持或启用失败返回 False。
+    Returns:
+        bool: 启用成功返回 True，控件不支持或启用失败返回 False。
     """
     try:
         控件对象.configure(state="normal")

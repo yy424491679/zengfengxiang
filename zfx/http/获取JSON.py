@@ -11,14 +11,21 @@ from .._HTTP传输 import 执行请求
 
 
 def 获取JSON(网址: str, **选项) -> Any:
-    """功能说明:
+    """使用 GET 读取网址，解析响应中的 JSON，返回字典、列表、数字或其他对应的 Python 值。
+
+    功能说明:
         使用 GET 读取网址，解析响应中的 JSON，返回字典、列表、数字或其他对应的 Python 值。
 
-    参数：
-        网址为 HTTP 地址。查询参数通过 params 提供；其余选项同 发送请求。
-    返回值与异常：
-        JSON 的 null 返回 None。空响应和格式错误的 JSON 抛出 requests.exceptions.JSONDecodeError。
+    Args:
+        网址 (str): 要请求的资源地址，包含 http:// 或 https://。
+        **选项 (Any): 传给请求入口的关键字选项，例如 params、headers、会话或超时设置。
+
+    Returns:
+        dict | list | str | int | float | bool | None: JSON 的 null 返回 None。空响应和格式错误的 JSON 抛出 requests.exceptions.JSONDecodeError。
         连接失败、请求超时和 HTTP 状态错误向上抛出。函数读取完整响应并关闭它。
+
+    Notes:
+        网址为 HTTP 地址。查询参数通过 params 提供；其余选项同 发送请求。
     """
     with 执行请求("GET", 网址, **选项) as 响应:
         return 响应.json()

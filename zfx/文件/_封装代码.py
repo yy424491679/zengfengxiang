@@ -35,9 +35,28 @@ def _封装代码(
     覆盖输出: bool = True,
     显示命令: bool = True,
 ) -> str | None:
-    """功能说明:
+    """按照选定的打包方式生成桌面程序。
+
+    功能说明:
         调用 PyInstaller，把指定脚本和资源打包成单文件程序或可分发的程序目录。
 
+    Args:
+        脚本路径 (str): 要打包的 ``.py`` 脚本完整路径。
+        单文件 (bool): 选择打包成一个可执行文件还是包含依赖的目录。
+        输出目录 (str | None): 输出根目录，默认为当前用户桌面。
+        程序名称 (str | None): 程序名称，不传时使用脚本文件名。
+        图标路径 (str | None): 程序图标路径。
+        控制台模式 (str): ``"自动"``、``"隐藏"``、``"显示"`` 三选一。
+        附加文件 (dict[str, str] | Iterable[tuple[str, str]] | None): 源路径与打包内目标目录的映射。
+        隐藏导入 (str | Iterable[str] | None): PyInstaller 没有自动识别的模块名。
+        排除模块 (str | Iterable[str] | None): 不需要打包的模块名。
+        额外参数 (str | Iterable[str] | None): 其它 PyInstaller 原生参数。
+        清理缓存 (bool): 是否添加 ``--clean``。
+        覆盖输出 (bool): 是否允许替换已存在的输出目录。
+        显示命令 (bool): 是否打印最终的 PyInstaller 命令。
+
+    Returns:
+        str | None: 成功返回可执行文件路径，校验失败或打包失败时返回 None。
     """
     try:
         脚本 = Path(脚本路径).expanduser().resolve()

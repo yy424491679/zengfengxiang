@@ -2,15 +2,16 @@ import base64
 
 
 def BASE64解码(编码数据):
-    """功能说明:
+    """把 Base64 文本还原成 UTF-8 字符串。
+
+    功能说明:
         把 Base64 文本还原成 UTF-8 字符串。填充不完整或结果无法按 UTF-8 解码时返回 False。
 
+    Args:
+        编码数据 (str): 待解码的 BASE64 编码数据。
 
-    参数：
-    编码数据: 待解码的 BASE64 编码数据。
-
-    返回值：
-    成功时返回 UTF-8 文本；无法解码时返回 False。
+    Returns:
+        str | Literal[False]: 成功时返回 UTF-8 文本；无法解码时返回 False。
     """
     try:
         # 将 BASE64 编码数据转换为字节串

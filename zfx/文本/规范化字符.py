@@ -2,10 +2,23 @@ from unicodedata import normalize
 
 
 def 规范化字符(文本: str, 形式: str = "NFC") -> str:
-    """功能说明:
-        按 Unicode 规范化规则处理字符串。默认 NFC 会尽可能将组合字符合为预组合形式，例如把 e 加组合重音写成 é。
+    """按 Unicode 规范化规则处理字符串。
+
+    功能说明:
+        默认 NFC 会尽可能将组合字符合为预组合形式，例如把 e 加组合重音写成 é。
         可传 NFC、NFD、NFKC 或 NFKD，大小写均可。后两种还会转换兼容字符，例如将圈号 ① 变成 1。
         返回新文本；不进行大小写转换、去空格或翻译。
+
+    Args:
+        文本 (str): 需要处理的原始字符串。
+        形式 (str): Unicode 的规范化形式，可选 NFC、NFD、NFKC、NFKD。
+
+    Returns:
+        str: 按选定 Unicode 形式规范化后的文本。
+
+    Raises:
+        TypeError: 文本必须是字符串；形式必须是字符串。
+        ValueError: 形式应为 NFC、NFD、NFKC 或 NFKD。
     """
     if not isinstance(文本, str):
         raise TypeError("文本必须是字符串")

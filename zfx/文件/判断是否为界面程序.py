@@ -12,14 +12,15 @@ def 判断是否为界面程序(脚本路径: str) -> bool:
         - 如果源码里导入了常见 GUI 框架，就返回 True。
         - 判断失败时返回 False，不影响正常打包。
 
-    常见识别框架:
-        - tkinter、PyQt5、PyQt6、PySide2、PySide6、wx、kivy、customtkinter、PySimpleGUI、dearpygui、flet、ttkbootstrap。
+    Args:
+        脚本路径 (str): 要检测的 Python 脚本路径。
 
-    参数
-        脚本路径: 要检测的 Python 脚本路径。
+    Returns:
+        bool: 像 GUI 程序时返回 ``True``；否则返回 ``False``。
 
-    返回值
-        像 GUI 程序时返回 ``True``；否则返回 ``False``。
+    Notes:
+        常见识别框架：
+            - tkinter、PyQt5、PyQt6、PySide2、PySide6、wx、kivy、customtkinter、PySimpleGUI、dearpygui、flet、ttkbootstrap。
     """
     界面模块集合 = {
         "tkinter",

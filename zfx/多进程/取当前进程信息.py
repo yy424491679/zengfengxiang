@@ -3,12 +3,13 @@ import os
 
 
 def 取当前进程信息():
-    """功能说明:
+    """获取正在运行此函数的进程身份，便于区分主进程和工作进程的日志。
+
+    功能说明:
         获取正在运行此函数的进程身份，便于区分主进程和工作进程的日志。
 
-    返回值：
-        返回含 PID、父PID、名称、守护进程 的字典。PID 与父PID 为系统进程号，
-        名称和守护进程取自 multiprocessing.current_process()。该函数不查询其他进程。
+    Returns:
+        dict[str, int | str | bool]: 返回含 PID、父PID、名称、守护进程 的字典。PID 与父PID 为系统进程号，名称和守护进程取自 multiprocessing.current_process()。该函数不查询其他进程。
     """
     当前 = multiprocessing.current_process()
     return {"PID": os.getpid(), "父PID": os.getppid(), "名称": 当前.name, "守护进程": 当前.daemon}

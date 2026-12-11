@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否模态(子窗口对象: Any) -> Optional[bool]:
-    """
+    """判断子窗口当前是否占用了输入焦点。
+
     功能说明:
         判断子窗口当前是否占用了输入焦点，适合检查它是不是正在作为模态窗口使用。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        当前子窗口是模态焦点窗口返回 True，不是返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 当前子窗口是模态焦点窗口返回 True，不是返回 False。判断失败返回 None。
     """
     try:
         return 子窗口对象.grab_current() == 子窗口对象

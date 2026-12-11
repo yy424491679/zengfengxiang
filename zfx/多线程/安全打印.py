@@ -6,20 +6,19 @@ _打印锁 = threading.Lock()
 
 
 def 安全打印(*args: Any, **kwargs: Any) -> None:
-    """
-    在线程环境中安全打印，避免多线程输出交叉。
+    """在线程环境中安全打印，避免多线程输出交叉。
 
     功能说明:
         同一进程内，所有调用本函数的线程共用一把锁，每次调用可以完整输出一条记录。
         直接调用内置 print 或其他库的输出使用各自的同步方式。
         适合调试、进度日志等需要可读性的场景。
 
-    参数：
-        *args: 传递给内置 print 的位置参数。
-        **kwargs: 传递给内置 print 的关键字参数（如 end、sep、flush）。
+    Args:
+        *args (Any): 传递给内置 print 的位置参数。
+        **kwargs (Any): 传递给内置 print 的关键字参数（如 end、sep、flush）。
 
-    返回值：
-        None
+    Returns:
+        None: 完成后没有返回值。
     """
     with _打印锁:
         print(*args, **kwargs)

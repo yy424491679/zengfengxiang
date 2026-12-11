@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 清空图片(按钮对象: Any) -> bool:
-    """
+    """清除按钮上的图片。
+
     功能说明:
         清除按钮上的图片，只保留按钮文字，适合恢复普通文字按钮。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        清除成功返回 True，失败返回 False。
+    Returns:
+        bool: 清除成功返回 True，失败返回 False。
     """
     try:
         按钮对象.configure(image="", compound="none")

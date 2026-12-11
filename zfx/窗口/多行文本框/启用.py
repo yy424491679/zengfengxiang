@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 启用(多行文本框对象: Any) -> bool:
-    """
+    """启用多行文本框。
+
     功能说明:
         启用多行文本框，让用户可以正常输入、修改和删除内容。
 
-    参数:
-        多行文本框对象:
-            由 多行文本框.添加() 创建出来的多行文本框对象。
+    Args:
+        多行文本框对象 (tk.Text): 由 多行文本框.添加() 创建出来的多行文本框对象。
 
-    返回:
-        启用成功返回 True，失败返回 False。
+    Returns:
+        bool: 启用成功返回 True，失败返回 False。
     """
     try:
         多行文本框对象.configure(state="normal")

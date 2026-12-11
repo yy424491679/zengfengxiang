@@ -2,8 +2,7 @@ from typing import Any, List
 
 
 def 验证_全为数字(序列: List[Any]) -> bool:
-    """
-    验证序列中的所有元素是否都是数字。
+    """验证序列中的所有元素是否都是数字。
 
     功能说明:
         - 判断序列中每个元素是否属于数字类型（int、float）。
@@ -12,10 +11,10 @@ def 验证_全为数字(序列: List[Any]) -> bool:
         - bool 类型不视为数字（避免 True/False 被当成 1/0）。
         - 遇到异常也返回 False。
 
-    参数
-        序列 (list): 需要验证的序列。
+    Args:
+        序列 (List[Any]): 需要验证的序列。
 
-    返回值
+    Returns:
         bool: 若全部为数字返回 True，否则返回 False。
     """
     try:

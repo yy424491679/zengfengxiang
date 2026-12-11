@@ -2,8 +2,16 @@ from __future__ import annotations
 
 
 def _整理按键名称(按键名称: str) -> str:
-    """功能说明:
+    """将按键名称整理成 Tk 能识别的事件文本。
+
+    功能说明:
         将按键名称整理成 Tk 能识别的事件文本，例如把 a 转成按下 a 的事件。
+
+    Args:
+        按键名称 (str): 按键名称或已有的 Tk 事件串，例如 a、Return、<Escape>。
+
+    Returns:
+        str: 可传给 Tk 的按键事件字符串。
     """
     文本 = str(按键名称).strip()
     if 文本.startswith("<") and 文本.endswith(">"):

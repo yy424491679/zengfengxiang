@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取自动换行方式(多行文本框对象: Any) -> Optional[str]:
-    """
+    """获取多行文本框当前自动换行方式。
+
     功能说明:
         获取多行文本框当前自动换行方式，适合判断长文本是自动折行还是横向显示。
 
-    参数:
-        多行文本框对象:
-            由 多行文本框.添加() 创建出来的多行文本框对象。
+    Args:
+        多行文本框对象 (tk.Text): 由 多行文本框.添加() 创建出来的多行文本框对象。
 
-    返回:
-        成功时返回 "char"、"word"、"none" 等字符串；失败返回 None。
+    Returns:
+        str | None: 成功时返回 "char"、"word"、"none" 等字符串。失败返回 None。
     """
     try:
         return str(多行文本框对象.cget("wrap"))

@@ -4,18 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否只读(下拉框对象: Any) -> Optional[bool]:
-    """
+    """判断下拉框当前是否是只读状态。
+
     功能说明:
         判断下拉框当前是否是只读状态，适合检查用户是否只能从已有选项中选择。
 
-    参数:
-        下拉框对象:
-            由 下拉框.添加() 创建出来的下拉框对象。
+    Args:
+        下拉框对象 (ttk.Combobox): 由 下拉框.添加() 创建出来的下拉框对象。
 
-    返回:
-        是只读状态返回 True。
-        不是只读状态返回 False。
-        判断失败返回 None。
+    Returns:
+        bool | None: 是只读状态返回 True。不是只读状态返回 False。判断失败返回 None。
     """
     try:
         return str(下拉框对象.cget("state")) == "readonly"

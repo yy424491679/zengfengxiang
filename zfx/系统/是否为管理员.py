@@ -9,8 +9,8 @@ def 是否为管理员():
         - 它适合在执行改 DNS、清空回收站、安装服务等需要高权限的操作前先做判断。
         - 如果检测失败，函数会返回 ``False``，这样整体流程更安全。
 
-    返回值
-        是管理员时返回 ``True``；否则返回 ``False``。
+    Returns:
+        bool: 是管理员时返回 ``True``；否则返回 ``False``。
     """
     try:
         return ctypes.windll.shell32.IsUserAnAdmin() != 0

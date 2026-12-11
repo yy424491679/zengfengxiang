@@ -4,17 +4,16 @@ from typing import Any, Optional
 
 
 def 取选项数量(下拉框对象: Any) -> Optional[int]:
-    """
+    """获取下拉框里面一共有多少个可选项。
+
     功能说明:
         获取下拉框里面一共有多少个可选项，适合判断下拉框是否已经加载数据。
 
-    参数:
-        下拉框对象:
-            由 下拉框.添加() 创建出来的下拉框对象。
+    Args:
+        下拉框对象 (ttk.Combobox): 由 下拉框.添加() 创建出来的下拉框对象。
 
-    返回:
-        获取成功返回选项数量。
-        获取失败返回 None。
+    Returns:
+        int | None: 获取成功返回选项数量。获取失败返回 None。
     """
     try:
         return len(下拉框对象["values"])

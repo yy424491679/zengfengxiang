@@ -6,8 +6,7 @@ def 限制范围(
     最小值: SupportsFloat,
     最大值: SupportsFloat
 ) -> Optional[float]:
-    """
-    将数值限制在指定的最小值与最大值区间内（Clamp）。
+    """将数值限制在指定的最小值与最大值区间内（Clamp）。
 
     功能说明:
         - 若数值小于最小值，则返回最小值。
@@ -16,17 +15,16 @@ def 限制范围(
         - 所有输入都将尝试转换为 float，失败时返回 None。
         - 若最小值大于最大值，返回 None（参数无效）。
 
-    参数
+    Args:
         数值 (SupportsFloat): 需要被限制的数值。
         最小值 (SupportsFloat): 区间下界。
         最大值 (SupportsFloat): 区间上界。
 
-    返回值
-        float | None:
-            - 成功：返回限制后的数值。
+    Returns:
+        Optional[float]: 成功：返回限制后的数值。
             - 失败：返回 None。
 
-    使用说明
+    Notes:
         - Clamp 是图形学、数学、游戏开发、归一化处理中常见功能。
         - 典型用法包括限制百分比、限制属性范围、预防计算越界等。
     """

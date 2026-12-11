@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 清空图片(标签对象: Any) -> bool:
-    """
+    """清除标签上的图片。
+
     功能说明:
         清除标签上的图片，适合把图片标签恢复成普通文字标签。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        清除成功返回 True，失败返回 False。
+    Returns:
+        bool: 清除成功返回 True，失败返回 False。
     """
     try:
         标签对象.configure(image="", compound="none")

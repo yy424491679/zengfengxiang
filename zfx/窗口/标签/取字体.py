@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取字体(标签对象: Any) -> Optional[str]:
-    """
+    """获取标签当前字体设置。
+
     功能说明:
         获取标签当前字体设置，适合检查标题、说明文字的字体是否已经修改。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        成功时返回字体设置字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回字体设置字符串，失败返回 None。
     """
     try:
         return str(标签对象.cget("font"))

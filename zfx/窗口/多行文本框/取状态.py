@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取状态(多行文本框对象: Any) -> Optional[str]:
-    """
+    """获取多行文本框当前状态。
+
     功能说明:
         获取多行文本框当前状态，适合判断它是否允许用户编辑。
 
-    参数:
-        多行文本框对象:
-            由 多行文本框.添加() 创建出来的多行文本框对象。
+    Args:
+        多行文本框对象 (tk.Text): 由 多行文本框.添加() 创建出来的多行文本框对象。
 
-    返回:
-        成功时返回状态字符串，常见结果有 "normal"、"disabled"；失败返回 None。
+    Returns:
+        str | None: 成功时返回状态字符串，常见结果有 "normal"、"disabled"。失败返回 None。
     """
     try:
         return str(多行文本框对象.cget("state"))

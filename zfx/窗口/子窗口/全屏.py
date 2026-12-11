@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 全屏(子窗口对象: Any) -> bool:
-    """
+    """让子窗口进入全屏显示。
+
     功能说明:
         让子窗口进入全屏显示，适合预览、演示或沉浸式编辑场景。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         子窗口对象.attributes("-fullscreen", True)

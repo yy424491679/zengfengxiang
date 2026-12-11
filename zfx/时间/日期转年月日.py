@@ -10,11 +10,11 @@ def 日期转年月日(日期字符串: str) -> tuple[int, int, int] | None:
         - 适合继续做年份、月份、日期的单独处理。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        日期字符串: 日期字符串。
+    Args:
+        日期字符串 (str): 日期字符串。
 
-    返回值
-        成功时返回 ``(年, 月, 日)``；失败时返回 ``None``。
+    Returns:
+        tuple[int, int, int] | None: 成功时返回 ``(年, 月, 日)``；失败时返回 ``None``。
     """
     try:
         日期对象 = datetime.strptime(日期字符串.strip(), "%Y-%m-%d")

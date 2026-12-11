@@ -5,17 +5,16 @@ from typing import Any
 
 
 def 设置单选(列表框对象: Any) -> bool:
-    """
+    """把列表框设置成单选模式。
+
     功能说明:
         把列表框设置成单选模式，让用户一次只能选择一个项目。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        设置成功返回 True。
-        设置失败返回 False。
+    Returns:
+        bool: 设置成功返回 True。设置失败返回 False。
     """
     try:
         列表框对象.configure(selectmode=tk.BROWSE)

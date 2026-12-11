@@ -10,11 +10,11 @@ def 是否明天(时间字符串: str) -> bool:
         - 只比较年月日，不比较具体时分秒。
         - 输入格式不正确时，函数返回 ``False``。
 
-    参数
-        时间字符串: 要判断的时间字符串。
+    Args:
+        时间字符串 (str): 要判断的时间字符串。
 
-    返回值
-        是明天返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 是明天返回 ``True``，否则返回 ``False``。
     """
     try:
         输入日期 = datetime.strptime(时间字符串.strip(), "%Y-%m-%d %H:%M:%S").date()

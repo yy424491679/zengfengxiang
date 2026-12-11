@@ -11,9 +11,17 @@ else:
 
 
 def 编码_Unicode解码(编码列表):
-    """功能说明:
+    """将一组 Unicode 整数码位还原成连续的文字，编号越界返回 None。
+
+    功能说明:
         将一组 Unicode 整数码位还原成连续的文字，编号越界返回 None。
         保留旧函数名和关键字参数，详细参数与返回值可用 help() 查看。
+
+    Args:
+        编码列表 (list[int]): 要进行解码的 Unicode 码列表。
+
+    Returns:
+        str | None: 解码后的字符串 (str)。失败则返回None
     """
     return _实现(编码列表)
 

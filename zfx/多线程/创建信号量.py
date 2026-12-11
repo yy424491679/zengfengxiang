@@ -2,18 +2,23 @@ from threading import BoundedSemaphore, Semaphore
 
 
 def 创建信号量(初始数量: int = 1, *, 有界: bool = False) -> Semaphore:
-    """功能说明:
-        创建一组可同时使用的许可。例如初始数量为 2 时，两个线程可以同时使用资源，第三个需要等待许可归还。
+    """创建一组可同时使用的许可。
 
-    参数：
-        初始数量：非负整数，默认为 1。初始数量为 0 时，先由其他线程 release() 提供许可方可获取。
-        有界：默认 False，普通信号量允许增加许可。传入 True 后，总许可不能超过初始数量，
+    功能说明:
+        例如初始数量为 2 时，两个线程可以同时使用资源，第三个需要等待许可归还。
+
+    Args:
+        初始数量 (int): 非负整数，默认为 1。初始数量为 0 时，先由其他线程 release() 提供许可方可获取。
+        有界 (bool): 默认 False，普通信号量允许增加许可。传入 True 后，总许可不能超过初始数量，
             适合检查资源是否被重复归还。
-    返回值：
-        返回标准库 Semaphore 或 BoundedSemaphore。可用 with 自动获取并归还许可，
+
+    Returns:
+        Semaphore: 返回标准库 Semaphore 或 BoundedSemaphore。可用 with 自动获取并归还许可，
         或用 acquire(timeout=秒数) 为等待设置时限。
-    异常：
-        类型错误时抛出 TypeError；初始数量为负数时抛出 ValueError。
+
+    Raises:
+        TypeError: 类型错误时抛出 TypeError。
+        ValueError: 初始数量为负数时抛出 ValueError。
     """
     if isinstance(初始数量, bool) or not isinstance(初始数量, int):
         raise TypeError("初始数量应为整数")

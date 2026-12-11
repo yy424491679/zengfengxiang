@@ -2,13 +2,16 @@ from threading import Thread
 
 
 def 线程是否运行(线程对象: Thread) -> bool:
-    """功能说明:
+    """检查一个线程此刻是否还在运行，包括正在等待事件或锁的线程。
+
+    功能说明:
         检查一个线程此刻是否还在运行，包括正在等待事件或锁的线程。
 
-    参数：
-        线程对象：threading.Thread 对象，也可以是“启动线程”返回的对象。
-    返回值：
-        已经启动且尚未结束时返回 True。还未启动、已经结束或传入非线程对象时返回 False。
+    Args:
+        线程对象 (Thread): threading.Thread 对象，也可以是“启动线程”返回的对象。
+
+    Returns:
+        bool: 已经启动且尚未结束时返回 True。还未启动、已经结束或传入非线程对象时返回 False。
         状态随时可能变化；需要确认任务完成时应调用 join。
     """
     return isinstance(线程对象, Thread) and 线程对象.is_alive()

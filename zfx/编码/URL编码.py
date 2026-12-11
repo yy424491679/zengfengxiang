@@ -2,15 +2,16 @@ import urllib.parse
 
 
 def URL编码(字符串):
-    """功能说明:
+    """将中文、空格等转换成 URL 百分号编码，斜杠会保留。
+
+    功能说明:
         将中文、空格等转换成 URL 百分号编码，斜杠会保留。
 
+    Args:
+        字符串 (str): 要进行编码的字符串。
 
-    参数:
-        - 字符串 (str): 要进行编码的字符串。
-
-    返回:
-        - 编码后的字符串 (str)。发生异常则返回None
+    Returns:
+        str | None: 编码后的字符串 (str)。发生异常则返回None
     """
     try:
         编码后的字符串 = urllib.parse.quote(字符串)

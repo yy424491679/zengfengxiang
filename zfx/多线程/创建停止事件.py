@@ -2,16 +2,20 @@ from threading import Event
 
 
 def 创建停止事件(初始已设置: bool = False) -> Event:
-    """功能说明:
-        创建供线程共享的停止通知。调用 set() 发出通知，工作线程通过 is_set() 或 wait() 检查并自行退出。
+    """创建供线程共享的停止通知。
 
-    参数：
-        初始已设置：默认 False，表示尚未请求停止。设为 True 时，创建的事件立即处于已通知状态。
-    返回值：
-        返回 threading.Event。wait(秒数) 在指定时间内收到通知时返回 True，
+    功能说明:
+        调用 set() 发出通知，工作线程通过 is_set() 或 wait() 检查并自行退出。
+
+    Args:
+        初始已设置 (bool): 默认 False，表示尚未请求停止。设为 True 时，创建的事件立即处于已通知状态。
+
+    Returns:
+        Event: 返回 threading.Event。wait(秒数) 在指定时间内收到通知时返回 True，
         到时仍未收到则返回 False。clear() 可在上一批工作结束后重置事件。
-    异常：
-        初始已设置必须为布尔值，否则抛出 TypeError。
+
+    Raises:
+        TypeError: 初始已设置必须为布尔值，否则抛出 TypeError。
     """
     if not isinstance(初始已设置, bool):
         raise TypeError("初始已设置应为布尔值")

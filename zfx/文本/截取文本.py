@@ -3,10 +3,24 @@ from typing import SupportsIndex
 
 def 截取文本(文本: str, 开始: SupportsIndex | None = None, 结束: SupportsIndex | None = None,
          步长: SupportsIndex | None = None) -> str:
-    """功能说明:
-        按 Python 切片规则取出字符串的一段。索引从 0 起，包含开始位置，不包含结束位置。
+    """按 Python 切片规则取出字符串的一段。
+
+    功能说明:
+        索引从 0 起，包含开始位置，不包含结束位置。
         省略范围时按切片规则取到相应边界。负数从末尾计算，负步长可反向读取；越界会自动截到边界，步长不能为 0。
         位置按 Unicode 码点计算，普通汉字各占一个位置，组合表情可能包含多个位置。
+
+    Args:
+        文本 (str): 需要处理的原始字符串。
+        开始 (SupportsIndex | None): 切片的起始下标，包含这个位置；None 使用切片默认边界。
+        结束 (SupportsIndex | None): 切片的停止下标，不包含这个位置；None 使用切片默认边界。
+        步长 (SupportsIndex | None): 取字符的间隔；负数从右至左，不能为 0。
+
+    Returns:
+        str: 从原始字符串按指定切片取出的字符。
+
+    Raises:
+        TypeError: 文本必须是字符串。
     """
     if not isinstance(文本, str):
         raise TypeError("文本必须是字符串")

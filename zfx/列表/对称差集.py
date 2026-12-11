@@ -2,21 +2,19 @@ from typing import Any, List, Tuple
 
 
 def 对称差集(序列1: List[Any], 序列2: List[Any]) -> Tuple[List[Any], bool]:
-    """
-    获取两个序列的对称差集（顺序稳定）。
+    """获取两个序列的对称差集（顺序稳定）。
 
     功能说明:
         - 返回只出现在任意一个序列中、但不能同时出现于两个序列的元素。
         - 顺序保持：先序列1的顺序，再序列2的顺序。
         - 不修改原序列。
 
-    参数
-        序列1 (list): 第一个序列。
-        序列2 (list): 第二个序列。
+    Args:
+        序列1 (List[Any]): 第一个序列。
+        序列2 (List[Any]): 第二个序列。
 
-    返回值
-        tuple:
-            - list: 对称差集的新序列；失败则为空列表。
+    Returns:
+        Tuple[List[Any], bool]: list: 对称差集的新序列；失败则为空列表。
             - bool: 成功返回 True，失败返回 False。
     """
     try:

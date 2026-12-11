@@ -4,24 +4,20 @@ from typing import Any
 
 
 def 设置字体(输入框对象: Any, 字体名称: str = "Microsoft YaHei", 字号: int = 12, *, 是否加粗: bool = False, 是否斜体: bool = False) -> bool:
-    """
+    """设置输入框文字字体。
+
     功能说明:
         设置输入框文字字体，适合调整输入内容的字体名称、大小、加粗或斜体效果。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
-        字体名称:
-            字体名称，例如 "Microsoft YaHei"、"宋体"、"Arial"。
-        字号:
-            字体大小，必须大于 0。
-        是否加粗:
-            True 表示文字加粗。
-        是否斜体:
-            True 表示文字斜体。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
+        字体名称 (str): 字体名称，例如 "Microsoft YaHei"、"宋体"、"Arial"。 默认值为 'Microsoft YaHei'。
+        字号 (int): 字体大小，必须大于 0。 默认值为 12。
+        是否加粗 (bool): True 表示文字加粗。 默认值为 False。
+        是否斜体 (bool): True 表示文字斜体。 默认值为 False。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         字号 = int(字号)

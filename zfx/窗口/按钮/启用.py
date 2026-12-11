@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 启用(按钮对象: Any) -> bool:
-    """
+    """启用按钮。
+
     功能说明:
         启用按钮，让用户可以正常点击它。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        启用成功返回 True，失败返回 False。
+    Returns:
+        bool: 启用成功返回 True，失败返回 False。
     """
     try:
         按钮对象.configure(state="normal")

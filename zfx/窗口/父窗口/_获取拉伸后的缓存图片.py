@@ -8,8 +8,19 @@ else:
 
 
 def _获取拉伸后的缓存图片(窗口对象: Any, 原图: tk.PhotoImage, 目标宽度: int, 目标高度: int) -> tk.PhotoImage:
-    """功能说明:
+    """按目标宽高复用已缩放的图片。
+
+    功能说明:
         按目标宽高复用已缩放的图片，新尺寸会生成图片并写入窗口缓存。
+
+    Args:
+        窗口对象 (tk.Tk | tk.Toplevel): 持有背景标签、图片与布局状态的窗口。
+        原图 (tk.PhotoImage): 需要显示或缩放的原始 Tk 图片。
+        目标宽度 (int): 调整后图片的目标宽度，单位为像素。
+        目标高度 (int): 调整后图片的目标高度，单位为像素。
+
+    Returns:
+        tk.PhotoImage: 缓存中的显示图片，首次按此尺寸请求时创建。
     """
     缓存 = getattr(窗口对象, "_zfx_背景图片缓存", None)
     if not isinstance(缓存, dict):

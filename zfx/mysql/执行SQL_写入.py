@@ -10,26 +10,27 @@ def 执行SQL_写入(
     *,
     失败回滚: bool = True,
 ) -> bool:
-    """
+    """执行写入类 SQL（UPDATE/INSERT/DELETE/TRUNCATE 等）。
+
     功能说明:
         执行写入类 SQL（UPDATE/INSERT/DELETE/TRUNCATE 等）。
 
-    使用说明：
+    Args:
+        连接对象 (pymysql.connections.Connection): 已建立的 MySQL 连接对象。
+        SQL (str): 写入类 SQL 语句。
+        参数 (Optional[Sequence[Any]]): 参数化占位符对应的值。
+        失败回滚 (bool): 失败时是否 rollback。
+
+    Returns:
+        bool:
+            - True  : 执行成功并已提交。
+            - False : 执行失败（可已回滚）。
+
+    Notes:
         - 执行写入类 SQL；
         - 成功 commit 并返回 True；
         - 失败可选 rollback 并返回 False；
         - 不打印、不抛异常。
-
-    参数：
-        连接对象: 已建立的 MySQL 连接对象。
-        SQL (str): 写入类 SQL 语句。
-        参数 (Sequence[Any] | None): 参数化占位符对应的值。
-        失败回滚 (bool): 失败时是否 rollback。
-
-    返回值：
-        bool:
-            - True  : 执行成功并已提交。
-            - False : 执行失败（可已回滚）。
     """
     try:
         if not isinstance(SQL, str) or not SQL.strip():

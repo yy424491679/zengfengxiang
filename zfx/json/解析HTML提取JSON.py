@@ -9,21 +9,23 @@ def 解析HTML提取JSON(
         只搜_script: bool = True,
         返回原始片段: bool = False,
 ) -> List[Union[Any, Tuple[Any, str]]]:
-    """功能说明:
+    """从网页源码中依出现顺序解析 JSON 对象和数组。
+
+    功能说明:
         从网页源码中依出现顺序解析 JSON 对象和数组。
 
-    参数
-        文本：网页源码或含 JSON 的文本。
-        只搜_script：默认 True，优先读取 script 标签内容；没有非空脚本时扫描全文。
+    Args:
+        文本 (str): 网页源码或含 JSON 的文本。
+        只搜_script (bool): 默认 True，优先读取 script 标签内容；没有非空脚本时扫描全文。
             传入 False 时始终扫描全文。
-        返回原始片段：默认 False。传入 True 后，每项为 (解析结果, 原始文本)。
+        返回原始片段 (bool): 默认 False。传入 True 后，每项为 (解析结果, 原始文本)。
 
-    返回值
-        返回列表；无匹配项或输入无法处理时返回空列表。只尝试解析括号配对的
-        外层对象和数组。单引号键、尾逗号等无法经 json.loads 解析的候选会被跳过。
-        空的花括号也会匹配，因此 JavaScript 的空语句块和 JSON 空对象无法区分。
+    Returns:
+        List[Union[Any, Tuple[Any, str]]]: 返回列表；无匹配项或输入无法处理时返回空列表。只尝试解析括号配对的
+            外层对象和数组。单引号键、尾逗号等无法经 json.loads 解析的候选会被跳过。
+            空的花括号也会匹配，因此 JavaScript 的空语句块和 JSON 空对象无法区分。
 
-    示例
+    Examples:
         >>> 解析HTML提取JSON('<script>let data = { "编号": 1 }; let rows = [];</script>')
         [{'编号': 1}, []]
     """

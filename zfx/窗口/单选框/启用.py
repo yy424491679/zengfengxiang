@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 启用(单选框对象: Any) -> bool:
-    """
+    """启用单选框。
+
     功能说明:
         启用单选框，让用户可以点击选择这个选项。
 
-    参数:
-        单选框对象:
-            单选框.添加() 返回的第一个值，也就是单选框控件对象。
+    Args:
+        单选框对象 (tk.Radiobutton): 单选框.添加() 返回的第一个值，也就是单选框控件对象。
 
-    返回:
-        启用成功返回 True，失败返回 False。
+    Returns:
+        bool: 启用成功返回 True，失败返回 False。
     """
     try:
         单选框对象.configure(state="normal")

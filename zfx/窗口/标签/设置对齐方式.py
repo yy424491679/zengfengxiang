@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置对齐方式(标签对象: Any, 对齐方式: str = "center") -> bool:
-    """
+    """设置标签多行文字的对齐方式。
+
     功能说明:
         设置标签多行文字的对齐方式，适合说明文字、长提示文字的排版。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
-        对齐方式:
-            可写 "left"、"center"、"right"，也可以写 "左"、"居中"、"右"。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
+        对齐方式 (str): 可写 "left"、"center"、"right"，也可以写 "左"、"居中"、"右"。 默认值为 'center'。
 
-    返回:
-        设置成功返回 True，对齐方式无效或设置失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，对齐方式无效或设置失败返回 False。
     """
     try:
         映射 = {"左": "left", "居中": "center", "右": "right", "left": "left", "center": "center", "right": "right"}

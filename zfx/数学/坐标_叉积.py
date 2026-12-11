@@ -9,8 +9,7 @@ def 坐标_叉积(
     y2: SupportsFloat,
     z2: SupportsFloat,
 ) -> Optional[Tuple[float, float, float]]:
-    """
-    计算两个三维向量的叉积（Cross Product），返回法向量。
+    """计算两个三维向量的叉积（Cross Product），返回法向量。
 
     功能说明:
         - 叉积是三维向量中特别重要的运算，其结果为一个
@@ -23,16 +22,19 @@ def 坐标_叉积(
         - 所有参数会尝试转换为 float，失败返回 None。
         - 本函数不抛异常，是底层坐标工具函数的安全实现。
 
-    参数
-        x1, y1, z1 (SupportsFloat): 向量 A 的三个分量。
-        x2, y2, z2 (SupportsFloat): 向量 B 的三个分量。
+    Args:
+        x1 (SupportsFloat): 向量 A 的 X 分量。
+        y1 (SupportsFloat): 向量 A 的 Y 分量。
+        z1 (SupportsFloat): 向量 A 的 Z 分量。
+        x2 (SupportsFloat): 向量 B 的 X 分量。
+        y2 (SupportsFloat): 向量 B 的 Y 分量。
+        z2 (SupportsFloat): 向量 B 的 Z 分量。
 
-    返回值
-        tuple[float, float, float] | None:
-            成功：返回法向量 (cx, cy, cz)
+    Returns:
+        Optional[Tuple[float, float, float]]: 成功：返回法向量 (cx, cy, cz)
             失败：返回 None
 
-    使用说明
+    Notes:
         数学公式：
             A × B = (
                 y1*z2 - z1*y2,

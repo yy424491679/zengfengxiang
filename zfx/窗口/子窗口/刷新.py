@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 刷新(子窗口对象: Any) -> bool:
-    """
+    """立即刷新子窗口界面。
+
     功能说明:
         立即刷新子窗口界面，适合在修改多个控件或窗口属性后马上更新显示。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        刷新成功返回 True，失败返回 False。
+    Returns:
+        bool: 刷新成功返回 True，失败返回 False。
     """
     try:
         子窗口对象.update_idletasks()

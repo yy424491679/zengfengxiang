@@ -4,17 +4,16 @@ from typing import Any, Optional
 
 
 def 取状态(列表框对象: Any) -> Optional[str]:
-    """
+    """获取列表框当前状态。
+
     功能说明:
         获取列表框当前状态，适合判断列表框是否可用。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        成功时返回状态字符串，常见结果有 "normal"、"disabled"。
-        获取失败返回 None。
+    Returns:
+        str | None: 成功时返回状态字符串，常见结果有 "normal"、"disabled"。获取失败返回 None。
     """
     try:
         return str(列表框对象.cget("state"))

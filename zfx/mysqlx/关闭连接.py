@@ -2,11 +2,17 @@ from pymysql.connections import Connection
 
 
 def 关闭连接(连接: Connection) -> None:
-    """功能说明:
-        关闭已打开的 MySQL 连接，释放它在服务器上占用的会话。
+    """关闭已打开的 MySQL 连接，释放它在服务器上占用的会话。
 
-    可以重复关闭同一连接。函数返回 None，关闭失败会抛出驱动异常。
-    在事务上下文退出后再关闭连接，便于区分提交和关闭阶段的错误。
+    功能说明:
+        可以重复关闭同一连接。函数返回 None，关闭失败会抛出驱动异常。
+        在事务上下文退出后再关闭连接，便于区分提交和关闭阶段的错误。
+
+    Args:
+        连接 (Connection): 执行本次数据库操作的 PyMySQL 连接。
+
+    Returns:
+        None: 关闭完成后没有返回值。
     """
     if 连接.open:
         连接.close()

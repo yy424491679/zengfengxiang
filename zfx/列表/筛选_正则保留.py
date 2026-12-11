@@ -3,8 +3,7 @@ from typing import Any, List, Tuple
 
 
 def 筛选_正则保留(序列: List[Any], pattern: str) -> Tuple[List[Any], bool]:
-    """
-    使用正则表达式从序列中筛选元素（不修改原序列）。
+    """使用正则表达式从序列中筛选元素（不修改原序列）。
 
     功能说明:
         - 将序列中每个元素统一转换为字符串，再用正则表达式进行匹配。
@@ -44,13 +43,13 @@ def 筛选_正则保留(序列: List[Any], pattern: str) -> Tuple[List[Any], boo
                 · 若返回 None，说明未命中，丢弃该元素。
             - 最终返回所有命中的元素组成的新列表，原始序列不修改。
 
-    参数
-        序列 (list): 要筛选的原始序列，元素可以是任意类型（数字、字典、字符串等）。
+    Args:
+        序列 (List[Any]): 要筛选的原始序列，元素可以是任意类型(数字、字典、字符串等)。
         pattern (str): 正则表达式字符串，用于定义筛选规则。
 
-    返回值
-        list: 只保留正则匹配成功的元素；失败时为空列表。
-        bool: 是否成功；成功为 True，失败为 False。
+    Returns:
+        Tuple[List[Any], bool]: 只保留正则匹配成功的元素；失败时为空列表。
+            bool: 是否成功；成功为 True，失败为 False。
     """
     try:
         正则 = re.compile(pattern)

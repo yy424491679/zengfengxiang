@@ -1,30 +1,29 @@
 def 页面_等待元素渲染完毕(页面, 选择器: str, 状态: str = "visible", 超时毫秒: int = 30000):
-    """
+    """等待指定元素达到目标状态（默认：可见），用于解决页面尚未渲染完成就取元素导致的异常。
+
     功能说明:
-        等待指定元素达到目标状态（默认：可见），用于解决页面尚未渲染完成就取元素导致的异常。
         常用于：首次加载列表容器、弹层出现/消失、加载指示器的显示/隐藏等。
 
-    参数：
-        - 页面：Playwright 页面对象（sync）。
-        - 选择器：字符串，CSS 选择器。如 ".SearchProductGrid-module__container___jew-i"、"#login"、"div.card > a"。
-        - 状态：字符串，等待的目标状态。
+    Args:
+        页面 (playwright.sync_api.Page): Playwright 页面对象（sync）。
+        选择器 (str): 字符串，CSS 选择器。如 ".SearchProductGrid-module__container___jew-i"、"#login"、"div.card > a"。
+        状态 (str): 字符串，等待的目标状态。
             可选：
-                "attached" → 元素出现在 DOM（不要求可见）
-                "visible"  → 元素出现在 DOM 且可见（默认）
-                "hidden"   → 元素在 DOM 中但不可见，或不存在
-                "detached" → 元素从 DOM 移除
-        - 超时毫秒：整数，最大等待时间（默认 30000 毫秒 = 30s）。
+            "attached" → 元素出现在 DOM（不要求可见）
+            "visible"  → 元素出现在 DOM 且可见（默认）
+            "hidden"   → 元素在 DOM 中但不可见，或不存在
+            "detached" → 元素从 DOM 移除
+        超时毫秒 (int): 整数，最大等待时间（默认 30000 毫秒 = 30s）。
 
-    返回值：
-        - True  ：等待成功（元素已达到目标状态）
-        - False ：等待失败（超时或异常），并打印错误信息
+    Returns:
+        bool: True 表示等待成功（元素已达到目标状态）；False 表示等待失败（超时或异常），并打印错误信息。
 
-    注意：
+    Notes:
         1) 若页面为异步渲染，建议先等待容器 "visible"，再做后续查询。
         2) 等待元素消失可用 state="hidden" 或 "detached"（根据你的语义选择）。
         3) 若你的目标元素属于 iframe/Shadow DOM，需要先切到对应上下文再等待。
 
-    使用示例：
+    Examples:
         # 等待商品容器渲染完成（可见）
         页面_等待元素渲染完毕(页面, ".SearchProductGrid-module__container___jew-i", 状态="visible", 超时毫秒=20000)
 

@@ -5,24 +5,24 @@ from selenium.webdriver.common.by import By
 
 
 def 等待元素可点击_快速(驱动器对象, 定位方法, 定位值, 超时时间=30):
-    """
-    功能说明:
-        按 ID、CSS 选择器等找到可点击的控件，成功时返回元素对象。超过指定等待时间时返回 None。
+    """按 ID、CSS 选择器等找到可点击的控件，成功时返回元素对象。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
-        - 定位方法: 用于定位元素的方式（不需要输入 By.），例如:
+    功能说明:
+        超过指定等待时间时返回 None。
+
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
+        定位方法 (str): 用于定位元素的方式（不需要输入 By.），例如:
             - "ID": 通过元素的 ID 属性定位。
             - "XPATH": 通过元素的 XPATH 路径定位。
             - "NAME": 通过元素的 NAME 属性定位。
             - "CSS_SELECTOR": 通过 CSS 选择器定位。
             - "CLASS_NAME": 通过元素的 CLASS 属性定位。
-        - 定位值: 元素的具体定位值，例如元素的 ID、XPATH 等。
-        - 超时时间: 最大等待时间，默认 30 秒。
+        定位值 (str): 元素的具体定位值，例如元素的 ID、XPATH 等。
+        超时时间 (int | float): 最大等待时间，默认 30 秒。
 
-    返回值：
-        - 成功返回可点击的元素对象。
-        - 超时或失败返回 None。
+    Returns:
+        WebElement | None: 返回可点击的元素对象；超时或定位失败时返回 None。
     """
     try:
         # 使用 getattr 动态获取 By 类中的常量

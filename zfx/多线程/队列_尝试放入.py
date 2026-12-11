@@ -4,21 +4,24 @@ from typing import Any
 
 
 def 队列_尝试放入(队列, 数据: Any, 超时秒数: float | None = 0) -> bool:
-    """功能说明:
-        向线程队列或进程队列放入一条消息。队列已满时，可立即返回或等待空位。
+    """向线程队列或进程队列放入一条消息。
 
-    参数：
-        队列：支持 put(数据, block=False) 和 put(数据, timeout=秒数) 的队列，
+    功能说明:
+        队列已满时，可立即返回或等待空位。
+
+    Args:
+        队列 (queue.Queue): 支持 put(数据, block=False) 和 put(数据, timeout=秒数) 的队列，
             例如 queue.Queue 或 multiprocessing.Queue。
-        数据：要放入的消息，允许 None。使用进程队列时，数据必须可以被 pickle 序列化。
-        超时秒数：默认 0，立即尝试。正数表示最多等待的秒数，None 表示持续等待。
+        数据 (Any): 要放入的消息，允许 None。使用进程队列时，数据必须可以被 pickle 序列化。
+        超时秒数 (float | None): 默认 0，立即尝试。正数表示最多等待的秒数，None 表示持续等待。
 
-    返回值：
-        队列接受消息时返回 True。队列已满且等待时限已到时返回 False，此条消息没有放入。
+    Returns:
+        bool: 队列接受消息时返回 True。队列已满且等待时限已到时返回 False，此条消息没有放入。
         进程队列由后台线程发送数据，返回 True 表示本地已接收，实际传输和处理可能稍后完成。
-    异常：
-        超时类型不正确会抛出 TypeError，负数、无穷大、非数值 NaN 会抛出 ValueError。
-        已关闭等底层队列同步产生的错误会直接抛出。
+
+    Raises:
+        TypeError: 超时类型不正确会抛出 TypeError，负数、无穷大、非数值 NaN 会抛出 ValueError。
+        ValueError: 超时类型不正确会抛出 TypeError，负数、无穷大、非数值 NaN 会抛出 ValueError。
     """
     if 超时秒数 is not None:
         if isinstance(超时秒数, bool) or not isinstance(超时秒数, (int, float)):

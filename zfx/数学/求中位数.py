@@ -2,8 +2,7 @@ from typing import Iterable, SupportsFloat, Optional, List
 
 
 def 求中位数(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
-    """
-    计算数值序列的中位数。
+    """计算数值序列的中位数。
 
     功能说明:
         - 支持所有可迭代且其元素可转换为浮点数的序列（如 list、tuple、set、生成器等）。
@@ -12,15 +11,14 @@ def 求中位数(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
         - 空序列返回 None，不抛出异常。
         - 对偶数个元素的序列，采用“两中间值均值法”，符合统计学标准定义。
 
-    参数
+    Args:
         数据序列 (Iterable[SupportsFloat]): 任意可迭代的数值序列。
 
-    返回值
-        float | None:
-            - 成功时返回计算出的中位数。
+    Returns:
+        Optional[float]: 成功时返回计算出的中位数。
             - 序列为空或元素无法转换为数值时返回 None。
 
-    使用说明
+    Notes:
         - 本函数不依赖第三方库。
         - 若序列非常大，可考虑使用分区选择算法以提高性能（本实现专注稳定性与可读性）。
     """

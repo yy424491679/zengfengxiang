@@ -1,13 +1,14 @@
 def ASCII编码(字符串):
-    """功能说明:
+    """把每个字符换成整数编号。
+
+    功能说明:
         把每个字符换成整数编号。英语字母和中文都可以转换，如 A 的编号为 65。
 
+    Args:
+        字符串 (str): 要进行编码的字符串。
 
-    参数:
-        - 字符串 (str): 要进行编码的字符串。
-
-    返回:
-        - 每个字符对应的 Unicode 码位列表 (list)。失败则返回 None
+    Returns:
+        list[int] | None: 每个字符对应的 Unicode 码位列表 (list)。失败则返回 None
     """
     try:
         编码后的列表 = [ord(char) for char in 字符串]

@@ -9,8 +9,8 @@ def 取昨天日期() -> str:
         - 返回格式固定为 ``YYYY-MM-DD``。
         - 适合按天查询昨天数据、生成昨天报表和写时间标签。
 
-    返回值
-        返回昨天的日期字符串。
+    Returns:
+        str: 返回昨天的日期字符串。
     """
     return (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
 

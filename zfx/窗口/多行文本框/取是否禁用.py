@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否禁用(多行文本框对象: Any) -> Optional[bool]:
-    """
+    """判断多行文本框当前是否处于禁用状态。
+
     功能说明:
         判断多行文本框当前是否处于禁用状态，适合决定是否允许用户编辑。
 
-    参数:
-        多行文本框对象:
-            由 多行文本框.添加() 创建出来的多行文本框对象。
+    Args:
+        多行文本框对象 (tk.Text): 由 多行文本框.添加() 创建出来的多行文本框对象。
 
-    返回:
-        禁用返回 True，未禁用返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 禁用返回 True，未禁用返回 False。判断失败返回 None。
     """
     try:
         return str(多行文本框对象.cget("state")) == "disabled"

@@ -1,13 +1,14 @@
 def 取当前页面网址(驱动器对象):
-    """
+    """获取当前页面的URL地址。
+
     功能说明:
         获取当前页面的URL地址。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
 
-    返回值：
-        - 返回当前页面的URL字符串。
+    Returns:
+        str | None: 当前页面的网址，获取失败时返回 None。
     """
     try:
         # 获取当前页面的URL

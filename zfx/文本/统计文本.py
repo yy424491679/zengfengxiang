@@ -1,10 +1,19 @@
 def 统计文本(内容: str) -> dict[str, int]:
-    """功能说明:
-        一次统计字符串的字符数、非空白字符数、行数、非空行数和 UTF-8 字节数。
+    """一次统计字符串的字符数、非空白字符数、行数、非空行数和 UTF-8 字节数。
 
-    字符按 Python Unicode 码点计算，多码点组成的一个表情可能占多个字符。
-    按 splitlines 分行，末尾单个换行符不额外产生一行。非空行须至少包含一个非空白字符。
-    内容为空时各项为 0；含孤立代理码点的字符串不能编码为 UTF-8，会抛出 UnicodeEncodeError。
+    功能说明:
+        字符按 Python Unicode 码点计算，多码点组成的一个表情可能占多个字符。
+        按 splitlines 分行，末尾单个换行符不额外产生一行。非空行须至少包含一个非空白字符。
+        内容为空时各项为 0；含孤立代理码点的字符串不能编码为 UTF-8，会抛出 UnicodeEncodeError。
+
+    Args:
+        内容 (str): 要统计或拆分的原始文本。
+
+    Returns:
+        dict[str, int]: 含字符数、非空白字符数、行数、非空行数及 UTF-8 字节数的字典。
+
+    Raises:
+        TypeError: 内容须为字符串。
     """
     if not isinstance(内容, str):
         raise TypeError("内容须为字符串")

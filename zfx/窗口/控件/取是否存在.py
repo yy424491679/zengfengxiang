@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否存在(控件对象: Any) -> Optional[bool]:
-    """
+    """判断控件是否还存在。
+
     功能说明:
         判断控件是否还存在，适合在操作控件前确认它没有被销毁。
 
-    参数:
-        控件对象:
-            要判断的控件对象，例如按钮、标签、输入框等。
+    Args:
+        控件对象 (tk.Misc): 要判断的控件对象，例如按钮、标签、输入框等。
 
-    返回:
-        控件存在返回 True，不存在返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 控件存在返回 True，不存在返回 False。判断失败返回 None。
     """
     try:
         return bool(控件对象.winfo_exists())

@@ -1,13 +1,14 @@
 def Unicode解码(编码列表):
-    """功能说明:
+    """将一组 Unicode 整数码位还原成连续的文字，编号越界返回 None。
+
+    功能说明:
         将一组 Unicode 整数码位还原成连续的文字，编号越界返回 None。
 
+    Args:
+        编码列表 (list[int]): 要进行解码的 Unicode 码列表。
 
-    参数:
-        - 编码列表 (list): 要进行解码的 Unicode 码列表。
-
-    返回:
-        - 解码后的字符串 (str)。失败则返回None
+    Returns:
+        str | None: 解码后的字符串 (str)。失败则返回None
     """
     try:
         解码后的字符串 = ''.join(chr(num) for num in 编码列表)

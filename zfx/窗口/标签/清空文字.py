@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 清空文字(标签对象: Any) -> bool:
-    """
+    """清空标签当前显示的文字。
+
     功能说明:
         清空标签当前显示的文字，适合隐藏提示内容但保留标签控件本身。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        清空成功返回 True，失败返回 False。
+    Returns:
+        bool: 清空成功返回 True，失败返回 False。
     """
     try:
         标签对象.configure(text="")

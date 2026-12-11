@@ -2,17 +2,22 @@ from queue import Queue
 
 
 def 创建线程队列(最大容量: int = 0) -> Queue:
-    """功能说明:
-        创建线程之间传递数据的先进先出队列。先放入的项目会先被取出。
+    """创建线程之间传递数据的先进先出队列。
 
-    参数：
-        最大容量：非负整数。默认 0 表示不限制容量，正整数限制尚未取出的项目数。
-    返回值：
-        返回 queue.Queue。put 和 get 支持超时；put_nowait 遇到满队列抛出 queue.Full，
+    功能说明:
+        先放入的项目会先被取出。
+
+    Args:
+        最大容量 (int): 非负整数。默认 0 表示不限制容量，正整数限制尚未取出的项目数。
+
+    Returns:
+        Queue: 返回 queue.Queue。put 和 get 支持超时；put_nowait 遇到满队列抛出 queue.Full，
         get_nowait 遇到空队列抛出 queue.Empty。每取出并处理完一项，可调用一次 task_done，
         让等待全部任务完成的 join() 返回。
-    异常：
-        类型错误时抛出 TypeError；容量为负数时抛出 ValueError。
+
+    Raises:
+        TypeError: 类型错误时抛出 TypeError。
+        ValueError: 容量为负数时抛出 ValueError。
     """
     if isinstance(最大容量, bool) or not isinstance(最大容量, int):
         raise TypeError("最大容量应为整数")

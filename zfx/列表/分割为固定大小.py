@@ -2,8 +2,7 @@ from typing import Any, List, Tuple
 
 
 def 分割为固定大小(序列: List[Any], 大小: int) -> Tuple[List[List[Any]], bool]:
-    """
-    将序列按指定大小分割为多个子序列（不修改原序列）。
+    """将序列按指定大小分割为多个子序列（不修改原序列）。
 
     功能说明:
         - 按固定大小将原列表切分成多个小列表。
@@ -11,13 +10,13 @@ def 分割为固定大小(序列: List[Any], 大小: int) -> Tuple[List[List[Any
         - 若大小 <= 0，返回空列表。
         - 原序列保持不变。
 
-    参数
-        序列 (list): 要分割的原始序列。
+    Args:
+        序列 (List[Any]): 要分割的原始序列。
         大小 (int): 每个子序列的目标长度。
 
-    返回值
-        list: 由子列表组成的新列表；失败时为空列表。
-        bool: 是否成功；成功 True，失败 False。
+    Returns:
+        Tuple[List[List[Any]], bool]: 由子列表组成的新列表；失败时为空列表。
+            bool: 是否成功；成功 True，失败 False。
     """
     try:
         if 大小 <= 0:

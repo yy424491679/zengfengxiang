@@ -62,6 +62,20 @@ _控件分类 = (
 
 
 def __getattr__(名称):
+    """按名称加载一个窗口控件分类。
+
+    功能说明:
+        首次访问时导入分类并缓存到模块中。
+
+    Args:
+        名称 (str): 要按需加载的窗口控件分类名。
+
+    Returns:
+        ModuleType: 与名称对应的控件分类模块。
+
+    Notes:
+        未知名称抛出 AttributeError。
+    """
     if 名称 not in _控件分类:
         raise AttributeError(f"模块 {__name__!r} 没有属性 {名称!r}")
     分类 = _导入模块("." + 名称, __name__)
@@ -70,4 +84,12 @@ def __getattr__(名称):
 
 
 def __dir__():
+    """列出窗口模块的可见名称。
+
+    功能说明:
+        合并已加载属性与可按需加载的控件分类，并按名称排序。
+
+    Returns:
+        list[str]: 供 dir() 和编辑器显示的名称列表。
+    """
     return sorted(set(globals()) | set(_控件分类))

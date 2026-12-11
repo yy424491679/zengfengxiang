@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置鼠标样式(标签对象: Any, 样式: str = "hand2") -> bool:
-    """
+    """设置鼠标移动到标签上时显示的样式。
+
     功能说明:
         设置鼠标移动到标签上时显示的样式，适合把标签做成可点击文字。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
-        样式:
-            鼠标样式名称，例如 "hand2"、"arrow"、"xterm"、"watch"。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
+        样式 (str): 鼠标样式名称，例如 "hand2"、"arrow"、"xterm"、"watch"。 默认值为 'hand2'。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         标签对象.configure(cursor=str(样式))

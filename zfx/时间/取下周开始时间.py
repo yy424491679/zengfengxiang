@@ -10,11 +10,11 @@ def 取下周开始时间(时间字符串: str | None = None) -> str | None:
         - 不传参数时，默认按今天所在周往后推一周。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间字符串: ``YYYY-MM-DD`` 或 ``YYYY-MM-DD HH:MM:SS`` 格式的日期时间字符串。
+    Args:
+        时间字符串 (str | None): ``YYYY-MM-DD`` 或 ``YYYY-MM-DD HH:MM:SS`` 格式的日期时间字符串。
 
-    返回值
-        成功时返回下周开始时间；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回下周开始时间；失败时返回 ``None``。
     """
     try:
         if 时间字符串 is None:

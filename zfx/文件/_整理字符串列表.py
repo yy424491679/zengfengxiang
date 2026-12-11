@@ -3,9 +3,16 @@ from typing import Iterable
 
 
 def _整理字符串列表(值: str | Iterable[str] | None) -> list[str]:
-    """功能说明:
+    """清理打包选项中的模块名。
+
+    功能说明:
         将单个名称或一组名称整理为列表，去掉首尾空格并忽略空名称。
 
+    Args:
+        值 (str | Iterable[str] | None): 一个名称、一组名称或 None。
+
+    Returns:
+        list[str]: 依原序返回去除首尾空白的非空名称，未指定时返回空列表。
     """
     if 值 is None:
         return []

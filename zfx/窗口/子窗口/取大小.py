@@ -4,16 +4,16 @@ from typing import Any, Optional, Tuple
 
 
 def 取大小(子窗口对象: Any) -> Optional[Tuple[int, int]]:
-    """
+    """获取子窗口当前的宽度和高度。
+
     功能说明:
         获取子窗口当前的宽度和高度，返回结果是 (宽度, 高度)。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        成功时返回 (宽度, 高度)，失败返回 None。
+    Returns:
+        tuple[int, int] | None: 成功时返回 (宽度, 高度)，失败返回 None。
     """
     try:
         子窗口对象.update_idletasks()

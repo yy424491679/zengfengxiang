@@ -11,14 +11,14 @@ def 是否相等_忽略键顺序(
         - 它主要返回 True 或 False，适合直接写在 if 判断里控制后续流程。
         - 当输入不符合要求时，函数会直接返回 False，方便你快速判断这次操作有没有成功。
 
-    参数
-        字典1 (dict): 第一个待比较字典。
-        字典2 (dict): 第二个待比较字典。
+    Args:
+        字典1 (Dict[str, Any]): 第一个待比较字典。
+        字典2 (Dict[str, Any]): 第二个待比较字典。
 
-    返回值
-        bool:
-        True  - 两个字典结构相等；
-        False - 不相等或参数非法。"""
+    Returns:
+        bool: True  - 两个字典结构相等；
+            False - 不相等或参数非法。
+    """
     try:
         if not isinstance(字典1, dict):
             return False

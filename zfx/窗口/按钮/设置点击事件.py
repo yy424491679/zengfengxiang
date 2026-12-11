@@ -4,18 +4,17 @@ from typing import Any, Callable
 
 
 def 设置点击事件(按钮对象: Any, 点击事件: Callable[[], Any]) -> bool:
-    """
+    """设置按钮被点击时要执行的函数。
+
     功能说明:
         设置按钮被点击时要执行的函数，适合在按钮创建后重新指定点击动作。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
-        点击事件:
-            用户点击按钮时要执行的函数。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
+        点击事件 (Callable[[], Any]): 用户点击按钮时要执行的函数。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         if not callable(点击事件):

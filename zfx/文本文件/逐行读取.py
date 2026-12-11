@@ -8,22 +8,28 @@ def 逐行读取(
     编码: str = "utf-8",
     保留换行: bool = False,
 ) -> Generator[str, None, None]:
-    """功能说明:
-        边读文本边交出一行，适合逐条处理大日志或名单。空行也会返回。
+    """边读文本边交出一行，适合逐条处理大日志或名单。
 
-    参数：
-        文件路径：文本文件路径，可传字符串或 Path。
-        编码：默认 UTF-8。读取带 BOM 的 UTF-8 文件可指定 "utf-8-sig"。
-        保留换行：默认 False，只去掉行尾换行，保留两侧空格。
+    功能说明:
+        空行也会返回。
+
+    Args:
+        文件路径 (str | PathLike[str]): 文本文件路径，可传字符串或 Path。
+        编码 (str): 默认 UTF-8。读取带 BOM 的 UTF-8 文件可指定 "utf-8-sig"。
+        保留换行 (bool): 默认 False，只去掉行尾换行，保留两侧空格。
             设为 True 时保留文件中原有的换行形式，包括 CRLF、LF 或 CR。
 
-    返回值：
+    Yields:
+        str: 当前行的文本；保留换行控制是否包含行末换行符。
+
+    Raises:
+        TypeError: 保留换行不是布尔值。
+        FileNotFoundError: 开始迭代时文件不存在。
+        UnicodeDecodeError: 文件字节无法按指定编码解码。
+
+    Notes:
         返回生成器。开始迭代时才打开文件；读完或调用 close() 时释放文件。
         单行仍需能放入内存。提前停止时可用 contextlib.closing 及时关闭。
-
-    异常：
-        文件不存在会抛出 FileNotFoundError，编码不匹配可能抛出 UnicodeDecodeError。
-        这些错误会在迭代时报告，便于区分读取失败与正常读完空文件。
     """
     if not isinstance(保留换行, bool):
         raise TypeError("保留换行应为布尔值")

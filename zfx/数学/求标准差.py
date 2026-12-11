@@ -7,8 +7,7 @@ def 求标准差(
     *,
     样本: bool = False
 ) -> Optional[float]:
-    """
-    计算数值序列的标准差。
+    """计算数值序列的标准差。
 
     功能说明:
         - 支持所有可迭代的数值序列：list、tuple、set、生成器等。
@@ -17,20 +16,17 @@ def 求标准差(
         - 若参数 `样本=True`，则计算“样本标准差”（Sample Standard Deviation）。
         - 输入为空或转换失败时返回 None，不抛异常、不打印错误。
 
-    参数
-        数据序列 (Iterable[SupportsFloat]):
-            任意可迭代的数值序列。
-        样本 (bool, optional):
-            是否计算样本标准差（默认 False）。
+    Args:
+        数据序列 (Iterable[SupportsFloat]): 任意可迭代的数值序列。
+        样本 (bool): 是否计算样本标准差（默认 False）。
             - False：总体标准差（除以 n）
             - True：样本标准差（除以 n - 1）
 
-    返回值
-        float | None:
-            - 成功：返回标准差（float）
+    Returns:
+        Optional[float]: 成功：返回标准差（float）
             - 失败：返回 None
 
-    使用说明
+    Notes:
         - 总体标准差公式：
               sqrt( Σ(x - μ)² / n )
         - 样本标准差公式：

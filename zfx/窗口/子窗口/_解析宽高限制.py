@@ -5,8 +5,17 @@ from typing import Optional, Sequence, Tuple, Union
 
 
 def _解析窗口大小(大小: 窗口大小类型, 高度: Optional[int] = None) -> Optional[Tuple[int, int]]:
-    """功能说明:
+    """把尺寸字符串或宽高序列转换成正整数宽高。
+
+    功能说明:
         把尺寸字符串或宽高序列转换成正整数宽高，遇到无法使用的尺寸时返回 None。
+
+    Args:
+        大小 (str | Sequence[int] | int): 宽高字符串或宽高序列。也可以传入宽度，并用高度参数指定高度。
+        高度 (int | None): 单独传入的像素高度。传入时，大小参数作为宽度。 默认值为 None。
+
+    Returns:
+        tuple[int, int] | None: 有效时返回 (宽度, 高度)，无法解析或尺寸非正时返回 None。
     """
     try:
         if 高度 is not None:

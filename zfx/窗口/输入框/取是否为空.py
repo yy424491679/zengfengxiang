@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否为空(输入框对象: Any) -> Optional[bool]:
-    """
+    """判断输入框当前内容是否为空。
+
     功能说明:
         判断输入框当前内容是否为空，适合检查账号、密码、路径是否已经填写。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        内容为空返回 True，不为空返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 内容为空返回 True，不为空返回 False。判断失败返回 None。
     """
     try:
         return 输入框对象.get() == ""

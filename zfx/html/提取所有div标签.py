@@ -2,15 +2,16 @@ from bs4 import BeautifulSoup
 
 
 def 提取所有div标签(html文本):
-    """
+    """从给定的HTML文本中提取所有的<div>标签，并返回包含这些标签的列表。
+
     功能说明:
         从给定的HTML文本中提取所有的<div>标签，并返回包含这些标签的列表。
 
-    参数:
+    Args:
         html文本 (str): HTML 文本
 
-    返回:
-        list: 包含所有<div>标签的列表
+    Returns:
+        list[bs4.element.Tag]: 包含div 标签的节点列表，可从节点读取属性和文字；没有命中或处理失败时返回空列表。
     """
     try:
         soup = BeautifulSoup(html文本, 'html.parser')

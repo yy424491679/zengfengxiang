@@ -4,17 +4,16 @@ from typing import Any
 
 
 def 启用(列表框对象: Any) -> bool:
-    """
+    """启用被禁用的列表框。
+
     功能说明:
         启用被禁用的列表框，让用户可以重新选择列表中的项目。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        启用成功返回 True。
-        启用失败返回 False。
+    Returns:
+        bool: 启用成功返回 True。启用失败返回 False。
     """
     try:
         列表框对象.configure(state="normal")

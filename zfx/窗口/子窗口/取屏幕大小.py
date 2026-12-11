@@ -4,16 +4,16 @@ from typing import Any, Optional, Tuple
 
 
 def 取屏幕大小(子窗口对象: Any) -> Optional[Tuple[int, int]]:
-    """
+    """通过子窗口获取当前屏幕的宽度和高度。
+
     功能说明:
         通过子窗口获取当前屏幕的宽度和高度，返回结果是 (屏幕宽度, 屏幕高度)。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        成功时返回 (屏幕宽度, 屏幕高度)，失败返回 None。
+    Returns:
+        tuple[int, int] | None: 成功时返回 (屏幕宽度, 屏幕高度)，失败返回 None。
     """
     try:
         return int(子窗口对象.winfo_screenwidth()), int(子窗口对象.winfo_screenheight())

@@ -1,13 +1,14 @@
 def 取网页源码(驱动器对象):
-    """
+    """获取当前页面的网页源码。
+
     功能说明:
         获取当前页面的网页源码。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
 
-    返回值：
-        - 返回当前页面的HTML源码字符串。
+    Returns:
+        str | None: 当前页面的 HTML 源码，获取失败时返回 None。
     """
     try:
         # 获取当前页面的源码

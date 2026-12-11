@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置置顶(子窗口对象: Any, 是否置顶: bool = True) -> bool:
-    """
+    """设置子窗口是否保持在其他窗口前面。
+
     功能说明:
         设置子窗口是否保持在其他窗口前面，适合重要提示、工具箱、浮动设置窗口。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
-        是否置顶:
-            True 表示置顶，False 表示取消置顶。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
+        是否置顶 (bool): True 表示置顶，False 表示取消置顶。 默认值为 True。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         子窗口对象.attributes("-topmost", bool(是否置顶))

@@ -3,8 +3,16 @@ from typing import Any, Optional
 
 
 def _整理模式(模式: Any) -> Optional[str]:
-    """功能说明:
+    """把进度条模式转换成 Tk 的模式名称。
+
+    功能说明:
         把进度条模式转换成 Tk 的模式名称，无法识别时返回 None。
+
+    Args:
+        模式 (Any): 进度条模式名称，如“确定”或“循环”。
+
+    Returns:
+        str | None: 返回 determinate 或 indeterminate，无法识别时返回 None。
     """
     文本 = str(模式).strip()
     if 文本 in {"确定", "determinate", ""}:

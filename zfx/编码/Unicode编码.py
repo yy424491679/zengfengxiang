@@ -1,13 +1,14 @@
 def Unicode编码(字符串):
-    """功能说明:
+    """按字符顺序生成 Unicode 码位列表，例如一个汉字对应一个整数。
+
+    功能说明:
         按字符顺序生成 Unicode 码位列表，例如一个汉字对应一个整数。
 
+    Args:
+        字符串 (str): 要进行编码的字符串。
 
-    参数:
-        - 字符串 (str): 要进行编码的字符串。
-
-    返回:
-        - 编码后的 Unicode 码列表 (list)。失败则返回None
+    Returns:
+        list[int] | None: 编码后的 Unicode 码列表 (list)。失败则返回None
     """
     try:
         编码后的列表 = [ord(char) for char in 字符串]

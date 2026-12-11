@@ -4,8 +4,13 @@ from typing import List, Optional
 
 
 def _取_mac_十六进制() -> Optional[str]:
-    """功能说明:
+    """将系统节点地址转成适合计算机器标识的文本。
+
+    功能说明:
         把系统节点标识格式化为十二位十六进制字符串，供机器码计算使用。
+
+    Returns:
+        str | None: 十二位大写十六进制地址，获取失败时返回 None。
     """
     try:
         node = uuid.getnode()

@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 取消密码模式(输入框对象: Any) -> bool:
-    """
+    """取消输入框的密码显示模式。
+
     功能说明:
         取消输入框的密码显示模式，让内容恢复为普通明文显示。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        取消成功返回 True，失败返回 False。
+    Returns:
+        bool: 取消成功返回 True，失败返回 False。
     """
     try:
         输入框对象.configure(show="")

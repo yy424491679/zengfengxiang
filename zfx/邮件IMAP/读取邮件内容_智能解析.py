@@ -3,24 +3,17 @@ from email.header import decode_header
 
 
 def 读取邮件内容_智能解析(连接对象, 邮件ID):
-    """
+    """通过邮件ID智能解析邮件内容。
+
     功能说明:
-        通过邮件ID智能解析邮件内容。如果智能解析失败则请使用：读取邮件内容_原始内容 功能获取邮件原始内容自行解析
+        如果智能解析失败则请使用：读取邮件内容_原始内容 功能获取邮件原始内容自行解析
 
-    参数:
-        - 连接对象 (imaplib.IMAP4_SSL or imaplib.IMAP4): 已连接的IMAP服务器对象。
-        - 邮件ID (str): 要读取的邮件ID。
+    Args:
+        连接对象 (imaplib.IMAP4_SSL | imaplib.IMAP4): 已连接的IMAP服务器对象。
+        邮件ID (str): 要读取的邮件ID。
 
-    返回:
-        - dict: 包含邮件内容的字典，格式如下:
-            {
-                "发件人": str,
-                "收件人": str,
-                "主题": str,
-                "正文": str (文本格式优先，其次HTML),
-                "HTML": str (如果有HTML内容)
-            }
-        - 若读取失败，则返回 None。
+    Returns:
+        dict[str, str | None] | None: 成功时返回含“发件人”“收件人”“主题”“正文”“HTML”的字典。正文优先取纯文本，其次为 HTML；部分字段可能为空。读取或解析失败时返回 None。
     """
     try:
         # 获取邮件的原始数据

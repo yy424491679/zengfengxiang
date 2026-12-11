@@ -5,11 +5,16 @@ import tempfile
 
 
 def 封装代码_独立编译V2(脚本路径):
-    """功能说明:
-        使用 PyInstaller 将 Python 脚本打包为单文件 EXE。
+    """使用 PyInstaller 将 Python 脚本打包为单文件 EXE。
 
-    参数
-        脚本路径: 要打包的 Python 脚本完整路径。
+    功能说明:
+        在临时工作目录中调用当前环境的 PyInstaller，将单文件产物输出到桌面。
+
+    Args:
+        脚本路径 (str): 要打包的 Python 脚本完整路径。
+
+    Returns:
+        None: 执行打包并显示处理结果，调用结束时返回 None。
     """
     try:
         桌面路径 = os.path.join(os.path.expanduser("~"), "Desktop")

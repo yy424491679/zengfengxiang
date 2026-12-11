@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取鼠标样式(标签对象: Any) -> Optional[str]:
-    """
+    """获取鼠标移动到标签上时使用的样式。
+
     功能说明:
         获取鼠标移动到标签上时使用的样式，适合检查标签是否被设置成可点击效果。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        成功时返回鼠标样式字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回鼠标样式字符串，失败返回 None。
     """
     try:
         return str(标签对象.cget("cursor"))

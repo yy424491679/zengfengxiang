@@ -3,8 +3,16 @@ from typing import Any, List
 
 
 def _整理列名列表(列名列表: Any) -> List[str]:
-    """功能说明:
+    """把表格列名转换为文本列表。
+
+    功能说明:
         把表格列名转换为文本列表，供创建表格和按列写入数据使用。
+
+    Args:
+        列名列表 (Any): 控制结果列数和顺序的列名。
+
+    Returns:
+        list[str]: 去掉空名称后的字符串列表，无法遍历时返回空列表。
     """
     if isinstance(列名列表, (str, bytes)):
         return [str(列名列表)]

@@ -9,11 +9,11 @@ def 验证_是否等长二维元组(元组数据: Tuple[Tuple[Any, ...], ...]) -
         - 常用于先判断元组数据是否满足某个条件，再决定后续要不要继续处理。
         - 返回结果一般是 ``True`` 或 ``False``，适合直接写在 ``if`` 判断里使用。
 
-    参数
-        元组数据: 待验证的数据。
+    Args:
+        元组数据 (Tuple[Tuple[Any, ...], ...]): 待验证的数据。
 
-    返回值
-        是等长二维元组时返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 是等长二维元组时返回 ``True``，否则返回 ``False``。
     """
     try:
         if not isinstance(元组数据, tuple) or not 元组数据:

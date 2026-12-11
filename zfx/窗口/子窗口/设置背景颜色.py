@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置背景颜色(子窗口对象: Any, 颜色: str) -> bool:
-    """
+    """设置子窗口的背景颜色。
+
     功能说明:
         设置子窗口的背景颜色，适合让设置窗口、详情窗口显示成指定颜色。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
-        颜色:
-            背景颜色，例如 "white"、"lightgray"、"#f5f5f5"。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
+        颜色 (str): 背景颜色，例如 "white"、"lightgray"、"#f5f5f5"。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         子窗口对象.configure(bg=str(颜色))

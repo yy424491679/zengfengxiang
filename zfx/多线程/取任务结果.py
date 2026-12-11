@@ -9,13 +9,23 @@ _结果 = TypeVar("_结果")
 
 
 def 取任务结果(任务: Future[_结果], 超时秒数: float | None = None) -> _结果:
-    """功能说明:
-        等待一个 Future，并返回目标函数的原始结果。已经结束的任务可以重复读取。
+    """等待一个 Future，并返回目标函数的原始结果。
 
-    参数：
-        任务：执行器提交任务时返回的 Future。
-        超时秒数：默认 None 表示一直等；0 表示立即检查。
-    异常：
+    功能说明:
+        已经结束的任务可以重复读取。
+
+    Args:
+        任务 (Future[_结果]): 执行器提交任务时返回的 Future。
+        超时秒数 (float | None): 默认 None 表示一直等；0 表示立即检查。
+
+    Returns:
+        Any: 目标函数的原始返回值；取消、超时或任务自身的异常会向调用方抛出。
+
+    Raises:
+        TimeoutError: 等待到期抛出 TimeoutError，任务会继续执行。
+        CancelledError: 已取消的任务抛出 CancelledError。
+
+    Notes:
         等待到期抛出 TimeoutError，任务会继续执行。已取消的任务抛出 CancelledError；
         目标函数自身失败时抛出它的原始异常。
     """

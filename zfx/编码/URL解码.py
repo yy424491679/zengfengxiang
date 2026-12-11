@@ -2,15 +2,16 @@ import urllib.parse
 
 
 def URL解码(字符串):
-    """功能说明:
+    """还原 URL 中的百分号编码，字面加号保持原样。
+
+    功能说明:
         还原 URL 中的百分号编码，字面加号保持原样。
 
+    Args:
+        字符串 (str): 要进行解码的字符串。
 
-    参数:
-        - 字符串 (str): 要进行解码的字符串。
-
-    返回:
-        - 解码后的字符串 (str)。发生异常则返回None
+    Returns:
+        str | None: 解码后的字符串 (str)。发生异常则返回None
     """
     try:
         解码后的字符串 = urllib.parse.unquote(字符串)

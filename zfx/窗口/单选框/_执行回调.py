@@ -3,8 +3,19 @@ from typing import Any, Callable
 
 
 def _执行回调(回调函数: Callable[..., Any]) -> None:
-    """功能说明:
-        按控件支持的参数形式调用绑定的函数，让点击、按键或输入事件触发用户的处理逻辑。
+    """按控件支持的参数形式调用绑定的函数。
+
+    功能说明:
+        执行控件绑定的回调，忽略回调的返回值。
+
+    Args:
+        回调函数 (Callable[..., Any]): 事件发生时要执行的 Python 函数。
+
+    Returns:
+        None: 执行完回调后返回 None。
+
+    Notes:
+        单选框的 command 回调按无参形式运行。
     """
     回调函数()
 

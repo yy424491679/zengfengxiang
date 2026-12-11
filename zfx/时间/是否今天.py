@@ -10,11 +10,11 @@ def 是否今天(时间字符串: str) -> bool:
         - 输入内容必须是 ``YYYY-MM-DD HH:MM:SS`` 格式。
         - 如果输入格式不对，函数直接返回 ``False``。
 
-    参数
-        时间字符串: 要判断的时间字符串。
+    Args:
+        时间字符串 (str): 要判断的时间字符串。
 
-    返回值
-        属于今天返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 属于今天返回 ``True``，否则返回 ``False``。
     """
     try:
         输入日期 = datetime.strptime(时间字符串.strip(), "%Y-%m-%d %H:%M:%S").date()

@@ -14,8 +14,22 @@ else:
 @contextmanager
 def 原子文本写入(目标, 编码, *, 换行=None):
     # 旧入口使用 open，会写入符号链接所指向的文件。
-    """功能说明:
+    """先完整写好文本，再将其替换到目标路径。
+
+    功能说明:
         先把新内容写入同目录的临时文件，写入成功后再替换目标，编码或提交失败时保留原有文本。
+
+    Args:
+        目标 (str | os.PathLike[str]): 接收结果的目标路径。
+        编码 (str): 用于读写文本的编码名称。
+        换行 (str | None): 写入文本流时的换行处理方式，与 open 的 newline 参数一致。
+
+    Returns:
+        ContextManager[TextIO]: 在 with 块中提供可写文本流；正常退出后提交内容。
+
+    Raises:
+        OSError: 目标不是普通文件、权限不足或提交失败。
+        UnicodeEncodeError: 待写文本无法用选定编码保存。
     """
     目标 = os.path.realpath(目标)
     try:

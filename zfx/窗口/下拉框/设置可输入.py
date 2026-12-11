@@ -4,17 +4,16 @@ from typing import Any
 
 
 def 设置可输入(下拉框对象: Any) -> bool:
-    """
+    """把下拉框设置成可输入模式。
+
     功能说明:
         把下拉框设置成可输入模式，让用户既可以选择已有选项，也可以自己输入内容。
 
-    参数:
-        下拉框对象:
-            由 下拉框.添加() 创建出来的下拉框对象。
+    Args:
+        下拉框对象 (ttk.Combobox): 由 下拉框.添加() 创建出来的下拉框对象。
 
-    返回:
-        设置成功返回 True。
-        设置失败返回 False。
+    Returns:
+        bool: 设置成功返回 True。设置失败返回 False。
     """
     try:
         下拉框对象.configure(state="normal")

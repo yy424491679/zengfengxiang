@@ -3,8 +3,16 @@ from typing import Any
 
 
 def _取变量(单选变量: Any) -> Any:
-    """功能说明:
+    """从创建控件时返回的结果中取出绑定变量。
+
+    功能说明:
         从创建控件时返回的结果中取出绑定变量，供后续读取或修改选中状态。
+
+    Args:
+        单选变量 (tk.Variable | tuple | list): 单选组的 Tk 变量或创建时返回的控件与变量组合。
+
+    Returns:
+        Any: 组合输入取第二项。其他输入原样返回。
     """
     if isinstance(单选变量, (tuple, list)) and len(单选变量) >= 2:
         return 单选变量[1]

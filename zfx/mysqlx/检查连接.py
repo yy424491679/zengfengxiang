@@ -3,11 +3,17 @@ from pymysql.err import InterfaceError, OperationalError
 
 
 def 检查连接(连接: Connection) -> bool:
-    """功能说明:
+    """请求服务器回复一次 ping，判断当前连接是否仍可用。
+
+    功能说明:
         请求服务器回复一次 ping，判断当前连接是否仍可用。
 
-    返回值：收到回复返回 True；连接已关闭或出现驱动通信错误返回 False。
-    此函数不会重新登录。检查与下一个 SQL 之间仍有断线的可能，写入错误应在写入处处理。
+    Args:
+        连接 (Connection): 执行本次数据库操作的 PyMySQL 连接。
+
+    Returns:
+        bool: 收到回复返回 True；连接已关闭或出现驱动通信错误返回 False。
+        此函数不会重新登录。检查与下一个 SQL 之间仍有断线的可能，写入错误应在写入处处理。
     """
     if not 连接.open:
         return False

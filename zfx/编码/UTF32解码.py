@@ -1,13 +1,14 @@
 def UTF32解码(utf32_bytes):
-    """功能说明:
+    """按 UTF-32 读取字节串并还原文字。
+
+    功能说明:
         按 UTF-32 读取字节串并还原文字。无法解码时返回 None。
 
+    Args:
+        utf32_bytes (bytes): UTF-32 编码的字节序列。
 
-    参数:
-        - utf32_bytes (bytes): UTF-32 编码的字节序列。
-
-    返回:
-        - 解码后的字符串 (str)。失败则返回 None
+    Returns:
+        str | None: 解码后的字符串 (str)。失败则返回 None
     """
     try:
         # 将 UTF-32 字节序列解码为字符串

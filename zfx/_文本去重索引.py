@@ -3,10 +3,18 @@ from contextlib import closing, contextmanager
 
 @contextmanager
 def 去重索引(使用磁盘索引):
-    """功能说明:
-        为一次文本去重创建索引，交出一个判断函数。第一次收到某段正文时返回 True。
+    """为一次文本去重创建索引，交出一个判断函数。
 
-    参数：
+    功能说明:
+        第一次收到某段正文时返回 True。
+
+    Args:
+        使用磁盘索引 (bool): True 用临时 SQLite 文件记录已出现的值，False 用内存集合。
+
+    Returns:
+        AbstractContextManager[Callable[[str], bool]]: 上下文管理器。在 with 中取得判断函数，对首次出现的内容返回 True，再次出现返回 False。
+
+    Notes:
         使用磁盘索引为 False 时使用内存集合，为 True 时使用 SQLite 私有临时数据库。
         索引只对本次 with 内的操作有效。关闭数据库后 SQLite 会自动清理临时数据库。
     """

@@ -3,8 +3,20 @@ from typing import Any, Callable
 
 
 def _执行回调(回调函数: Callable[..., Any], 事件: Any) -> None:
-    """功能说明:
-        按控件支持的参数形式调用绑定的函数，让点击、按键或输入事件触发用户的处理逻辑。
+    """按控件支持的参数形式调用绑定的函数。
+
+    功能说明:
+        执行控件绑定的回调，忽略回调的返回值。
+
+    Args:
+        回调函数 (Callable[..., Any]): 事件发生时要执行的 Python 函数。
+        事件 (tk.Event): Tk 传入的事件对象，包含触发控件、按键或鼠标信息。
+
+    Returns:
+        None: 执行完回调后返回 None。
+
+    Notes:
+        先以事件作为参数调用。如果回调抛出 TypeError，再按无参形式调用。
     """
     try:
         回调函数(事件)

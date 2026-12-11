@@ -9,20 +9,24 @@ def 创建线程池(
     初始化函数: Callable[..., Any] | None = None,
     初始化参数: tuple | list = (),
 ) -> ThreadPoolExecutor:
-    """功能说明:
-        创建可反复接收任务的线程池。最大工作数控制同一时间最多有几个工作线程执行任务。
+    """创建可反复接收任务的线程池。
 
-    参数：
-        最大工作数：正整数。默认 None，由当前 Python 版本选择线程数。
-        线程名前缀：可在日志中辨认同一线程池的工作线程，默认由 Python 命名。
-        初始化函数：可选。每个工作线程首次开始执行任务前，会各自调用一次。
-        初始化参数：传给初始化函数的位置参数，用元组或列表表示。
-    返回值：
-        返回标准库 ThreadPoolExecutor 对象。用 with 管理线程池，退出时会等待已提交任务完成并回收线程。
+    功能说明:
+        最大工作数控制同一时间最多有几个工作线程执行任务。
+
+    Args:
+        最大工作数 (int | None): 正整数。默认 None，由当前 Python 版本选择线程数。
+        线程名前缀 (str): 可在日志中辨认同一线程池的工作线程，默认由 Python 命名。
+        初始化函数 (Callable[..., Any] | None): 可选。每个工作线程首次开始执行任务前，会各自调用一次。
+        初始化参数 (tuple | list): 传给初始化函数的位置参数，用元组或列表表示。
+
+    Returns:
+        ThreadPoolExecutor: 返回标准库 ThreadPoolExecutor 对象。用 with 管理线程池，退出时会等待已提交任务完成并回收线程。
         submit 返回代表单项任务的 Future；可以调用它的 result 获取结果或捕获任务异常。
-    异常：
-        参数类型错误会抛出 TypeError；工作数小于一、或单独提供初始化参数会抛出 ValueError。
-        工作线程初始化失败会使线程池无法继续执行任务。
+
+    Raises:
+        TypeError: 参数类型错误会抛出 TypeError。
+        ValueError: 工作数小于一、或单独提供初始化参数会抛出 ValueError。
     """
     if 最大工作数 is not None:
         if isinstance(最大工作数, bool) or not isinstance(最大工作数, int):

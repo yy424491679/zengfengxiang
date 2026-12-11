@@ -4,17 +4,16 @@ from typing import Any, Optional
 
 
 def 取数量(列表框对象: Any) -> Optional[int]:
-    """
+    """获取列表框里面一共有多少个项目。
+
     功能说明:
         获取列表框里面一共有多少个项目，适合判断列表是否为空或统计项目数量。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        获取成功返回项目数量。
-        获取失败返回 None。
+    Returns:
+        int | None: 获取成功返回项目数量。获取失败返回 None。
     """
     try:
         return int(列表框对象.size())

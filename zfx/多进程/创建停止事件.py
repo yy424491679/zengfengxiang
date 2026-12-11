@@ -2,17 +2,18 @@ import multiprocessing
 
 
 def 创建停止事件(*, 启动方式=None):
-    """功能说明:
-        创建一个初始为未设置的进程事件。主进程调用 set() 后，子进程可以结束等待或退出循环。
+    """创建一个初始为未设置的进程事件。
 
-    参数：
-        启动方式：例如 "spawn"，应与接收事件的进程使用同一上下文。
+    功能说明:
+        主进程调用 set() 后，子进程可以结束等待或退出循环。
 
-    返回值：
-        返回 multiprocessing 的事件对象。is_set() 查看标记，wait(秒数) 等待标记，
-        clear() 复位。启动方式无效时抛出 ValueError。
+    Args:
+        启动方式 (str | None): 例如 "spawn"，应与接收事件的进程使用同一上下文。
 
-    使用说明：
+    Returns:
+        multiprocessing.synchronize.Event: 返回 multiprocessing 的事件对象。is_set() 查看标记，wait(秒数) 等待标记，clear() 复位。启动方式无效时抛出 ValueError。
+
+    Notes:
         子进程需要主动检查或等待事件。父进程应在创建子进程时把事件交给它。
         对进程池可通过初始化函数传入，不能作为普通任务参数发给已经运行的工作进程。
     """

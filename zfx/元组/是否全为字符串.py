@@ -9,11 +9,11 @@ def 是否全为字符串(元组数据: Tuple[Any, ...]) -> bool:
         - 常用于先判断元组数据是否满足某个条件，再决定后续要不要继续处理。
         - 返回结果一般是 ``True`` 或 ``False``，适合直接写在 ``if`` 判断里使用。
 
-    参数
-        元组数据: 待验证的元组。
+    Args:
+        元组数据 (Tuple[Any, ...]): 待验证的元组。
 
-    返回值
-        全部为字符串时返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 全部为字符串时返回 ``True``，否则返回 ``False``。
     """
     try:
         if not isinstance(元组数据, tuple) or not 元组数据:

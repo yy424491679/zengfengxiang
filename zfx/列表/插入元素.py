@@ -2,22 +2,20 @@ from typing import Any, List, Tuple
 
 
 def 插入元素(序列: List[Any], 位置: int, 元素: Any) -> Tuple[List[Any], bool]:
-    """
-    在指定位置插入一个元素并返回新序列。
+    """在指定位置插入一个元素并返回新序列。
 
     功能说明:
         - 不修改原序列。
         - 若位置越界，将在序列尾部插入。
         - 成功返回 (新序列, True)，失败返回 ([], False)。
 
-    参数
-        序列 (list): 原始序列。
+    Args:
+        序列 (List[Any]): 原始序列。
         位置 (int): 插入位置索引。
-        元素 (any): 要插入的元素。
+        元素 (Any): 要插入的元素。
 
-    返回值
-        tuple:
-            - 新序列 (list): 插入后的序列；失败时为空列表。
+    Returns:
+        Tuple[List[Any], bool]: 新序列 (list): 插入后的序列；失败时为空列表。
             - 成功 (bool): 成功返回 True，失败返回 False。
     """
     try:

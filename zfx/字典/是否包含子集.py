@@ -11,14 +11,14 @@ def 是否包含子集(
         - 它主要返回 True 或 False，适合直接写在 if 判断里控制后续流程。
         - 当输入不符合要求时，函数会直接返回 False，方便你快速判断这次操作有没有成功。
 
-    参数
-        主字典 (dict): 用于包含判断的主字典。
-        子集字典 (dict): 需要被验证是否包含的子集字典。
+    Args:
+        主字典 (Dict[str, Any]): 用于包含判断的主字典。
+        子集字典 (Dict[str, Any]): 需要被验证是否包含的子集字典。
 
-    返回值
-        bool:
-        True  - 主字典包含子集字典；
-        False - 不包含或参数非法。"""
+    Returns:
+        bool: True  - 主字典包含子集字典；
+            False - 不包含或参数非法。
+    """
     try:
         if not isinstance(主字典, dict):
             return False

@@ -11,9 +11,17 @@ else:
 
 
 def 编码_Unicode编码(字符串):
-    """功能说明:
+    """按字符顺序生成 Unicode 码位列表，例如一个汉字对应一个整数。
+
+    功能说明:
         按字符顺序生成 Unicode 码位列表，例如一个汉字对应一个整数。
         保留旧函数名和关键字参数，详细参数与返回值可用 help() 查看。
+
+    Args:
+        字符串 (str): 要进行编码的字符串。
+
+    Returns:
+        list[int] | None: 编码后的 Unicode 码列表 (list)。失败则返回None
     """
     return _实现(字符串)
 

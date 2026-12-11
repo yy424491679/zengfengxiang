@@ -18,10 +18,33 @@ def 发送请求(
     允许重发: bool = False, 重试间隔: float = 0.5, 跟随重定向: bool | None = None,
     检查状态: bool = True, **请求参数,
 ) -> requests.Response:
-    """功能说明:
+    """向网址发送一次指定方法的 HTTP 请求，返回可读取状态码、响应头和内容的 Response。
+
+    功能说明:
         向网址发送一次指定方法的 HTTP 请求，返回可读取状态码、响应头和内容的 Response。
 
-    参数：
+    Args:
+        方法 (str): HTTP 方法，例如 GET 或 POST。
+        网址 (str): 要请求的资源地址，包含 http:// 或 https://。
+        会话 (requests.Session | None): 可复用连接和 Cookie 的 requests.Session；省略时按本次请求处理。
+        连接超时 (float): 建立网络连接最多等待的秒数。
+        读取超时 (float): 连接建立后等待下一批响应数据的超时秒数。
+        最多尝试次数 (int | None): 含第一次在内的尝试上限；None 使用本函数默认策略。
+        允许重发 (bool): 是否允许重试可能更改服务器状态的请求，启用前需确认操作可以安全重复。
+        重试间隔 (float): 两次请求尝试之间的等待基准秒数。
+        跟随重定向 (bool | None): 是否跟随服务器重定向；None 采用该方法的默认行为。
+        检查状态 (bool): 是否要求最终状态为 2xx；启用时，其余状态（包括未跟随的重定向）会触发 HTTPError。
+        **请求参数 (Any): 传给 requests 的关键字选项，例如 params、headers、json 或 data。
+
+    Returns:
+        requests.Response: 返回 requests.Response；使用 stream=True 时请用 with 及时关闭。检查状态=False 时返回
+        首个 HTTP 响应，包括 3xx、4xx 或 5xx。检查开启时仅对 408、429、500、502、503、504
+        重试。连接错误、超时和分块传输中断可重试；TLS 证书错误直接抛出。重试用尽抛出原始
+        RequestException 子类，HTTPError 的 response 可查看状态码和响应头。流式响应交给调用者
+        后发生的读取错误不会重新发送。最多尝试次数控制本函数的调用次数；一次调用内可能跟随重定向。
+        自定义会话若另外设置了传输适配器重试、认证或重发钩子，还需考虑它们自己的发送次数。
+
+    Notes:
         方法例如 GET、POST、PUT、PATCH、DELETE、HEAD。网址带 http:// 或 https://。
         会话可传 创建会话() 返回的 Session，复用连接和 cookie；由创建者负责关闭。
         连接超时和读取超时分别限制建立连接和一次等待读取的秒数，不是整次下载的总时限。
@@ -33,14 +56,6 @@ def 发送请求(
         data（表单或字节）、files（上传文件）、cookies、auth、verify、proxies、stream。
         上传文件或一次性迭代器请用一次尝试并关闭重定向，以免重复读取数据。
         cookies 字典仅用于当前地址，请显式关闭重定向；需跟随重定向时使用带域名的 CookieJar。
-
-    返回值与异常：
-        返回 requests.Response；使用 stream=True 时请用 with 及时关闭。检查状态=False 时返回
-        首个 HTTP 响应，包括 3xx、4xx 或 5xx。检查开启时仅对 408、429、500、502、503、504
-        重试。连接错误、超时和分块传输中断可重试；TLS 证书错误直接抛出。重试用尽抛出原始
-        RequestException 子类，HTTPError 的 response 可查看状态码和响应头。流式响应交给调用者
-        后发生的读取错误不会重新发送。最多尝试次数控制本函数的调用次数；一次调用内可能跟随重定向。
-        自定义会话若另外设置了传输适配器重试、认证或重发钩子，还需考虑它们自己的发送次数。
     """
     return 执行请求(
         方法, 网址, 会话=会话, 连接超时=连接超时, 读取超时=读取超时, 最多尝试次数=最多尝试次数,

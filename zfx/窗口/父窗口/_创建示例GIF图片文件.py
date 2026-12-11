@@ -5,8 +5,13 @@ from tempfile import gettempdir
 
 
 def _创建示例GIF图片文件() -> str:
-    """功能说明:
+    """在临时目录写入示例使用的小 GIF。
+
+    功能说明:
         在临时目录写入示例使用的小 GIF，并返回它的文件路径。
+
+    Returns:
+        str: 临时目录中已写入的 GIF 文件路径。
     """
     图片路径 = Path(gettempdir()) / "zfx_父窗口_背景示例.gif"
     图片数据 = "R0lGODdhAQABAIAAAP///////ywAAAAAAQABAAACAkQBADs="

@@ -13,26 +13,29 @@ def 精准_键_取值(
     *,
     递归向下: bool = True,
 ) -> List[Any]:
-    """功能说明:
+    """在指定父路径下查找指定键的所有值。
+
+    功能说明:
         在指定父路径下查找指定键的所有值。
 
-    特点：
-      - 支持路径通配：`*`、`[数字]`、`[*]`。
-      - 路径命中后可选择是否递归向下继续查找。
-      - 不依赖第三方库，完全标准库实现。
-      - 文本或字节数据先由 json.loads 解析；损坏的 JSON 会抛出 JSONDecodeError，
-        无法解码的字节会抛出 UnicodeDecodeError。
+    Args:
+        数据对象 (Union[Dict[str, Any], List[Any], str, bytes, bytearray]): dict / list / JSON 字符串 / bytes。
+        父路径 (str): 起点路径，例如 "data.用户[*].地址[*]" 或 "*.address[0].details"。
+        目标键 (str): 要查找的键名。
+        递归向下 (bool): True 表示从命中的父层往下所有层级继续查找；False 仅在命中层取值。
 
-    参数
-        数据对象: dict / list / JSON 字符串 / bytes。
-        父路径: 起点路径，例如 "data.用户[*].地址[*]" 或 "*.address[0].details"。
-        目标键: 要查找的键名。
-        递归向下: True 表示从命中的父层往下所有层级继续查找；False 仅在命中层取值。
+    Returns:
+        List[Any]: 所有匹配键的值；合法数据中没有匹配时返回空列表。
 
-    返回值
-        list: 所有匹配键的值；合法数据中没有匹配时返回空列表。
+    Notes:
+        特点：
+          - 支持路径通配：`*`、`[数字]`、`[*]`。
+          - 路径命中后可选择是否递归向下继续查找。
+          - 不依赖第三方库，完全标准库实现。
+          - 文本或字节数据先由 json.loads 解析；损坏的 JSON 会抛出 JSONDecodeError，
+            无法解码的字节会抛出 UnicodeDecodeError。
 
-    示例:
+    Examples:
         数据 = {
             "data": {
                 "用户": [

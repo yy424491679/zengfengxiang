@@ -1,22 +1,22 @@
 def 页面_删除元素(页面, 选择器: str):
-    """
+    """删除页面中符合选择器的所有元素。
+
     功能说明:
         删除页面中符合选择器的所有元素。
 
-    参数：
-        - 页面：Playwright 的页面对象（由 初始化_普通模式 返回的字典中 "页面" 字段）。
-        - 选择器：字符串，CSS 选择器，用于定位要删除的元素。
+    Args:
+        页面 (playwright.sync_api.Page): Playwright 的页面对象（由 初始化_普通模式 返回的字典中 "页面" 字段）。
+        选择器 (str): 字符串，CSS 选择器，用于定位要删除的元素。
             常见示例：
-                "#id值"                   → 按 id 删除
-                ".class值"                → 按 class 删除
-                "div.banner"              → 删除所有 class="banner" 的 div
-                "#广告横幅, .popup"        → 同时删除多个选择器
+            "#id值"                   → 按 id 删除
+            ".class值"                → 按 class 删除
+            "div.banner"              → 删除所有 class="banner" 的 div
+            "#广告横幅, .popup"        → 同时删除多个选择器
 
-    返回值：
-        - True：删除成功
-        - False：失败，并打印异常信息
+    Returns:
+        bool: True 表示删除成功；False 表示失败，并打印异常信息。
 
-    使用示例：
+    Examples:
         结果 = 初始化_普通模式()
         if 结果:
             页面 = 结果["页面"]

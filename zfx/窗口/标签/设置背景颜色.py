@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置背景颜色(标签对象: Any, 颜色: str) -> bool:
-    """
+    """设置标签背景颜色。
+
     功能说明:
         设置标签背景颜色，适合制作提示条、状态条、标题区域等界面元素。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
-        颜色:
-            背景颜色，例如 "white"、"lightblue"、"#f5f5f5"。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
+        颜色 (str): 背景颜色，例如 "white"、"lightblue"、"#f5f5f5"。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         标签对象.configure(bg=str(颜色))

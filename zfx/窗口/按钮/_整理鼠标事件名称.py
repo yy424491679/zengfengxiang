@@ -2,8 +2,16 @@ from __future__ import annotations
 
 
 def _整理鼠标事件名称(鼠标事件名称: str) -> str:
-    """功能说明:
+    """把常见中文鼠标操作名称换成 Tk 的事件文本。
+
+    功能说明:
         把常见中文鼠标操作名称换成 Tk 的事件文本，并保留传入的原始事件格式。
+
+    Args:
+        鼠标事件名称 (str): 点击动作的中文名称或 Tk 事件串，例如 <Button-1>。
+
+    Returns:
+        str: 转换后的鼠标事件串。未命中映射时返回去除首尾空白的原文。
     """
     文本 = str(鼠标事件名称).strip()
     if 文本.startswith("<") and 文本.endswith(">"):

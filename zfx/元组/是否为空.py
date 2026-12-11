@@ -9,11 +9,11 @@ def 是否为空(元组数据: Tuple[Any, ...]) -> bool:
         - 常用于先判断元组数据是否满足某个条件，再决定后续要不要继续处理。
         - 返回结果一般是 ``True`` 或 ``False``，适合直接写在 ``if`` 判断里使用。
 
-    参数
-        元组数据: 待判断的元组。
+    Args:
+        元组数据 (Tuple[Any, ...]): 待判断的元组。
 
-    返回值
-        为空时返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 为空时返回 ``True``，否则返回 ``False``。
     """
     try:
         if not isinstance(元组数据, tuple):

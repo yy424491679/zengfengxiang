@@ -7,17 +7,17 @@ def 警告(标题: str = "警告", 内容: str = "") -> bool:
     """弹出一个警告信息框。
 
     功能说明:
-        - 这个函数用于向用户显示警告信息。
-        - 常用于参数不完整、操作有风险、需要注意等场景。
-        - 内部使用 Python 自带 tkinter.messagebox。
-        - 弹出成功返回 True，失败返回 False。
+        这个函数用于向用户显示警告信息。
+        常用于参数不完整、操作有风险、需要注意等场景。
+        内部使用 Python 自带 tkinter.messagebox。
+        弹出成功返回 True，失败返回 False。
 
-    参数
-        标题 (str): 信息框标题。
-        内容 (str): 信息框正文内容。
+    Args:
+        标题 (str): 信息框标题。 默认值为 '警告'。
+        内容 (str): 信息框正文内容。 默认值为 ''。
 
-    返回值
-        弹出成功返回 True；失败时返回 False。
+    Returns:
+        bool: 弹出成功返回 True。失败时返回 False。
     """
     try:
         messagebox.showwarning(str(标题), str(内容))

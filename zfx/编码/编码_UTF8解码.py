@@ -11,9 +11,17 @@ else:
 
 
 def 编码_UTF8解码(字节串):
-    """功能说明:
+    """把 UTF-8 字节串还原成文本。
+
+    功能说明:
         把 UTF-8 字节串还原成文本。遇到无效字节时返回 False。
         保留旧函数名和关键字参数，详细参数与返回值可用 help() 查看。
+
+    Args:
+        字节串 (bytes): 要解码的 UTF-8 编码的字节序列。
+
+    Returns:
+        str | Literal[False]: 如果成功解码，则返回表示解码后的 Unicode 字符串，否则返回 False。
     """
     return _实现(字节串)
 

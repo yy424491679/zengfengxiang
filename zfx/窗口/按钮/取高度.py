@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取高度(按钮对象: Any) -> Optional[int]:
-    """
+    """获取按钮当前高度。
+
     功能说明:
         获取按钮当前高度，高度单位大致按文本行数计算。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        成功时返回高度整数，失败返回 None。
+    Returns:
+        int | None: 成功时返回高度整数，失败返回 None。
     """
     try:
         return int(按钮对象.cget("height"))

@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取文字颜色(按钮对象: Any) -> Optional[str]:
-    """
+    """获取按钮当前文字颜色。
+
     功能说明:
         获取按钮当前文字颜色，适合检查按钮文字颜色设置是否生效。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        成功时返回颜色字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回颜色字符串，失败返回 None。
     """
     try:
         return str(按钮对象.cget("foreground"))

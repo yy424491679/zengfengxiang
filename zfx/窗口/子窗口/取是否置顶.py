@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否置顶(子窗口对象: Any) -> Optional[bool]:
-    """
+    """判断子窗口当前是否处于置顶状态。
+
     功能说明:
         判断子窗口当前是否处于置顶状态，适合检查工具窗口、提示窗口是否保持在前面。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        置顶返回 True，未置顶返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 置顶返回 True，未置顶返回 False。判断失败返回 None。
     """
     try:
         return bool(int(子窗口对象.attributes("-topmost")))

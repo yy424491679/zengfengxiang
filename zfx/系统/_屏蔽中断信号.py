@@ -2,8 +2,13 @@ import signal
 
 
 def _屏蔽中断信号() -> None:
-    """功能说明:
+    """设置等待状态下的进程中断处理方式。
+
+    功能说明:
         为当前进程设置中断信号处理方式；配合本库的等待状态使用。
+
+    Returns:
+        None: 完成可用信号的处理设置后返回。
     """
     try:
         signal.signal(signal.SIGINT, signal.SIG_IGN)

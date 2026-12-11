@@ -8,25 +8,26 @@ def 执行SQL_查询(
     SQL: str,
     参数: Optional[Sequence[Any]] = None,
 ) -> List[Tuple[Any, ...]]:
-    """
+    """执行 SELECT 查询并返回结果列表。
+
     功能说明:
         执行 SELECT 查询并返回结果列表。
 
-    使用说明：
+    Args:
+        连接对象 (pymysql.connections.Connection): 已建立的 MySQL 连接对象。
+        SQL (str): 要执行的 SQL 语句（建议为 SELECT）。
+        参数 (Optional[Sequence[Any]]): 参数化占位符对应的值。
+
+    Returns:
+        list[tuple]:
+            - 成功：查询结果列表。
+            - 失败：空列表。
+
+    Notes:
         - 用于执行 SELECT 类查询；
         - 返回 fetchall() 的结果（list[tuple]）；
         - 任何异常返回空列表；
         - 不打印、不抛异常。
-
-    参数：
-        连接对象: 已建立的 MySQL 连接对象。
-        SQL (str): 要执行的 SQL 语句（建议为 SELECT）。
-        参数 (Sequence[Any] | None): 参数化占位符对应的值。
-
-    返回值：
-        list[tuple]:
-            - 成功：查询结果列表。
-            - 失败：空列表。
     """
     try:
         if not isinstance(SQL, str) or not SQL.strip():

@@ -19,6 +19,7 @@ from . import 文件 as 文件
 from . import 文本 as 文本
 from . import 文本处理 as 文本处理
 from . import 文本文件 as 文本文件
+from . import 日志 as 日志
 from . import 时间 as 时间
 from . import 目录 as 目录
 from . import 窗口 as 窗口
@@ -51,6 +52,7 @@ __all__ = [
     "文本",
     "文本处理",
     "文本文件",
+    "日志",
     "时间",
     "目录",
     "窗口",

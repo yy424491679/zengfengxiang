@@ -2,16 +2,17 @@ import multiprocessing
 
 
 def 创建有界信号量(初始值=1, *, 启动方式=None):
-    """功能说明:
-        限制多个进程同时使用同一资源的数量。每次 acquire() 占用一个名额，release() 归还。
+    """限制多个进程同时使用同一资源的数量。
 
-    参数：
-        初始值：正整数，表示初始可用名额及上限。默认 1。
-        启动方式：默认采用平台设置，可指定 "spawn"，与创建子进程的方式保持一致。
+    功能说明:
+        每次 acquire() 占用一个名额，release() 归还。
 
-    返回值：
-        返回进程有界信号量。使用 with 会在离开代码块时归还名额。
-        非法初始值或启动方式会抛出异常。macOS 上原生实现可能无法检测多余的 release()。
+    Args:
+        初始值 (int): 正整数，表示初始可用名额及上限。默认 1。
+        启动方式 (str | None): 默认采用平台设置，可指定 "spawn"，与创建子进程的方式保持一致。
+
+    Returns:
+        multiprocessing.synchronize.BoundedSemaphore: 返回进程有界信号量。使用 with 会在离开代码块时归还名额。非法初始值或启动方式会抛出异常。macOS 上原生实现可能无法检测多余的 release()。
     """
     if isinstance(初始值, bool) or not isinstance(初始值, int) or 初始值 < 1:
         raise ValueError("初始值必须是正整数")

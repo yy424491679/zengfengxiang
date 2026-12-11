@@ -3,15 +3,19 @@ from typing import Optional
 
 
 def 计算文件SHA256(文件路径: str) -> Optional[str]:
-    """功能说明:
-        分块读取文件，得到可以核对文件完整性的 SHA-256 十六进制摘要。
+    """分块读取文件，得到可以核对文件完整性的 SHA-256 十六进制摘要。
 
-    参数：
-        文件路径：要校验的文件。相对路径以当前工作目录为起点。
-    返回值：
-        成功返回 64 位小写十六进制字符串，文件不存在、无法读取或路径无效时返回 None。
+    功能说明:
+        逐块读取文件字节后计算摘要，可比较两个文件的内容是否一致。
+
+    Args:
+        文件路径 (str): 要校验的文件。相对路径以当前工作目录为起点。
+
+    Returns:
+        Optional[str]: 成功返回 64 位小写十六进制字符串，文件不存在、无法读取或路径无效时返回 None。
         空文件也有有效摘要。每次最多读取 1 MiB，适用于大文件。
-    示例：
+
+    Examples:
         >>> from zfx.文件 import 计算文件SHA256
         >>> from tempfile import TemporaryDirectory
         >>> from pathlib import Path

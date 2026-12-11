@@ -15,12 +15,17 @@ from ._Windows桌面 import _Windows桌面
 
 
 def 取系统桌面目录() -> str | None:
-    """功能说明:
-        读取当前用户的桌面位置。Windows 优先使用系统登记的路径，以支持 OneDrive 和其他重定向目录。
+    """读取当前用户的桌面位置。
 
-    Windows 优先使用系统登记的桌面位置，支持重定向到其他盘或 OneDrive。
-    系统查询失败或登记的目录不存在时，回退到 USERPROFILE 下的 Desktop。
-    其他系统沿用当前用户主目录下的 Desktop。目录不存在或无法访问时返回 None。
+    功能说明:
+        Windows 优先使用系统登记的路径，以支持 OneDrive 和其他重定向目录。
+
+        Windows 优先使用系统登记的桌面位置，支持重定向到其他盘或 OneDrive。
+        系统查询失败或登记的目录不存在时，回退到 USERPROFILE 下的 Desktop。
+        其他系统沿用当前用户主目录下的 Desktop。目录不存在或无法访问时返回 None。
+
+    Returns:
+        str | None: 当前用户可访问的桌面目录；无法确定时返回 None。
     """
     try:
         if os.name == "nt":

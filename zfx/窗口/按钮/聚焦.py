@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 聚焦(按钮对象: Any) -> bool:
-    """
+    """让按钮获得输入焦点。
+
     功能说明:
         让按钮获得输入焦点，适合窗口打开后让用户可以直接按回车触发按钮。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        聚焦成功返回 True，失败返回 False。
+    Returns:
+        bool: 聚焦成功返回 True，失败返回 False。
     """
     try:
         按钮对象.focus_set()

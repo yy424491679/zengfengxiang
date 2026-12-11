@@ -11,16 +11,16 @@ def 筛选键值对(
         - 它把字典里的常见操作单独封装好了，调用时不用自己反复写判断逻辑。
         - 当输入不符合要求时，函数会返回空字典或约定结果，避免程序因为异常中断。
 
-    参数
-        数据 (dict): 原始字典对象。
+    Args:
+        数据 (Dict[str, Any]): 原始字典对象。
         条件函数 (Callable[[str, Any], bool]): 筛选判断函数。
-        - 示例： lambda 键, 值: 键.startswith("user_")
-        - 示例： lambda 键, 值: isinstance(值, int)
+            - 示例： lambda 键, 值: 键.startswith("user_")
+            - 示例： lambda 键, 值: isinstance(值, int)
 
-    返回值
-        dict[str, Any]:
-        - 成功：返回筛选后的新字典；
-        - 失败：返回空字典 {}。"""
+    Returns:
+        Dict[str, Any]: 成功：返回筛选后的新字典；
+            - 失败：返回空字典 {}。
+    """
     try:
         if not isinstance(数据, dict):
             return {}

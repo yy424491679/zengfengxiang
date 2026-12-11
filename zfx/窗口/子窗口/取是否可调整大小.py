@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否可调整大小(子窗口对象: Any) -> Optional[bool]:
-    """
+    """判断子窗口当前是否允许用户拖动边框调整大小。
+
     功能说明:
-        判断子窗口当前是否允许用户拖动边框调整大小。
+        分别读取横向和纵向的拖动设置，仅当两个方向都可调整时返回 True。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        允许调整返回 True，不允许调整返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 允许调整返回 True，不允许调整返回 False。判断失败返回 None。
     """
     try:
         横向, 纵向 = 子窗口对象.resizable()

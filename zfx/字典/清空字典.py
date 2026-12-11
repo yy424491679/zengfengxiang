@@ -8,13 +8,13 @@ def 清空字典(数据: Dict[str, Any]) -> bool:
         - 它主要返回 True 或 False，适合直接写在 if 判断里控制后续流程。
         - 当输入不符合要求时，函数会直接返回 False，方便你快速判断这次操作有没有成功。
 
-    参数
-        数据 (dict): 需要被清空的字典对象。
+    Args:
+        数据 (Dict[str, Any]): 需要被清空的字典对象。
 
-    返回值
-        bool:
-        True  - 字典已成功清空（或原本为空）；
-        False - 传入对象不是字典或发生异常。"""
+    Returns:
+        bool: True  - 字典已成功清空（或原本为空）；
+            False - 传入对象不是字典或发生异常。
+    """
     try:
         if not isinstance(数据, dict):
             return False

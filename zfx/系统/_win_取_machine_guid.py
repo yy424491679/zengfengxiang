@@ -7,8 +7,13 @@ except Exception:
 
 
 def _win_取_machine_guid() -> Optional[str]:
-    """功能说明:
+    """获取 Windows 的 MachineGuid。
+
+    功能说明:
         读取 Windows 注册表中的机器标识，读取失败或系统不支持时返回 None。
+
+    Returns:
+        str | None: 读取到的标识文本；系统不支持或值为空时返回 None。
     """
     try:
         if winreg is None:

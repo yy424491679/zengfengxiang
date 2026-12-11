@@ -1,12 +1,18 @@
 def 打印_调试_普通打印(*args, **kwargs):
-    """功能说明:
-        按当前调试开关打印消息；关闭时略过整条输出。
+    """按当前调试开关打印消息；关闭时略过整条输出。
 
-    参数
+    功能说明:
+        开启调试时转交给 print，关闭时跳过本条输出。
+
+    Args:
+        *args (object): 按顺序打印的各个对象。
+        **kwargs (object): 传给 print 的关键字选项，可设置 sep、end、file 和 flush。
+
+    Returns:
+        None: 开关启用时打印内容，调用后返回 None。
+
+    Notes:
         args 是要显示的值，kwargs 可设置 sep、end、file 和 flush，含义与 print 相同。
-
-    返回值
-        返回 None。
     """
     if __package__:
         from . import zprint

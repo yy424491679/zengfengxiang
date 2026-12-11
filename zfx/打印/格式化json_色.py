@@ -2,37 +2,37 @@ import json
 
 
 def 格式化json_色(数据):
-    r"""
+    r"""智能打印“带缩进、带颜色”的 JSON 数据到控制台：
+
     功能说明:
-        智能打印“带缩进、带颜色”的 JSON 数据到控制台：
         - 如果传入的是 Python 对象（dict / list），直接格式化打印；
         - 如果传入的是 JSON 字符串（哪怕一行），先解析再打印；
         - 同一缩进层级的内容使用固定颜色，方便开发者快速分辨层级结构。
 
-    参数：
-        数据 (str | dict | list):
-            - dict / list：已解析好的 Python 对象；
-            - str：合法的 JSON 文本。若非合法 JSON，将提示并返回 False。
+    Args:
+        数据 (str | dict | list): 要解析或格式化输出的内容。
+            dict / list：已解析好的 Python 对象；
+            str：合法的 JSON 文本。若非合法 JSON，将提示并返回 False。
 
-    内部逻辑：
-        1) isinstance 判断是否为 str；
-        2) 若为 str，尝试 json.loads 解析；
-        3) 使用 json.dumps(indent=4, ensure_ascii=False) 生成格式化文本；
-        4) 按行拆分，通过前导空格数计算缩进层级；
-        5) 使用预设的 ANSI 颜色列表，根据层级选择颜色并逐行打印；
-        6) 捕获 TypeError（含不可序列化类型）及其它异常并返回 False。
-
-    颜色规则（内部固定，调用方不可配置）：
-        - 以缩进层级为索引，在颜色列表中取对应颜色；
-        - 层级超过颜色列表长度时，会按列表长度循环取色；
-        - 不同缩进层级的行颜色不同，同一层级颜色相同。
-
-    返回值：
-        bool：
+    Returns:
+        bool:
             - 打印成功：True
             - 解析或序列化出错：False
 
-    注意：
+    Notes:
+        内部逻辑：
+            1) isinstance 判断是否为 str；
+            2) 若为 str，尝试 json.loads 解析；
+            3) 使用 json.dumps(indent=4, ensure_ascii=False) 生成格式化文本；
+            4) 按行拆分，通过前导空格数计算缩进层级；
+            5) 使用预设的 ANSI 颜色列表，根据层级选择颜色并逐行打印；
+            6) 捕获 TypeError（含不可序列化类型）及其它异常并返回 False。
+
+        颜色规则（内部固定，调用方不可配置）：
+            - 以缩进层级为索引，在颜色列表中取对应颜色；
+            - 层级超过颜色列表长度时，会按列表长度循环取色；
+            - 不同缩进层级的行颜色不同，同一层级颜色相同。
+
         - 只负责打印，不修改输入；
         - 想得到格式化字符串请直接用 json.dumps(数据, indent=4, ensure_ascii=False)；
         - 含 datetime/Decimal/自定义对象时请先转换为基础类型；

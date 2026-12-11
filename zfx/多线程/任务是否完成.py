@@ -4,13 +4,16 @@ from concurrent.futures import Future
 
 
 def 任务是否完成(任务: Future) -> bool:
-    """功能说明:
-        立即查看任务是否已结束。正常返回、执行失败和取消都算结束。
+    """立即查看任务是否已结束。
 
-    参数：
-        任务：要检查的原生 Future。
-    返回值：
-        结束返回 True；排队中或运行中返回 False。需要结果时可调用 取任务结果。
+    功能说明:
+        正常返回、执行失败和取消都算结束。
+
+    Args:
+        任务 (Future): 要检查的原生 Future。
+
+    Returns:
+        bool: 结束返回 True；排队中或运行中返回 False。需要结果时可调用 取任务结果。
         检查只反映此刻的状态，任务可在下一刻结束。
     """
     return 任务.done()

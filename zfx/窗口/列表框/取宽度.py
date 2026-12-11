@@ -4,17 +4,16 @@ from typing import Any, Optional
 
 
 def 取宽度(列表框对象: Any) -> Optional[int]:
-    """
+    """获取列表框当前设置的显示宽度。
+
     功能说明:
-        获取列表框当前设置的显示宽度。
+        读取列表框的 width 配置，结果以字符宽度计，可用于还原布局设置。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        成功时返回宽度整数。
-        获取失败返回 None。
+    Returns:
+        int | None: 成功时返回宽度整数。获取失败返回 None。
     """
     try:
         return int(列表框对象.cget("width"))

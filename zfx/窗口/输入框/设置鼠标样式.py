@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置鼠标样式(输入框对象: Any, 样式: str = "xterm") -> bool:
-    """
+    """设置鼠标移动到输入框上时显示的样式。
+
     功能说明:
         设置鼠标移动到输入框上时显示的样式，适合区分文本输入、等待、普通箭头等状态。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
-        样式:
-            鼠标样式名称，例如 "xterm"、"arrow"、"hand2"、"watch"。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
+        样式 (str): 鼠标样式名称，例如 "xterm"、"arrow"、"hand2"、"watch"。 默认值为 'xterm'。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         输入框对象.configure(cursor=str(样式))

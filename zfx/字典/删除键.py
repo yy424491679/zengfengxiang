@@ -11,14 +11,14 @@ def 删除键(
         - 它主要返回 True 或 False，适合直接写在 if 判断里控制后续流程。
         - 当输入不符合要求时，函数会直接返回 False，方便你快速判断这次操作有没有成功。
 
-    参数
-        数据 (dict): 目标字典对象。
-        键: 需要删除的键，内部将转换为字符串。
+    Args:
+        数据 (Dict[str, Any]): 目标字典对象。
+        键 (Any): 需要删除的键，内部将转换为字符串。
 
-    返回值
-        bool:
-        True  - 键存在且已成功删除；
-        False - 键不存在、数据非法或发生异常。"""
+    Returns:
+        bool: True  - 键存在且已成功删除；
+            False - 键不存在、数据非法或发生异常。
+    """
     try:
         if not isinstance(数据, dict):
             return False

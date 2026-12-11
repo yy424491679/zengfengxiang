@@ -1,12 +1,18 @@
 def 打印_调试_强制打印(*args, **kwargs):
-    """功能说明:
-        始终输出一条消息，即使已经关闭了普通调试输出。
+    """始终输出一条消息，即使已经关闭了普通调试输出。
 
-    参数
+    功能说明:
+        即便普通调试输出已经关闭，也会把给定内容交给 print。
+
+    Args:
+        *args (object): 按顺序打印的各个对象。
+        **kwargs (object): 传给 print 的关键字选项，可设置 sep、end、file 和 flush。
+
+    Returns:
+        None: 无论调试开关是否开启都打印内容，完成后返回 None。
+
+    Notes:
         args 是要显示的值，kwargs 可设置 sep、end、file 和 flush，含义与 print 相同。
-
-    返回值
-        返回 None。
     """
     print(*args, **kwargs)
 

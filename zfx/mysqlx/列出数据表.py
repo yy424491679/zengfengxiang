@@ -2,10 +2,16 @@ from pymysql.connections import Connection
 
 
 def 列出数据表(连接: Connection) -> list[str]:
-    """功能说明:
+    """列出当前数据库中可见的普通数据表名称，按名称排序；视图不在结果中。
+
+    功能说明:
         列出当前数据库中可见的普通数据表名称，按名称排序；视图不在结果中。
 
-    返回值：表名列表。空库返回 []。没有选择数据库时也会得到空列表。查询异常直接抛出。
+    Args:
+        连接 (Connection): 执行本次数据库操作的 PyMySQL 连接。
+
+    Returns:
+        list[str]: 表名列表。空库返回 []。没有选择数据库时也会得到空列表。查询异常直接抛出。
     """
     with 连接.cursor() as 游标:
         游标.execute("SELECT TABLE_NAME FROM information_schema.TABLES "

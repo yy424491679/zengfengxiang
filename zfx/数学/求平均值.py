@@ -2,8 +2,7 @@ from typing import Iterable, SupportsFloat, Optional
 
 
 def 求平均值(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
-    """
-    计算数值序列的算术平均值。
+    """计算数值序列的算术平均值。
 
     功能说明:
         - 支持任意可迭代的数值序列，如 list、tuple、set、生成器等。
@@ -12,15 +11,14 @@ def 求平均值(数据序列: Iterable[SupportsFloat]) -> Optional[float]:
         - 不打印错误信息，适合作为底层数学工具函数使用。
         - 返回 float 类型结果，确保类型一致性。
 
-    参数
+    Args:
         数据序列 (Iterable[SupportsFloat]): 任意可迭代的数值序列。
 
-    返回值
-        float | None:
-            - 成功：返回平均值（float）。
+    Returns:
+        Optional[float]: 成功：返回平均值（float）。
             - 失败：返回 None（如输入不可转换或序列为空）。
 
-    使用说明
+    Notes:
         - 若需要加权平均，可在此基础上扩展。
         - 若需要高精度平均值，可结合 Decimal 使用。
     """

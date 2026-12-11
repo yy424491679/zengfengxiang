@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取值(单选框对象: Any) -> Optional[str]:
-    """
+    """获取这个单选框被选中时会保存到变量里的值。
+
     功能说明:
         获取这个单选框被选中时会保存到变量里的值，适合检查显示文字和实际值是否对应。
 
-    参数:
-        单选框对象:
-            单选框.添加() 返回的第一个值，也就是单选框控件对象。
+    Args:
+        单选框对象 (tk.Radiobutton): 单选框.添加() 返回的第一个值，也就是单选框控件对象。
 
-    返回:
-        成功时返回单选框的值；失败时返回 None。
+    Returns:
+        str | None: 成功时返回单选框的值。失败时返回 None。
     """
     try:
         return str(单选框对象.cget("value"))

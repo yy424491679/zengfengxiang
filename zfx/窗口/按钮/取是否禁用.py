@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否禁用(按钮对象: Any) -> Optional[bool]:
-    """
+    """判断按钮当前是否处于禁用状态。
+
     功能说明:
         判断按钮当前是否处于禁用状态，适合决定是否允许用户继续点击。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        禁用返回 True，未禁用返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 禁用返回 True，未禁用返回 False。判断失败返回 None。
     """
     try:
         return str(按钮对象.cget("state")) == "disabled"

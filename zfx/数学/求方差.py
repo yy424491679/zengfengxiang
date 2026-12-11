@@ -6,8 +6,7 @@ def 求方差(
     *,
     样本: bool = False
 ) -> Optional[float]:
-    """
-    计算数值序列的方差。
+    """计算数值序列的方差。
 
     功能说明:
         - 支持任意可迭代数值序列。
@@ -15,12 +14,12 @@ def 求方差(
         - 默认计算总体方差（除以 n），若样本=True，则计算样本方差（除以 n-1）。
         - 输入为空或转换失败时返回 None。
 
-    参数
+    Args:
         数据序列 (Iterable[SupportsFloat]): 任意可迭代的数值序列。
-        样本 (bool, optional): 是否计算样本方差（除以 n-1）。默认 False。
+        样本 (bool): 是否计算样本方差(除以 n-1)。默认 False。
 
-    返回值
-        float | None: 成功返回方差，失败返回 None。
+    Returns:
+        Optional[float]: 成功返回方差，失败返回 None。
     """
     try:
         数列: List[float] = [float(x) for x in 数据序列]

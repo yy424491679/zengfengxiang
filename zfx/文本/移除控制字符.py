@@ -2,9 +2,22 @@ from unicodedata import category
 
 
 def 移除控制字符(文本: str, *, 保留换行: bool = True, 保留制表: bool = True) -> str:
-    """功能说明:
-        删除 Unicode 的 Cc 类控制字符，如空字符、响铃和 DEL。默认保留 CR、LF 以及水平制表符 TAB，可分别关闭。
+    """删除 Unicode 的 Cc 类控制字符，如空字符、响铃和 DEL。
+
+    功能说明:
+        默认保留 CR、LF 以及水平制表符 TAB，可分别关闭。
         只处理 Cc 类，保留表情中的零宽连接符（ZWJ）、变体选择符等格式字符，Unicode 行分隔符 U+2028 等也不在 Cc 类。
+
+    Args:
+        文本 (str): 需要处理的原始字符串。
+        保留换行 (bool): 是否保留原有的换行符。
+        保留制表 (bool): 是否保留水平制表符。
+
+    Returns:
+        str: 删除选定控制字符后的文本。
+
+    Raises:
+        TypeError: 文本必须是字符串；保留换行和保留制表应为布尔值。
     """
     if not isinstance(文本, str):
         raise TypeError("文本必须是字符串")

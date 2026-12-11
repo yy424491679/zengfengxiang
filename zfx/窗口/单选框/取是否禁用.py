@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 取是否禁用(单选框对象: Any) -> bool:
-    """
+    """判断单选框当前是否被禁用。
+
     功能说明:
         判断单选框当前是否被禁用，适合决定是否允许用户选择某个选项。
 
-    参数:
-        单选框对象:
-            单选框.添加() 返回的第一个值，也就是单选框控件对象。
+    Args:
+        单选框对象 (tk.Radiobutton): 单选框.添加() 返回的第一个值，也就是单选框控件对象。
 
-    返回:
-        单选框被禁用返回 True，否则返回 False。
+    Returns:
+        bool: 单选框被禁用返回 True，否则返回 False。控件或变量读取失败时返回 False。
     """
     try:
         return str(单选框对象.cget("state")) == "disabled"

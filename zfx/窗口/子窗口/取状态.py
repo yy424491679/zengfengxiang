@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取状态(子窗口对象: Any) -> Optional[str]:
-    """
+    """获取子窗口当前显示状态。
+
     功能说明:
         获取子窗口当前显示状态，适合判断子窗口是正常显示、最小化、隐藏还是最大化。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        成功时返回状态字符串，常见结果有 "normal"、"iconic"、"withdrawn"、"zoomed"；失败返回 None。
+    Returns:
+        str | None: 成功时返回状态字符串，常见结果有 "normal"、"iconic"、"withdrawn"、"zoomed"。失败返回 None。
     """
     try:
         return str(子窗口对象.state())

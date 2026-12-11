@@ -2,8 +2,7 @@ from typing import Any, List
 
 
 def 验证_无空元素(序列: List[Any]) -> bool:
-    """
-    验证序列中是否不存在空元素。
+    """验证序列中是否不存在空元素。
 
     功能说明:
         - 判断序列中的每个元素是否为“非空”。
@@ -19,10 +18,10 @@ def 验证_无空元素(序列: List[Any]) -> bool:
         - 所有元素都非空则返回 True。
         - 遇到异常返回 False。
 
-    参数
-        序列 (list): 需要验证的序列。
+    Args:
+        序列 (List[Any]): 需要验证的序列。
 
-    返回值
+    Returns:
         bool: 若所有元素都非空返回 True，否则返回 False。
     """
     try:

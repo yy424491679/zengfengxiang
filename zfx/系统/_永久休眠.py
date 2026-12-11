@@ -5,8 +5,13 @@ from typing import NoReturn
 
 
 def _永久休眠() -> NoReturn:
-    """功能说明:
+    """让当前执行线程停留在持续等待状态。
+
+    功能说明:
         让当前执行流程持续等待；演示只模拟有限的等待轮次。
+
+    Returns:
+        NoReturn: 持续等待，不会正常返回。
     """
     for _ in repeat(None):
         try:

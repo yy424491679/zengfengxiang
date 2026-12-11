@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取父容器(控件对象: Any) -> Optional[Any]:
-    """
+    """获取控件所在的父容器。
+
     功能说明:
         获取控件所在的父容器，适合知道某个按钮、标签、输入框放在哪个窗口或框架里。
 
-    参数:
-        控件对象:
-            要读取父容器的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取父容器的控件对象。
 
-    返回:
-        成功时返回父容器对象，失败返回 None。
+    Returns:
+        Any | None: 成功时返回父容器对象，失败返回 None。
     """
     try:
         父容器路径 = 控件对象.winfo_parent()

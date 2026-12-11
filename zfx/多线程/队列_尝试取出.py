@@ -4,20 +4,23 @@ from typing import Any
 
 
 def 队列_尝试取出(队列, 超时秒数: float | None = 0) -> tuple[bool, Any]:
-    """功能说明:
+    """从线程队列或进程队列读取一条消息，同时报告是否真的读到了数据。
+
+    功能说明:
         从线程队列或进程队列读取一条消息，同时报告是否真的读到了数据。
 
-    参数：
-        队列：支持 get(block=False) 和 get(timeout=秒数) 的队列，例如
+    Args:
+        队列 (queue.Queue): 支持 get(block=False) 和 get(timeout=秒数) 的队列，例如
             queue.Queue 或 multiprocessing.Queue。
-        超时秒数：默认 0，立即尝试。正数表示最多等待的秒数，None 表示持续等待。
+        超时秒数 (float | None): 默认 0，立即尝试。正数表示最多等待的秒数，None 表示持续等待。
 
-    返回值：
-        读到消息时返回 (True, 消息)，包括有效消息 (True, None)。
+    Returns:
+        tuple[bool, Any]: 读到消息时返回 (True, 消息)，包括有效消息 (True, None)。
         队列为空且等待时限已到时返回 (False, None)。该结果只反映本次读取。
-    异常：
-        超时类型不正确会抛出 TypeError，负数、无穷大、非数值 NaN 会抛出 ValueError。
-        已关闭的进程队列、损坏的通道及反序列化错误会按底层队列的规则抛出。
+
+    Raises:
+        TypeError: 超时类型不正确会抛出 TypeError，负数、无穷大、非数值 NaN 会抛出 ValueError。
+        ValueError: 超时类型不正确会抛出 TypeError，负数、无穷大、非数值 NaN 会抛出 ValueError。
     """
     if 超时秒数 is not None:
         if isinstance(超时秒数, bool) or not isinstance(超时秒数, (int, float)):

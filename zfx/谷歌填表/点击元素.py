@@ -1,14 +1,14 @@
 def 点击元素(元素对象):
-    """
+    """点击指定的元素。
+
     功能说明:
         点击指定的元素。
 
-    参数：
-        - 元素对象: 已获取的网页元素对象。
+    Args:
+        元素对象 (selenium.webdriver.remote.webelement.WebElement): 已获取的网页元素对象。
 
-    返回值：
-        - 成功返回 True。
-        - 失败返回 False。
+    Returns:
+        bool: 成功返回 True；失败返回 False。
     """
     try:
         # 执行点击操作

@@ -4,17 +4,16 @@ from typing import Any
 
 
 def 居中(子窗口对象: Any) -> bool:
-    """
+    """把子窗口移动到屏幕中间。
+
     功能说明:
         把子窗口移动到屏幕中间，适合在子窗口创建后或调整大小后重新摆正位置。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        居中成功返回 True。
-        居中失败返回 False。
+    Returns:
+        bool: 居中成功返回 True。居中失败返回 False。
     """
     try:
         子窗口对象.update_idletasks()

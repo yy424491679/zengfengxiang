@@ -1,14 +1,15 @@
 def 截图并保存(驱动器对象, 文件路径):
-    """
+    """对当前页面截图并保存为文件。
+
     功能说明:
         对当前页面截图并保存为文件。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
-        - 文件路径: 保存截图的文件路径（包括文件名和扩展名，如 'screenshot.png'）。
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
+        文件路径 (str): 保存截图的文件路径（包括文件名和扩展名，如 'screenshot.png'）。
 
-    返回值：
-        - 成功返回 True，失败返回 False。
+    Returns:
+        bool: 成功返回 True，失败返回 False。
     """
     try:
         # 截图并保存到指定路径

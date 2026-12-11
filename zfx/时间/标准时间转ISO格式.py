@@ -9,11 +9,11 @@ def 标准时间转ISO格式(时间字符串: str) -> str | None:
         - ISO 格式更适合接口传输和程序之间交换时间数据。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间字符串: 标准时间字符串。
+    Args:
+        时间字符串 (str): 标准时间字符串。
 
-    返回值
-        成功时返回 ISO 格式时间字符串；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回 ISO 格式时间字符串；失败时返回 ``None``。
     """
     try:
         时间对象 = datetime.strptime(时间字符串.strip(), "%Y-%m-%d %H:%M:%S")

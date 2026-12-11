@@ -24,6 +24,7 @@ if _TYPE_CHECKING:
     from . import 文本 as 文本
     from . import 文本处理 as 文本处理
     from . import 文本文件 as 文本文件
+    from . import 日志 as 日志
     from . import 时间 as 时间
     from . import 目录 as 目录
     from . import 窗口 as 窗口
@@ -57,6 +58,7 @@ __all__ = [
     "文本",
     "文本处理",
     "文本文件",
+    "日志",
     "时间",
     "目录",
     "窗口",
@@ -73,6 +75,20 @@ __all__ = [
 
 
 def __getattr__(名称):
+    """第一次访问某个分类时加载并缓存其模块。
+
+    功能说明:
+        例如访问 zfx.日志 时才导入日志分类，后续访问复用同一个模块。
+
+    Args:
+        名称 (str): 要读取的分类名称。
+
+    Returns:
+        ModuleType: 对应的分类模块。
+
+    Raises:
+        AttributeError: 没有该名称的公共分类。
+    """
     if 名称 not in __all__ and 名称 != "playwright":
         raise AttributeError(f"模块 {__name__!r} 没有属性 {名称!r}")
     分类 = _导入模块("." + 名称, __name__)
@@ -81,4 +97,12 @@ def __getattr__(名称):
 
 
 def __dir__():
+    """列出顶层模块当前可见的属性和分类名称。
+
+    功能说明:
+        dir(zfx) 会同时显示尚未加载的分类，方便交互式查看。
+
+    Returns:
+        list[str]: 排序后的属性名称。
+    """
     return sorted(set(globals()) | set(__all__) | {"playwright"})

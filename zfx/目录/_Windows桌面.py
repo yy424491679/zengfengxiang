@@ -4,9 +4,13 @@ from uuid import UUID
 
 
 def _Windows桌面():
-    """功能说明:
+    """读取 Windows 登记的桌面位置。
+
+    功能说明:
         查询 Windows 为当前用户登记的桌面目录，包括手动移到其他磁盘的桌面。
 
+    Returns:
+        Path | None: 查询成功返回桌面路径，无法查询时返回 None。
     """
     桌面标识 = UUID("B4BFCC3A-DB2C-424C-B029-7FE99A87C641").bytes_le
     标识缓冲 = (ctypes.c_ubyte * 16).from_buffer_copy(桌面标识)

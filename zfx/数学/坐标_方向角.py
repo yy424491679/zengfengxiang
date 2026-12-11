@@ -8,8 +8,7 @@ def 坐标_方向角(
     x2: SupportsFloat,
     y2: SupportsFloat,
 ) -> Optional[float]:
-    """
-    计算从起点指向终点的方向角（0~360 度，以正北为 0 度）。
+    """计算从起点指向终点的方向角（0~360 度，以正北为 0 度）。
 
     功能说明:
         - 基于平面坐标 (x, y) 计算从起点 -> 终点的朝向角度。
@@ -25,16 +24,16 @@ def 坐标_方向角(
         - 所有输入会尝试转换为浮点数；若任意值无法转换，则返回 None。
         - 本函数不抛出异常，适合作为底层数学/坐标工具函数。
 
-    参数
+    Args:
         x1 (SupportsFloat): 起点的 X 坐标，可为 int/float/数值字符串等。
         y1 (SupportsFloat): 起点的 Y 坐标。
         x2 (SupportsFloat): 终点的 X 坐标。
         y2 (SupportsFloat): 终点的 Y 坐标。
 
-    返回值
-        float | None: 成功返回方向角（单位：度，范围 0~360），失败返回 None。
+    Returns:
+        Optional[float]: 成功返回方向角（单位：度，范围 0~360），失败返回 None。
 
-    使用说明
+    Notes:
         - 内部使用 `math.atan2(dy, dx)` 计算相对 +X 轴逆时针角度，
           再转换为以“正北”为 0 度的表示方式：
               原始角度 = atan2(dy, dx)（弧度）

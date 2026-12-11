@@ -3,8 +3,16 @@ from typing import Any
 
 
 def _取变量(复选框变量: Any) -> Any:
-    """功能说明:
+    """从创建控件时返回的结果中取出绑定变量。
+
+    功能说明:
         从创建控件时返回的结果中取出绑定变量，供后续读取或修改选中状态。
+
+    Args:
+        复选框变量 (tk.BooleanVar | tuple | list): 勾选状态变量，或包含该变量的创建结果。
+
+    Returns:
+        Any: 组合输入取第二项。其他输入原样返回。
     """
     if isinstance(复选框变量, (tuple, list)) and len(复选框变量) >= 2:
         return 复选框变量[1]

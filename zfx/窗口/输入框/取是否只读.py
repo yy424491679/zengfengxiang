@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否只读(输入框对象: Any) -> Optional[bool]:
-    """
+    """判断输入框是否处于只读状态。
+
     功能说明:
         判断输入框是否处于只读状态，适合检查路径框、结果框是否禁止手动修改。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        只读返回 True，不是只读返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 只读返回 True，不是只读返回 False。判断失败返回 None。
     """
     try:
         return str(输入框对象.cget("state")) == "readonly"

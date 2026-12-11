@@ -2,8 +2,7 @@ from typing import Any, List, Tuple
 
 
 def 取中位数(序列: List[Any]) -> Tuple[Any, bool]:
-    """
-    获取序列的中位数（不修改原序列）。
+    """获取序列的中位数（不修改原序列）。
 
     功能说明:
         - 中位数是排序后的序列中处于中间位置的值。
@@ -11,15 +10,14 @@ def 取中位数(序列: List[Any]) -> Tuple[Any, bool]:
         - 当数量为偶数时，取中间两个数的平均值。
         - 适用于数值类型的列表。
 
-    参数
-        序列 (list): 需要计算的数值序列。
+    Args:
+        序列 (List[Any]): 需要计算的数值序列。
 
-    返回值
-        tuple:
-            - 任意类型: 中位数的值；失败则为 None。
+    Returns:
+        Tuple[Any, bool]: 任意类型: 中位数的值；失败则为 None。
             - bool: 成功返回 True，失败返回 False。
 
-    示例:
+    Examples:
         1) 奇数个元素：
             原序列 = [3, 1, 5]
             排序后 = [1, 3, 5]

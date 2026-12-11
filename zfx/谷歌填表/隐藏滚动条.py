@@ -1,14 +1,14 @@
 def 隐藏滚动条(驱动器对象):
-    """
+    """使用 JavaScript 隐藏页面的滚动条。
+
     功能说明:
         使用 JavaScript 隐藏页面的滚动条。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
 
-    返回值：
-        - 成功返回 True，表示滚动条已被隐藏。
-        - 如果发生异常，返回 False。
+    Returns:
+        bool: 成功返回 True，表示滚动条已被隐藏；如果发生异常，返回 False。
     """
     try:
         # 使用 JavaScript 隐藏滚动条

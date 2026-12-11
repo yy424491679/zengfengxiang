@@ -11,11 +11,11 @@ def 是否闰年(年份: int | None = None) -> bool:
         - 闰年通常 2 月有 29 天。
         - 年份不合法时，函数返回 ``False``。
 
-    参数
-        年份: 要判断的年份；不传时默认当前年份。
+    Args:
+        年份 (int | None): 要判断的年份；不传时默认当前年份。
 
-    返回值
-        是闰年返回 ``True``，否则返回 ``False``。
+    Returns:
+        bool: 是闰年返回 ``True``，否则返回 ``False``。
     """
     try:
         if 年份 is None:

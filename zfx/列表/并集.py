@@ -2,8 +2,7 @@ from typing import Any, List, Tuple
 
 
 def 并集(序列1: List[Any], 序列2: List[Any]) -> Tuple[List[Any], bool]:
-    """
-    获取两个序列的并集（顺序稳定）。
+    """获取两个序列的并集（顺序稳定）。
 
     功能说明:
         - 返回两个序列中所有不同元素组成的新序列。
@@ -11,13 +10,12 @@ def 并集(序列1: List[Any], 序列2: List[Any]) -> Tuple[List[Any], bool]:
         - 不修改原序列。
         - 成功返回 (并集列表, True)，失败返回 ([], False)。
 
-    参数
-        序列1 (list): 第一个序列。
-        序列2 (list): 第二个序列。
+    Args:
+        序列1 (List[Any]): 第一个序列。
+        序列2 (List[Any]): 第二个序列。
 
-    返回值
-        tuple:
-            - list: 并集后的新序列。若失败则为空列表。
+    Returns:
+        Tuple[List[Any], bool]: list: 并集后的新序列。若失败则为空列表。
             - bool: 是否成功。
     """
     try:

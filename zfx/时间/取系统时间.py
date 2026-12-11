@@ -9,8 +9,8 @@ def 取系统时间():
         - 适合直接拿来写日志、做时间记录、生成报表时间。
         - 如果极少数情况下获取失败，函数会返回 ``False``。
 
-    返回值
-        成功时返回当前系统时间字符串；失败时返回 ``False``。
+    Returns:
+        str | Literal[False]: 成功时返回当前系统时间字符串；失败时返回 ``False``。
     """
     try:
         系统时间 = datetime.now().strftime("%Y-%m-%d %H:%M:%S")

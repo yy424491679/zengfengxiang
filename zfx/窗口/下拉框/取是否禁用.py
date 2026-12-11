@@ -4,18 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否禁用(下拉框对象: Any) -> Optional[bool]:
-    """
+    """判断下拉框当前是否被禁用。
+
     功能说明:
         判断下拉框当前是否被禁用，适合检查用户现在能不能操作这个下拉框。
 
-    参数:
-        下拉框对象:
-            由 下拉框.添加() 创建出来的下拉框对象。
+    Args:
+        下拉框对象 (ttk.Combobox): 由 下拉框.添加() 创建出来的下拉框对象。
 
-    返回:
-        被禁用返回 True。
-        没有被禁用返回 False。
-        判断失败返回 None。
+    Returns:
+        bool | None: 被禁用返回 True。没有被禁用返回 False。判断失败返回 None。
     """
     try:
         return str(下拉框对象.cget("state")) == "disabled"

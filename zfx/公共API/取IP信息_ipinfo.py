@@ -2,11 +2,17 @@ import requests
 
 
 def 取IP信息_ipinfo() -> dict | None:
-    """
+    """获取当前出口公网 IP 及地理位置信息（通过 ipinfo.io 接口）。
+
     功能说明:
         获取当前出口公网 IP 及地理位置信息（通过 ipinfo.io 接口）。
 
-    使用说明：
+    Returns:
+        dict | None:
+            - 成功时返回包含出口 IP 与地理信息的字典。
+            - 失败时返回 None。
+
+    Notes:
         访问 ipinfo.io 提供的全球公共接口:
             https://ipinfo.io/json
 
@@ -23,11 +29,6 @@ def 取IP信息_ipinfo() -> dict | None:
 
         该接口由 ipinfo.io 官方提供，无需认证，全球可访问。
         若请求失败或响应异常，函数返回 None。
-
-    返回值
-        dict | None:
-            - 成功时返回包含出口 IP 与地理信息的字典。
-            - 失败时返回 None。
     """
     url = "https://ipinfo.io/json"
     try:

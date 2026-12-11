@@ -10,14 +10,24 @@ from .._mysql写入 import _写入会话
 
 
 def 执行写入(连接: Connection, SQL: str, 参数=None) -> int:
-    """功能说明:
-        执行一条参数化的 INSERT、UPDATE 或 DELETE，返回 MySQL 报告的受影响行数。
+    """执行一条参数化的 INSERT、UPDATE 或 DELETE，返回 MySQL 报告的受影响行数。
 
-    只接受以 INSERT、UPDATE、DELETE 或 REPLACE 开头的单条 DML。
-    参数：SQL 由程序提供。使用 %s 或 %(名字)s 绑定值，单个值写成 (值,)。
-    参数可以省略。表名及字段名需要由程序选定，或通过 引用标识符 单独处理。
-    以连接当前事务为准，本函数不会显式提交或回滚。遇到断线绝不自动重写。
-    发生错误时直接抛出驱动异常，便于区分连接故障、SQL 错误和正常结果。
+    功能说明:
+        只接受以 INSERT、UPDATE、DELETE 或 REPLACE 开头的单条 DML。
+
+    Args:
+        连接 (Connection): 执行本次数据库操作的 PyMySQL 连接。
+        SQL (str): 由程序提供的 SQL 语句，参数值通过单独的占位符绑定。
+        参数 (Sequence | Mapping | None): 与 SQL 占位符对应的位置参数或命名参数；单个位置值可写成 (值,)。
+
+    Returns:
+        int: 此次写入受影响的行数。
+
+    Notes:
+        SQL 由程序提供。使用 %s 或 %(名字)s 绑定值，单个值写成 (值,)。
+        参数可以省略。表名及字段名需要由程序选定，或通过 引用标识符 单独处理。
+        以连接当前事务为准，本函数不会显式提交或回滚。遇到断线绝不自动重写。
+        发生错误时直接抛出驱动异常，便于区分连接故障、SQL 错误和正常结果。
     """
     _写入会话(连接).检查写入语句(SQL)
     with 连接.cursor() as 游标:

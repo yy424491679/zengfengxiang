@@ -11,9 +11,17 @@ else:
 
 
 def 编码_UTF32解码(utf32_bytes):
-    """功能说明:
+    """按 UTF-32 读取字节串并还原文字。
+
+    功能说明:
         按 UTF-32 读取字节串并还原文字。无法解码时返回 None。
         保留旧函数名和关键字参数，详细参数与返回值可用 help() 查看。
+
+    Args:
+        utf32_bytes (bytes): UTF-32 编码的字节序列。
+
+    Returns:
+        str | None: 解码后的字符串 (str)。失败则返回 None
     """
     return _实现(utf32_bytes)
 

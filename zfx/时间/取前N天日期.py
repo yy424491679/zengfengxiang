@@ -10,11 +10,11 @@ def 取前N天日期(天数: int) -> str | None:
         - 返回格式固定为 ``YYYY-MM-DD``。
         - 如果天数不是整数，函数返回 ``None``。
 
-    参数
-        天数: 要往前推的天数。
+    Args:
+        天数 (int): 要往前推的天数。
 
-    返回值
-        成功时返回日期字符串；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回日期字符串；失败时返回 ``None``。
     """
     try:
         return (datetime.now() - timedelta(days=天数)).strftime("%Y-%m-%d")

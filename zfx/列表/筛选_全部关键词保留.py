@@ -2,8 +2,7 @@ from typing import Any, List, Tuple
 
 
 def 筛选_全部关键词保留(序列: List[Any], 关键词列表: List[str]) -> Tuple[List[Any], bool]:
-    """
-    从序列中筛选出必须包含所有关键词的元素（AND 条件，不修改原序列）。
+    """从序列中筛选出必须包含所有关键词的元素（AND 条件，不修改原序列）。
 
     功能说明:
         - 元素会统一转成字符串进行关键词匹配。
@@ -11,13 +10,13 @@ def 筛选_全部关键词保留(序列: List[Any], 关键词列表: List[str]) 
         - 若关键词列表为空，返回空列表（无条件无法判断）。
         - 原序列保持不变。
 
-    参数
-        序列 (list): 要筛选的原始序列。
-        关键词列表 (list[str]): 多个关键词组成的列表，每个都必须命中。
+    Args:
+        序列 (List[Any]): 要筛选的原始序列。
+        关键词列表 (List[str]): 多个关键词组成的列表，每个都必须命中。
 
-    返回值
-        list: 只保留同时包含所有关键词的元素；失败时为空列表。
-        bool: 是否成功；成功为 True，失败为 False。
+    Returns:
+        Tuple[List[Any], bool]: 只保留同时包含所有关键词的元素；失败时为空列表。
+            bool: 是否成功；成功为 True，失败为 False。
     """
     try:
         if not isinstance(关键词列表, list) or not 关键词列表:

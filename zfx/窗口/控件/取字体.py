@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取字体(控件对象: Any) -> Optional[str]:
-    """
+    """获取控件当前字体设置。
+
     功能说明:
         获取控件当前字体设置，适合检查按钮、标签、输入框等控件的字体样式。
 
-    参数:
-        控件对象:
-            要读取字体的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取字体的控件对象。
 
-    返回:
-        成功时返回字体设置字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回字体设置字符串，失败返回 None。
     """
     try:
         return str(控件对象.cget("font"))

@@ -7,29 +7,31 @@ def 更新_清空数据表(
     连接对象,
     表名: str,
 ) -> bool:
-    """
+    """清空指定 MySQL 表中的所有数据（TRUNCATE TABLE）。
+
     功能说明:
         清空指定 MySQL 表中的所有数据（TRUNCATE TABLE）。
 
-    使用说明：
-        - 使用 TRUNCATE TABLE 语句清空整张表的数据；
-        - 会重置自增主键（AUTO_INCREMENT）；
-        - 不可回滚（在大多数 MySQL 配置下）；
-        - 执行成功返回 True，失败返回 False；
-        - 游标在函数内部创建并自动释放。
-
-    ⚠ 风险提示:
-        - 本函数会永久删除整张表的所有数据；
-        - 调用前请务必确认业务逻辑无误。
-
-    参数：
-        连接对象: 已建立的 MySQL 数据库连接对象。
+    Args:
+        连接对象 (pymysql.connections.Connection): 已建立的 MySQL 数据库连接对象。
         表名 (str): 要清空的表名（仅允许字母、数字、下划线）。
 
-    返回值：
+    Returns:
         bool:
             - True  : 表清空成功。
             - False : 操作失败或发生异常。
+
+    Notes:
+            - 使用 TRUNCATE TABLE 语句清空整张表的数据；
+            - 会重置自增主键（AUTO_INCREMENT）；
+            - 不可回滚（在大多数 MySQL 配置下）；
+            - 执行成功返回 True，失败返回 False；
+            - 游标在函数内部创建并自动释放。
+
+
+        ⚠ 风险提示:
+            - 本函数会永久删除整张表的所有数据；
+            - 调用前请务必确认业务逻辑无误。
     """
     try:
         # 表名安全校验

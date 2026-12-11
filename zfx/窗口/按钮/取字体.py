@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取字体(按钮对象: Any) -> Optional[str]:
-    """
+    """获取按钮当前字体设置。
+
     功能说明:
         获取按钮当前字体设置，适合检查按钮文字字体是否已经修改。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        成功时返回字体设置字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回字体设置字符串，失败返回 None。
     """
     try:
         return str(按钮对象.cget("font"))

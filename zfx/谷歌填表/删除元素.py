@@ -2,23 +2,23 @@ from selenium.webdriver.common.by import By
 
 
 def 删除元素(驱动器对象, 定位方法, 定位值):
-    """
+    """删除页面上的指定元素。
+
     功能说明:
         删除页面上的指定元素。
 
-    参数：
-        - 驱动器对象: 浏览器驱动对象。
-        - 定位方法: 用于定位元素的方式（不需要输入 By.），例如:
+    Args:
+        驱动器对象 (selenium.webdriver.remote.webdriver.WebDriver): 浏览器驱动对象。
+        定位方法 (str): 用于定位元素的方式（不需要输入 By.），例如:
             - "ID": 通过元素的 ID 属性定位。
             - "XPATH": 通过元素的 XPATH 路径定位。
             - "NAME": 通过元素的 NAME 属性定位。
             - "CSS_SELECTOR": 通过 CSS 选择器定位。
             - "CLASS_NAME": 通过元素的 CLASS 属性定位。
-        - 定位值: 元素的具体定位值，例如元素的 ID、XPATH 等。
+        定位值 (str): 元素的具体定位值，例如元素的 ID、XPATH 等。
 
-    返回值：
-        - 成功返回 True，表示元素已被删除。
-        - 如果发生异常或定位失败，返回 False。
+    Returns:
+        bool: 成功返回 True，表示元素已被删除；如果发生异常或定位失败，返回 False。
     """
     try:
         # 使用 getattr 动态获取 By 类中的常量

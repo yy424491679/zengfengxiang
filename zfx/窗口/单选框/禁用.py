@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 禁用(单选框对象: Any) -> bool:
-    """
+    """禁用单选框。
+
     功能说明:
         禁用单选框，让用户暂时不能点击选择这个选项。
 
-    参数:
-        单选框对象:
-            单选框.添加() 返回的第一个值，也就是单选框控件对象。
+    Args:
+        单选框对象 (tk.Radiobutton): 单选框.添加() 返回的第一个值，也就是单选框控件对象。
 
-    返回:
-        禁用成功返回 True，失败返回 False。
+    Returns:
+        bool: 禁用成功返回 True，失败返回 False。
     """
     try:
         单选框对象.configure(state="disabled")

@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取鼠标样式(控件对象: Any) -> Optional[str]:
-    """
+    """获取鼠标移动到控件上时使用的样式。
+
     功能说明:
         获取鼠标移动到控件上时使用的样式，适合检查按钮、标签等控件的鼠标样式。
 
-    参数:
-        控件对象:
-            要读取鼠标样式的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取鼠标样式的控件对象。
 
-    返回:
-        成功时返回鼠标样式字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回鼠标样式字符串，失败返回 None。
     """
     try:
         return str(控件对象.cget("cursor"))

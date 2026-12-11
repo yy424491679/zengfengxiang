@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取状态(单选框对象: Any) -> Optional[str]:
-    """
+    """获取单选框当前控件状态。
+
     功能说明:
         获取单选框当前控件状态，适合判断这个选项是否正常可点、是否已经禁用。
 
-    参数:
-        单选框对象:
-            单选框.添加() 返回的第一个值，也就是单选框控件对象。
+    Args:
+        单选框对象 (tk.Radiobutton): 单选框.添加() 返回的第一个值，也就是单选框控件对象。
 
-    返回:
-        成功时返回状态字符串，常见结果有 "normal"、"disabled"；失败返回 None。
+    Returns:
+        str | None: 成功时返回状态字符串，常见结果有 "normal"、"disabled"。失败返回 None。
     """
     try:
         return str(单选框对象.cget("state"))

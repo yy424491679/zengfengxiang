@@ -2,29 +2,22 @@ from playwright.sync_api import sync_playwright
 
 
 def 初始化_禁用图片(浏览器路径=None, 启动参数=None):
-    """
+    """初始化 Playwright 浏览器（禁用图片加载），并返回中文对象。
+
     功能说明:
         初始化 Playwright 浏览器（禁用图片加载），并返回中文对象。
 
-    参数：
-        - 浏览器路径：可选。浏览器可执行文件路径，例如：
+    Args:
+        浏览器路径 (str | None): 可选。浏览器可执行文件路径，例如：
             "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
-          如果不指定，Playwright 会使用默认安装的 Chromium 内核。
-
-        - 启动参数：可选。启动浏览器时的自定义参数（列表形式），例如：
+            如果不指定，Playwright 会使用默认安装的 Chromium 内核。
+        启动参数 (list[str] | None): 可选。启动浏览器时的自定义参数（列表形式），例如：
             ["--headless", "--disable-gpu", "--no-sandbox"]
 
-    返回值：
-        - 成功时返回一个包含四个对象的字典：
-            {
-                "引擎":   Playwright 引擎对象（最后需要 stop() 停止）
-                "浏览器": 浏览器对象（相当于整个浏览器进程）
-                "上下文": 浏览器上下文（独立的用户环境，可以有多个）
-                "页面":   页面对象（单个标签页，主要操作都在这里，已禁用图片）
-            }
-        - 如果失败，返回 False 并打印错误信息。
+    Returns:
+        dict[str, Playwright | Browser | BrowserContext | Page] | Literal[False]: 成功时返回“引擎”“浏览器”“上下文”和禁用图片的“页面”；失败时打印原因并返回 False。
 
-    使用示例：
+    Examples:
         结果 = 初始化_禁用图片(启动参数=["--headless"])
         if 结果:
             页面 = 结果["页面"]

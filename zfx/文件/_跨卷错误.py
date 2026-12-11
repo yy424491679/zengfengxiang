@@ -2,8 +2,16 @@ import errno
 
 
 def _跨卷错误(错误):
-    """功能说明:
+    """判断文件操作是否因为跨磁盘而失败。
+
+    功能说明:
         从系统错误中识别“源和目标不在同一磁盘”，让调用方决定是否改用跨卷复制。
+
+    Args:
+        错误 (OSError): 刚刚捕获的文件操作异常。
+
+    Returns:
+        bool: POSIX 的 EXDEV 或 Windows 错误码 17 返回 True，其他情况返回 False。
     """
     return 错误.errno == errno.EXDEV or getattr(错误, "winerror", None) == 17
 

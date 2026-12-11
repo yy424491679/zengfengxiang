@@ -2,15 +2,15 @@ import random
 
 
 def 生成随机ChromeUA():
-    """
+    """动态生成一个随机的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。
+
     功能说明:
         动态生成一个随机的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。
 
-    返回值:
-        返回一个随机生成的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。
-        如果生成过程中出现错误，返回一个默认的 User-Agent。
+    Returns:
+        str: 返回一个随机生成的 Windows 10 或 Windows 11 的 Chrome 浏览器 User-Agent。如果生成过程中出现错误，返回一个默认的 User-Agent。
 
-    使用示例:
+    Examples:
         ua = 生成随机ChromeUA()
         print(ua)
 

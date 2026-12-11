@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取文字(单选框对象: Any) -> Optional[str]:
-    """
+    """获取单选框旁边显示的文字。
+
     功能说明:
         获取单选框旁边显示的文字，适合检查或读取当前选项标题。
 
-    参数:
-        单选框对象:
-            单选框.添加() 返回的第一个值，也就是单选框控件对象。
+    Args:
+        单选框对象 (tk.Radiobutton): 单选框.添加() 返回的第一个值，也就是单选框控件对象。
 
-    返回:
-        成功时返回文字内容；失败时返回 None。
+    Returns:
+        str | None: 成功时返回文字内容。失败时返回 None。
     """
     try:
         return str(单选框对象.cget("text"))

@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取布局方式(控件对象: Any) -> Optional[str]:
-    """
+    """获取控件当前使用的布局方式。
+
     功能说明:
         获取控件当前使用的布局方式，适合判断控件是用 pack、grid 还是 place 摆放的。
 
-    参数:
-        控件对象:
-            要读取布局方式的控件对象，例如按钮、标签、输入框等。
+    Args:
+        控件对象 (tk.Misc): 要读取布局方式的控件对象，例如按钮、标签、输入框等。
 
-    返回:
-        成功时返回 "pack"、"grid"、"place" 或空字符串；失败返回 None。
+    Returns:
+        str | None: 成功时返回 "pack"、"grid"、"place" 或空字符串。失败返回 None。
     """
     try:
         return str(控件对象.winfo_manager())

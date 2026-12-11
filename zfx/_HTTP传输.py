@@ -25,8 +25,26 @@ def 执行请求(
     允许重发: bool = False, 重试间隔: float = 0.5, 跟随重定向: bool | None = None,
     检查状态: bool = True, **请求参数,
 ) -> requests.Response:
-    """功能说明:
+    """供各公开入口共用的 HTTP 传输逻辑，执行连接、重试、状态检查，返回原始响应。
+
+    功能说明:
         供各公开入口共用的 HTTP 传输逻辑，执行连接、重试、状态检查，返回原始响应。
+
+    Args:
+        方法 (str): HTTP 方法，例如 GET 或 POST。
+        网址 (str): 要请求的资源地址，包含 http:// 或 https://。
+        会话 (requests.Session | None): 可复用连接和 Cookie 的 requests.Session；省略时按本次请求处理。
+        连接超时 (float): 建立网络连接最多等待的秒数。
+        读取超时 (float): 连接建立后等待下一批响应数据的超时秒数。
+        最多尝试次数 (int | None): 含第一次在内的尝试上限；None 使用本函数默认策略。
+        允许重发 (bool): 是否允许重试可能更改服务器状态的请求，启用前需确认操作可以安全重复。
+        重试间隔 (float): 两次请求尝试之间的等待基准秒数。
+        跟随重定向 (bool | None): 是否跟随服务器重定向；None 采用该方法的默认行为。
+        检查状态 (bool): 是否要求最终状态为 2xx；启用时，其余状态（包括未跟随的重定向）会触发 HTTPError。
+        **请求参数 (Any): 传给 requests 的关键字选项，例如 params、headers、json 或 data。
+
+    Returns:
+        requests.Response: 请求完成后的响应。网络错误或启用状态检查时的 HTTP 错误会抛出。
     """
     if not isinstance(方法, str) or not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", 方法):
         raise ValueError("方法必须是有效的 HTTP 方法名")

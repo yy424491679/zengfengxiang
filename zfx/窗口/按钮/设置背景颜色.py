@@ -4,18 +4,17 @@ from typing import Any
 
 
 def 设置背景颜色(按钮对象: Any, 颜色: str) -> bool:
-    """
+    """设置按钮背景颜色。
+
     功能说明:
         设置按钮背景颜色，适合区分主要按钮、危险按钮或不同操作按钮。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
-        颜色:
-            背景颜色，例如 "white"、"red"、"#f5f5f5"。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
+        颜色 (str): 背景颜色，例如 "white"、"red"、"#f5f5f5"。
 
-    返回:
-        设置成功返回 True，失败返回 False。
+    Returns:
+        bool: 设置成功返回 True，失败返回 False。
     """
     try:
         按钮对象.configure(bg=str(颜色), activebackground=str(颜色))

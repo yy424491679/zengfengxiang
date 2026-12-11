@@ -1,36 +1,35 @@
 def 页面_获取元素列表(页面, 容器选择器: str, 标签: str = None):
-    """
+    """获取指定容器下的多个元素对象，并以列表形式返回。
+
     功能说明:
-        获取指定容器下的多个元素对象，并以列表形式返回。
         可用于批量处理，如遍历商品卡片、列表项等。
 
-    参数：
-        - 页面：Playwright 页面对象（sync）。
-        - 容器选择器：字符串，CSS 选择器，用于定位父容器。
+    Args:
+        页面 (playwright.sync_api.Page): Playwright 页面对象（sync）。
+        容器选择器 (str): 字符串，CSS 选择器，用于定位父容器。
             例如 ".list-container"、"#main"。
-        - 标签：字符串，可选。若传入则查找容器下的指定标签，
+        标签 (str): 字符串，可选。若传入则查找容器下的指定标签，
             常见示例：
-                "li"    → 列表项
-                "div"   → 普通块级元素
-                "span"  → 行内容器（常用于文字片段）
-                "a"     → 超链接
-                "img"   → 图片
-                "input" → 输入框
-                "button"→ 按钮
-                "p"     → 段落
-                "h1"~"h6" → 标题标签
+            "li"    → 列表项
+            "div"   → 普通块级元素
+            "span"  → 行内容器（常用于文字片段）
+            "a"     → 超链接
+            "img"   → 图片
+            "input" → 输入框
+            "button"→ 按钮
+            "p"     → 段落
+            "h1"~"h6" → 标题标签
             若不传，仅返回容器自身。
 
-    返回值：
-        - 成功：返回元素对象列表（可能为空列表）。
-        - 失败：返回 False，并打印错误信息。
+    Returns:
+        list[ElementHandle] | Literal[False]: 按页面查询顺序返回元素句柄，未匹配到时返回空列表；查询失败时返回 False。
 
-    注意：
+    Notes:
         1) 若需获取元素文本内容，可配合 页面_获取元素文本()。
         2) 返回的为元素对象列表，可继续 query_selector / inner_text 等操作。
         3) 若目标元素在 iframe/Shadow DOM 内，请先切换上下文。
 
-    使用示例：
+    Examples:
         # 获取容器下的所有 li 项
         列表 = 页面_获取元素列表(页面, ".SearchProductGrid-module__container___jew-i", "li")
         print("找到数量：", len(列表))

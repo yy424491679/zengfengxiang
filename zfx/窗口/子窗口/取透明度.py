@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取透明度(子窗口对象: Any) -> Optional[float]:
-    """
+    """获取子窗口当前透明度。
+
     功能说明:
         获取子窗口当前透明度，适合判断子窗口是否被设置成半透明。
 
-    参数:
-        子窗口对象:
-            由 子窗口.创建() 创建出来的子窗口对象。
+    Args:
+        子窗口对象 (tk.Toplevel): 由 子窗口.创建() 创建出来的子窗口对象。
 
-    返回:
-        成功时返回 0 到 1 之间的小数，失败返回 None。
+    Returns:
+        float | None: 成功时返回 0 到 1 之间的小数，失败返回 None。
     """
     try:
         return float(子窗口对象.attributes("-alpha"))

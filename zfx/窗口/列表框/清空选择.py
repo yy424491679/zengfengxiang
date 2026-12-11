@@ -4,17 +4,16 @@ from typing import Any
 
 
 def 清空选择(列表框对象: Any) -> bool:
-    """
+    """清空列表框当前所有选中状态。
+
     功能说明:
         清空列表框当前所有选中状态，但不删除列表框里的项目。
 
-    参数:
-        列表框对象:
-            由 列表框.添加() 创建出来的列表框对象。
+    Args:
+        列表框对象 (tk.Listbox): 由 列表框.添加() 创建出来的列表框对象。
 
-    返回:
-        清空成功返回 True。
-        清空失败返回 False。
+    Returns:
+        bool: 清空成功返回 True。清空失败返回 False。
     """
     try:
         列表框对象.selection_clear(0, "end")

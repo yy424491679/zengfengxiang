@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取宽度(按钮对象: Any) -> Optional[int]:
-    """
+    """获取按钮当前宽度。
+
     功能说明:
         获取按钮当前宽度，宽度单位大致按字符数量计算。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        成功时返回宽度整数，失败返回 None。
+    Returns:
+        int | None: 成功时返回宽度整数，失败返回 None。
     """
     try:
         return int(按钮对象.cget("width"))

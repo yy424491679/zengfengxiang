@@ -11,8 +11,8 @@ def 获取外网IP():
         - 它适合做网络环境排查、代理检测、服务器登记和远程调试。
         - 如果查询失败，函数会返回 ``None``，这样你可以先判断再继续处理。
 
-    返回值
-        成功时返回外网 IP 字符串；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回外网 IP 字符串；失败时返回 ``None``。
     """
     try:
         响应 = requests.get("http://myip.ipip.net/", timeout=5)

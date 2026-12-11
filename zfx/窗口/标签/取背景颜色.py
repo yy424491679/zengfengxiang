@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取背景颜色(标签对象: Any) -> Optional[str]:
-    """
+    """获取标签当前背景颜色。
+
     功能说明:
         获取标签当前背景颜色，适合检查提示条、标题区、状态文字的背景色。
 
-    参数:
-        标签对象:
-            由 标签.添加() 创建出来的标签对象。
+    Args:
+        标签对象 (tk.Label): 由 标签.添加() 创建出来的标签对象。
 
-    返回:
-        成功时返回颜色字符串，失败返回 None。
+    Returns:
+        str | None: 成功时返回颜色字符串，失败返回 None。
     """
     try:
         return str(标签对象.cget("background"))

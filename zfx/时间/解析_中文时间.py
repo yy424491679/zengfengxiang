@@ -11,11 +11,11 @@ def 解析_中文时间(时间字符串: str) -> Optional[datetime]:
         - 输入格式必须完整包含年月日时分秒。
         - 解析失败时，函数返回 ``None``。
 
-    参数
-        时间字符串: 中文时间字符串。
+    Args:
+        时间字符串 (str): 中文时间字符串。
 
-    返回值
-        解析成功返回 ``datetime`` 对象；失败时返回 ``None``。
+    Returns:
+        Optional[datetime]: 解析成功返回 ``datetime`` 对象；失败时返回 ``None``。
     """
     try:
         return datetime.strptime(时间字符串, "%Y年%m月%d日%H时%M分%S秒")

@@ -8,13 +8,13 @@ def 键值对转列表(数据: Dict[str, Any]) -> List[Tuple[str, Any]]:
         - 它会把原始字典整理成更容易继续使用的结果，适合做数据预处理。
         - 当输入不符合要求时，函数会返回空列表或约定结果，适合直接接到后续代码里继续处理。
 
-    参数
-        数据 (dict): 用于提取键值对的字典对象。
+    Args:
+        数据 (Dict[str, Any]): 用于提取键值对的字典对象。
 
-    返回值
-        list[tuple[str, Any]]:
-        - 成功：包含所有键值对的列表；
-        - 失败：空列表。"""
+    Returns:
+        List[Tuple[str, Any]]: 成功：包含所有键值对的列表；
+            - 失败：空列表。
+    """
     try:
         if not isinstance(数据, dict):
             return []

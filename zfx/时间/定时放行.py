@@ -14,11 +14,11 @@ def 定时放行(目标时间: str) -> bool:
         - 过程中不会一直空转占用 CPU，而是内部用 ``sleep`` 等待。
         - 成功等到目标时间返回 ``True``，参数错误或异常时返回 ``False``。
 
-    参数
-        目标时间: 每天要放行的时间，格式为 ``HH:MM``。
+    Args:
+        目标时间 (str): 每天要放行的时间，格式为 ``HH:MM``。
 
-    返回值
-        成功放行返回 ``True``；失败返回 ``False``。
+    Returns:
+        bool: 成功放行返回 ``True``；失败返回 ``False``。
     """
     try:
         now = datetime.now()

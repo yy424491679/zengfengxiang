@@ -10,8 +10,7 @@ def 坐标_两点距离(
         z1: SupportsFloat | None = None,
         z2: SupportsFloat | None = None,
 ) -> Optional[float]:
-    """
-    计算两点之间的距离（支持 2D / 3D）。
+    """计算两点之间的距离（支持 2D / 3D）。
 
     功能说明:
         - 若仅提供 x 与 y，使用二维距离公式。
@@ -19,14 +18,18 @@ def 坐标_两点距离(
         - 所有输入会尝试转换为浮点数；若任意值无法转换，则返回 None。
         - 本函数不抛出异常，是底层数学工具函数的安全写法。
 
-    参数
-        x1, y1, x2, y2 (SupportsFloat): 两点的平面坐标，可为 int/float/数值字符串。
-        z1, z2 (SupportsFloat | None): 可选的高度坐标，若都提供则使用三维距离。
+    Args:
+        x1 (SupportsFloat): 点 A 的 X 分量。
+        y1 (SupportsFloat): 点 A 的 Y 分量。
+        x2 (SupportsFloat): 点 B 的 X 分量。
+        y2 (SupportsFloat): 点 B 的 Y 分量。
+        z1 (SupportsFloat | None): 点 A 的 Z 分量。省略时采用二维计算。
+        z2 (SupportsFloat | None): 点 B 的 Z 分量。省略时采用二维计算。
 
-    返回值
-        float | None: 成功返回距离值（float），失败返回 None。
+    Returns:
+        Optional[float]: 成功返回距离值（float），失败返回 None。
 
-    使用说明
+    Notes:
         - 2D 公式：sqrt((x2 - x1)^2 + (y2 - y1)^2)
         - 3D 公式：sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2)
     """

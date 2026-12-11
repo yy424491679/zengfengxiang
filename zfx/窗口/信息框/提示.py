@@ -7,17 +7,17 @@ def 提示(标题: str = "提示", 内容: str = "") -> bool:
     """弹出一个普通信息提示框。
 
     功能说明:
-        - 这个函数用于向用户显示普通提示信息。
-        - 常用于任务完成、保存成功、操作提示等场景。
-        - 内部使用 Python 自带 tkinter.messagebox。
-        - 弹出成功返回 True，失败返回 False。
+        这个函数用于向用户显示普通提示信息。
+        常用于任务完成、保存成功、操作提示等场景。
+        内部使用 Python 自带 tkinter.messagebox。
+        弹出成功返回 True，失败返回 False。
 
-    参数
-        标题 (str): 信息框标题。
-        内容 (str): 信息框正文内容。
+    Args:
+        标题 (str): 信息框标题。 默认值为 '提示'。
+        内容 (str): 信息框正文内容。 默认值为 ''。
 
-    返回值
-        弹出成功返回 True；失败时返回 False。
+    Returns:
+        bool: 弹出成功返回 True。失败时返回 False。
     """
     try:
         messagebox.showinfo(str(标题), str(内容))

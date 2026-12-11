@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取文字(按钮对象: Any) -> Optional[str]:
-    """
+    """获取按钮上当前显示的文字。
+
     功能说明:
         获取按钮上当前显示的文字，适合读取按钮标题、判断按钮当前功能。
 
-    参数:
-        按钮对象:
-            由 按钮.添加() 创建出来的按钮对象。
+    Args:
+        按钮对象 (tk.Button): 由 按钮.添加() 创建出来的按钮对象。
 
-    返回:
-        成功时返回按钮文字，失败返回 None。
+    Returns:
+        str | None: 成功时返回按钮文字，失败返回 None。
     """
     try:
         return str(按钮对象.cget("text"))

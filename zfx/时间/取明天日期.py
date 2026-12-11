@@ -9,8 +9,8 @@ def 取明天日期() -> str:
         - 返回格式固定为 ``YYYY-MM-DD``。
         - 适合预约日期、明日任务、明日报表等场景。
 
-    返回值
-        返回明天的日期字符串。
+    Returns:
+        str: 返回明天的日期字符串。
     """
     return (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
 

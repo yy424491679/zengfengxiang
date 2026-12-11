@@ -1,3 +1,4 @@
 include CHANGELOG.md
 include 并发入门.md
 include 日常用法.md
+include 日志入门.md

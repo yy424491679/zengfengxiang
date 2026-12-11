@@ -11,9 +11,17 @@ else:
 
 
 def 编码_BASE64解码(编码数据):
-    """功能说明:
+    """把 Base64 文本还原成 UTF-8 字符串。
+
+    功能说明:
         把 Base64 文本还原成 UTF-8 字符串。填充不完整或结果无法按 UTF-8 解码时返回 False。
         保留旧函数名和关键字参数，详细参数与返回值可用 help() 查看。
+
+    Args:
+        编码数据 (str): 待解码的 BASE64 编码数据。
+
+    Returns:
+        str | Literal[False]: 成功时返回 UTF-8 文本；无法解码时返回 False。
     """
     return _实现(编码数据)
 

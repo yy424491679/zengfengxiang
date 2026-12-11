@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取长度(输入框对象: Any) -> Optional[int]:
-    """
+    """获取输入框当前内容长度。
+
     功能说明:
         获取输入框当前内容长度，适合判断账号、密码、关键词是否达到指定长度。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        成功时返回内容长度，失败返回 None。
+    Returns:
+        int | None: 成功时返回内容长度，失败返回 None。
     """
     try:
         return len(输入框对象.get())

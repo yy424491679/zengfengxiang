@@ -5,12 +5,17 @@ import tempfile
 
 
 def 封装代码_普通编译V1(脚本路径, 隐藏导入模块=None):
-    """功能说明:
-        使用 PyInstaller 打包为普通目录结构 EXE。
+    """使用 PyInstaller 打包为普通目录结构 EXE。
 
-    参数
-        脚本路径: 要打包的 Python 脚本完整路径。
-        隐藏导入模块: 需要补充声明的隐藏导入模块列表。
+    功能说明:
+        使用当前解释器所在环境的 PyInstaller，生成可执行文件及同目录依赖，可手动补充隐藏导入。
+
+    Args:
+        脚本路径 (str): 要打包的 Python 脚本完整路径。
+        隐藏导入模块 (list[str] | None): 需要补充声明的隐藏导入模块列表。
+
+    Returns:
+        None: 执行打包并显示处理结果，调用结束时返回 None。
     """
     桌面路径 = os.path.join(os.path.expanduser("~"), "Desktop")
     pyinstaller_path = os.path.join(os.path.dirname(sys.executable), "Scripts", "pyinstaller.exe")

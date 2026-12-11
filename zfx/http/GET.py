@@ -13,15 +13,22 @@ from .._HTTP传输 import 执行请求
 
 
 def GET(网址: str, **选项) -> requests.Response:
-    """功能说明:
+    """从网址取得数据，返回可读取 .text、.content 或 .json() 的响应。
+
+    功能说明:
         从网址取得数据，返回可读取 .text、.content 或 .json() 的响应。
 
-    参数：
+    Args:
+        网址 (str): 要请求的资源地址，包含 http:// 或 https://。
+        **选项 (Any): 传给请求入口的关键字选项，例如 params、headers、会话或超时设置。
+
+    Returns:
+        requests.Response: 含状态码、响应头和响应体的响应对象。默认只接收 2xx。状态异常抛出 requests.HTTPError，断线或超时抛出对应的网络异常。
+        暂时性错误默认最多尝试三次，含第一次。可传 最多尝试次数=1 关闭重试。
+
+    Notes:
         网址带 http:// 或 https://。用 params 字典传查询参数。用 headers 传请求头。
         其余选项见 发送请求，如连接超时、读取超时、最多尝试次数、会话。
-    返回值与异常：
-        默认只接收 2xx。状态异常抛出 requests.HTTPError，断线或超时抛出对应的网络异常。
-        暂时性错误默认最多尝试三次，含第一次。可传 最多尝试次数=1 关闭重试。
     """
     return 执行请求("GET", 网址, **选项)
 

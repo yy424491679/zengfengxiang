@@ -15,8 +15,7 @@ def 坐标_三点是否共线(
     *,
     容差: SupportsFloat = 1e-9,
 ) -> Optional[bool]:
-    """
-    判断三点是否共线（支持二维与三维坐标）。
+    """判断三点是否共线（支持二维与三维坐标）。
 
     功能说明:
         - 用于判断三点是否在同一条直线上：
@@ -29,7 +28,7 @@ def 坐标_三点是否共线(
         - 任意一个参数无法转换为数值时，返回 None。
         - 本函数不抛出异常，适合作为底层数学/坐标工具函数。
 
-    参数
+    Args:
         x1 (SupportsFloat): 第一个点的 X 坐标。
         y1 (SupportsFloat): 第一个点的 Y 坐标。
         x2 (SupportsFloat): 第二个点的 X 坐标。
@@ -39,15 +38,14 @@ def 坐标_三点是否共线(
         z1 (SupportsFloat | None): 第一个点的 Z 坐标，可选。
         z2 (SupportsFloat | None): 第二个点的 Z 坐标，可选。
         z3 (SupportsFloat | None): 第三个点的 Z 坐标，可选。
-        容差 (SupportsFloat, optional): 判断误差容忍范围，默认 1e-9。
+        容差 (SupportsFloat): 判断误差容忍范围，默认 1e-9。
 
-    返回值
-        bool | None:
-            - True：三点视为共线。
+    Returns:
+        Optional[bool]: True：三点视为共线。
             - False：三点不共线。
             - None：输入无法转换为数值等异常情况。
 
-    使用说明
+    Notes:
         - 二维判断实现：
               使用三角形面积的两倍：
                   S2 = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)

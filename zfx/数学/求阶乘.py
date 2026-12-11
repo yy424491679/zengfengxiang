@@ -3,8 +3,7 @@ from typing import SupportsFloat, Optional
 
 
 def 求阶乘(数值: SupportsFloat) -> Optional[int]:
-    """
-    计算非负整数的阶乘。
+    """计算非负整数的阶乘。
 
     功能说明:
         - 支持可转换为整数的输入类型，如 int、float(整数值)、可数值字符串等。
@@ -12,15 +11,14 @@ def 求阶乘(数值: SupportsFloat) -> Optional[int]:
         - 使用 math.factorial 计算阶乘，结果始终为 int。
         - 本函数不抛出异常，也不打印错误日志，适合作为底层数学工具函数。
 
-    参数
+    Args:
         数值 (SupportsFloat): 需要计算阶乘的数值，必须为非负整数。
 
-    返回值
-        int | None:
-            - 成功：返回阶乘结果。
+    Returns:
+        Optional[int]: 成功：返回阶乘结果。
             - 失败：返回 None（输入非法，如负数或非整数）。
 
-    使用说明
+    Notes:
         - 隐式整数转换规则：
             * 5.0 会被视为有效整数
             * 5.3 不会被视为整数，将返回 None

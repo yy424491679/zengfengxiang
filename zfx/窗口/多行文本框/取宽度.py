@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取宽度(多行文本框对象: Any) -> Optional[int]:
-    """
+    """获取多行文本框当前宽度。
+
     功能说明:
         获取多行文本框当前宽度，宽度单位大致按字符数量计算。
 
-    参数:
-        多行文本框对象:
-            由 多行文本框.添加() 创建出来的多行文本框对象。
+    Args:
+        多行文本框对象 (tk.Text): 由 多行文本框.添加() 创建出来的多行文本框对象。
 
-    返回:
-        成功时返回宽度整数；失败返回 None。
+    Returns:
+        int | None: 成功时返回宽度整数。失败返回 None。
     """
     try:
         return int(多行文本框对象.cget("width"))

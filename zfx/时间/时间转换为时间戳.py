@@ -9,11 +9,11 @@ def 时间转换为时间戳(时间字符串):
         - 转成时间戳后，更适合做时间比较、排序和存储。
         - 如果输入的时间格式不正确，函数返回 ``False``。
 
-    参数
-        时间字符串: 使用本机时区解释的时间，格式为 ``YYYY-MM-DD HH:MM:SS``。
+    Args:
+        时间字符串 (str): 使用本机时区解释的时间，格式为 ``YYYY-MM-DD HH:MM:SS``。
 
-    返回值
-        成功时返回整数时间戳；失败时返回 ``False``。
+    Returns:
+        int | Literal[False]: 成功时返回整数时间戳；失败时返回 ``False``。
     """
     try:
         时间对象 = datetime.strptime(时间字符串, "%Y-%m-%d %H:%M:%S")

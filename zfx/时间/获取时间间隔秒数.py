@@ -10,12 +10,12 @@ def 获取时间间隔秒数(开始时间, 结束时间):
         - 适合做超时计算、任务耗时统计、播放时长统计。
         - 输入格式不正确时，函数返回 ``False``。
 
-    参数
-        开始时间: 标准时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
-        结束时间: 标准时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
+    Args:
+        开始时间 (str): 标准时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
+        结束时间 (str): 标准时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
 
-    返回值
-        成功时返回整数秒数；失败时返回 ``False``。
+    Returns:
+        int | Literal[False]: 成功时返回整数秒数；失败时返回 ``False``。
     """
     try:
         开始 = datetime.strptime(开始时间, "%Y-%m-%d %H:%M:%S")

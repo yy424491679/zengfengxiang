@@ -4,16 +4,16 @@ from typing import Any
 
 
 def 禁用(输入框对象: Any) -> bool:
-    """
+    """禁用输入框。
+
     功能说明:
         禁用输入框，让用户暂时不能输入、修改和复制内容。
 
-    参数:
-        输入框对象:
-            由 输入框.添加() 创建出来的输入框对象。
+    Args:
+        输入框对象 (tk.Entry): 由 输入框.添加() 创建出来的输入框对象。
 
-    返回:
-        禁用成功返回 True，失败返回 False。
+    Returns:
+        bool: 禁用成功返回 True，失败返回 False。
     """
     try:
         输入框对象.configure(state="disabled")

@@ -10,12 +10,12 @@ def 获取相差小时数(时间1: str, 时间2: str) -> float | None:
         - 适合做工时统计、倒计时和时长分析。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间1: 起始时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
-        时间2: 结束时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
+    Args:
+        时间1 (str): 起始时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
+        时间2 (str): 结束时间字符串，格式为 ``YYYY-MM-DD HH:MM:SS``。
 
-    返回值
-        成功时返回小时差；失败时返回 ``None``。
+    Returns:
+        float | None: 成功时返回小时差；失败时返回 ``None``。
     """
     try:
         t1 = datetime.strptime(时间1.strip(), "%Y-%m-%d %H:%M:%S")

@@ -1,13 +1,14 @@
 def UTF32编码(字符串):
-    """功能说明:
+    """将文字转换为带字节序标记的 UTF-32 字节串。
+
+    功能说明:
         将文字转换为带字节序标记的 UTF-32 字节串。
 
+    Args:
+        字符串 (str): 要编码的 Unicode 字符串。
 
-    参数:
-        - 字符串 (str): 要编码的 Unicode 字符串。
-
-    返回:
-        - UTF-32 编码的字节序列 (bytes)。失败则返回 None
+    Returns:
+        bytes | None: UTF-32 编码的字节序列 (bytes)。失败则返回 None
     """
     try:
         # 将字符串编码为 UTF-32 字节序列

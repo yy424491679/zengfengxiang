@@ -15,8 +15,7 @@ def 坐标_点是否在线段上(
     *,
     容差: SupportsFloat = 1e-9,
 ) -> Optional[bool]:
-    """
-    判断点是否位于线段上（支持二维与三维坐标）。
+    """判断点是否位于线段上（支持二维与三维坐标）。
 
     功能说明:
         - 判断点 P 是否落在线段 AB 上（包含端点 A、B）。
@@ -31,7 +30,7 @@ def 坐标_点是否在线段上(
         - 任意参数无法转换为数值时，返回 None。
         - 本函数不抛出异常，适合作为底层坐标/几何工具函数。
 
-    参数
+    Args:
         ax (SupportsFloat): 线段起点 A 的 X 坐标。
         ay (SupportsFloat): 线段起点 A 的 Y 坐标。
         bx (SupportsFloat): 线段终点 B 的 X 坐标。
@@ -41,15 +40,14 @@ def 坐标_点是否在线段上(
         az (SupportsFloat | None): 起点 A 的 Z 坐标，可选。
         bz (SupportsFloat | None): 终点 B 的 Z 坐标，可选。
         pz (SupportsFloat | None): 测试点 P 的 Z 坐标，可选。
-        容差 (SupportsFloat, optional): 浮点误差容忍范围，默认 1e-9。
+        容差 (SupportsFloat): 浮点误差容忍范围，默认 1e-9。
 
-    返回值
-        bool | None:
-            - True：点在线段上（包含端点）。
+    Returns:
+        Optional[bool]: True：点在线段上（包含端点）。
             - False：点不在线段上。
             - None：输入无法转换为数值等异常情况。
 
-    使用说明
+    Notes:
         - 二维情况：
             1) 使用“有向面积”为 0 判定共线：
                    S2 = (bx - ax) * (py - ay) - (px - ax) * (by - ay)

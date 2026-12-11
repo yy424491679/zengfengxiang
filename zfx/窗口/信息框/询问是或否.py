@@ -8,17 +8,17 @@ def 询问是或否(标题: str = "询问", 内容: str = "") -> Optional[bool]:
     """弹出是或否信息框，让用户选择“是”或“否”。
 
     功能说明:
-        - 这个函数用于询问用户一个是或否的问题。
-        - 用户点击“是”时返回 True。
-        - 用户点击“否”时返回 False。
-        - 弹窗失败时返回 None。
+        这个函数用于询问用户一个是或否的问题。
+        用户点击“是”时返回 True。
+        用户点击“否”时返回 False。
+        弹窗失败时返回 None。
 
-    参数
-        标题 (str): 信息框标题。
-        内容 (str): 信息框正文内容。
+    Args:
+        标题 (str): 信息框标题。 默认值为 '询问'。
+        内容 (str): 信息框正文内容。 默认值为 ''。
 
-    返回值
-        用户选择是返回 True；选择否返回 False；失败返回 None。
+    Returns:
+        bool | None: 用户选择是返回 True。选择否返回 False。失败返回 None。
     """
     try:
         return bool(messagebox.askyesno(str(标题), str(内容)))

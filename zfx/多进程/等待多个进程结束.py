@@ -4,18 +4,20 @@ from multiprocessing.process import BaseProcess
 
 
 def 等待多个进程结束(进程集合, 超时秒数=None):
-    """功能说明:
-        等到一批已经启动的子进程全部退出。整批作业共享一个等待时限。
+    """等到一批已经启动的子进程全部退出。
 
-    参数：
-        进程集合：由当前进程启动的一组 Process 对象，可传列表或其他可迭代对象。
-        超时秒数：默认 None，一直等待。0 立即检查，正数是整个批次最多等待的秒数。
+    功能说明:
+        整批作业共享一个等待时限。
+
+    Args:
+        进程集合 (Iterable[multiprocessing.Process]): 由当前进程启动的一组 Process 对象，可传列表或其他可迭代对象。
+        超时秒数 (float | None): 默认 None，一直等待。0 立即检查，正数是整个批次最多等待的秒数。
+
+    Returns:
+        bool: 全部已经结束（含非零退出）或集合为空时返回 True。到期还有进程运行时返回 False，子进程会继续执行。遇到尚未启动的子进程时抛出 ValueError。已关闭的进程对象或非法超时也会抛出异常。
+
+    Notes:
         截止时间用单调时钟计算，调整系统日期不影响等待。传入的迭代器本身应能及时返回。
-
-    返回值：
-        全部已经结束（含非零退出）或集合为空时返回 True。到期还有进程运行时返回 False，
-        子进程会继续执行。遇到尚未启动的子进程时抛出 ValueError。
-        已关闭的进程对象或非法超时也会抛出异常。
     """
     if 超时秒数 is not None:
         if isinstance(超时秒数, bool) or not isinstance(超时秒数, (int, float)):

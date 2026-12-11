@@ -3,11 +3,26 @@ from collections.abc import Iterable
 
 def 筛选文本行(文本: str, 关键词: str | Iterable[str], *, 排除: bool = False,
          区分大小写: bool = True) -> list[str]:
-    """功能说明:
-        按行寻找包含任意关键词的内容，依原顺序返回命中的原始行。排除=True 返回未命中的行。
+    """按行寻找包含任意关键词的内容，依原顺序返回命中的原始行。
+
+    功能说明:
+        排除=True 返回未命中的行。
         行按 str.splitlines() 分开，去掉换行符；空文本没有行，结尾的单个换行符不额外产生一行。
         关键词可为一个字符串或多个关键词的可迭代对象；空集合不匹配任何行，空关键词会抛出 ValueError。
         区分大小写=False 使用 Unicode casefold 比较，返回行保留原大小写和空格。
+
+    Args:
+        文本 (str): 需要处理的原始字符串。
+        关键词 (str | Iterable[str]): 一段文字或一组文字，命中任意一项即符合条件。
+        排除 (bool): 为 True 时返回没有命中任何关键词的行。
+        区分大小写 (bool): 比较时是否将大小写不同的字母视为不同。
+
+    Returns:
+        list[str]: 符合筛选条件的原始行列表，不含行末换行。
+
+    Raises:
+        TypeError: 文本必须是字符串；排除和区分大小写必须是布尔值。
+        ValueError: 关键词必须为非空字符串。
     """
     if not isinstance(文本, str):
         raise TypeError("文本必须是字符串")

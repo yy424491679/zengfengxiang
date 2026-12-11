@@ -3,13 +3,24 @@ from pymysql.cursors import DictCursor
 
 
 def 查询一条(连接: Connection, SQL: str, 参数=None) -> dict | None:
-    """功能说明:
+    """读取查询结果的第一行，返回字段名到值的字典；没有匹配行时返回 None。
+
+    功能说明:
         读取查询结果的第一行，返回字段名到值的字典；没有匹配行时返回 None。
 
-    参数：SQL 由程序提供。使用 %s 或 %(名字)s 绑定值，单个值写成 (值,)。
-    参数可以省略。表名及字段名需要由程序选定，或通过 引用标识符 单独处理。
-    字段重名时请在 SQL 中用 AS 取不同别名。
-    发生错误时直接抛出驱动异常，便于区分连接故障、SQL 错误和正常结果。
+    Args:
+        连接 (Connection): 执行本次数据库操作的 PyMySQL 连接。
+        SQL (str): 由程序提供的 SQL 语句，参数值通过单独的占位符绑定。
+        参数 (Sequence | Mapping | None): 与 SQL 占位符对应的位置参数或命名参数；单个位置值可写成 (值,)。
+
+    Returns:
+        dict | None: 第一条记录的字段与值；没有匹配记录时返回 None。
+
+    Notes:
+        SQL 由程序提供。使用 %s 或 %(名字)s 绑定值，单个值写成 (值,)。
+        参数可以省略。表名及字段名需要由程序选定，或通过 引用标识符 单独处理。
+        字段重名时请在 SQL 中用 AS 取不同别名。
+        发生错误时直接抛出驱动异常，便于区分连接故障、SQL 错误和正常结果。
     """
     with 连接.cursor(DictCursor) as 游标:
         游标.execute(SQL, 参数)

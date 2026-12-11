@@ -9,11 +9,11 @@ def 补全日期为结束时间(日期字符串: str) -> str | None:
         - 适合把用户只输入的日期，补成查询截止时间。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        日期字符串: 日期字符串，格式为 ``YYYY-MM-DD``。
+    Args:
+        日期字符串 (str): 日期字符串，格式为 ``YYYY-MM-DD``。
 
-    返回值
-        成功时返回完整结束时间；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回完整结束时间；失败时返回 ``None``。
     """
     try:
         日期对象 = datetime.strptime(日期字符串.strip(), "%Y-%m-%d").date()

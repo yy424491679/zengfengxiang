@@ -4,16 +4,16 @@ from typing import Any, Optional, Tuple
 
 
 def 取屏幕位置(控件对象: Any) -> Optional[Tuple[int, int]]:
-    """
+    """获取控件在整个屏幕上的位置。
+
     功能说明:
         获取控件在整个屏幕上的位置，返回结果是 (屏幕X坐标, 屏幕Y坐标)。
 
-    参数:
-        控件对象:
-            要读取屏幕位置的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要读取屏幕位置的控件对象。
 
-    返回:
-        成功时返回 (屏幕X坐标, 屏幕Y坐标)，失败返回 None。
+    Returns:
+        tuple[int, int] | None: 成功时返回 (屏幕X坐标, 屏幕Y坐标)，失败返回 None。
     """
     try:
         控件对象.update_idletasks()

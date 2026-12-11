@@ -4,16 +4,16 @@ from typing import Any, Optional
 
 
 def 取是否禁用(控件对象: Any) -> Optional[bool]:
-    """
+    """判断控件是否处于禁用状态。
+
     功能说明:
         判断控件是否处于禁用状态，适合检查按钮、输入框、列表框等控件能不能操作。
 
-    参数:
-        控件对象:
-            要判断的控件对象。
+    Args:
+        控件对象 (tk.Misc): 要判断的控件对象。
 
-    返回:
-        禁用返回 True，未禁用返回 False；判断失败返回 None。
+    Returns:
+        bool | None: 禁用返回 True，未禁用返回 False。判断失败返回 None。
     """
     try:
         return str(控件对象.cget("state")) == "disabled"

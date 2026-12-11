@@ -10,11 +10,11 @@ def 取某天结束时间(时间字符串: str | None = None) -> str | None:
         - 可以传日期，也可以传完整时间，函数只保留日期部分。
         - 输入格式不正确时，函数返回 ``None``。
 
-    参数
-        时间字符串: ``YYYY-MM-DD`` 或 ``YYYY-MM-DD HH:MM:SS`` 格式的日期时间字符串。
+    Args:
+        时间字符串 (str | None): ``YYYY-MM-DD`` 或 ``YYYY-MM-DD HH:MM:SS`` 格式的日期时间字符串。
 
-    返回值
-        成功时返回当天结束时间字符串；失败时返回 ``None``。
+    Returns:
+        str | None: 成功时返回当天结束时间字符串；失败时返回 ``None``。
     """
     try:
         if 时间字符串 is None:

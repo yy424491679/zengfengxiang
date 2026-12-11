@@ -2,15 +2,16 @@ import html
 
 
 def HTML解码(字符串):
-    """功能说明:
+    """还原网页文字中的 HTML 字符引用，例如 &amp; 变为与号。
+
+    功能说明:
         还原网页文字中的 HTML 字符引用，例如 &amp; 变为与号。
 
+    Args:
+        字符串 (str): 要进行解码的 HTML 字符串。
 
-    参数:
-        - 字符串 (str): 要进行解码的 HTML 字符串。
-
-    返回:
-        - 解码后的字符串 (str)。失败则返回 None
+    Returns:
+        str | None: 解码后的字符串 (str)。失败则返回 None
     """
     try:
         解码后的字符串 = html.unescape(字符串)

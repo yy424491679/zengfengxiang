@@ -7,16 +7,18 @@ def 判断文本是否包含内容(文件路径: str, 内容: str) -> bool:
         - 如果文件不存在、读取失败、内容为空，都会返回 False。
         - 常用于处理前先判断某个账号、链接、关键词或状态是否已经写入文本。
 
-    适用文件:
-        - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
-        - 常见可处理后缀包括 .txt、.csv、.tsv、.log、.json、.jsonl、.md、.ini、.conf、.yaml、.xml，以及 .py、.js、.html、.css 等代码文本文件。
-        - .docx、.xlsx、.pdf、图片、压缩包等非纯文本文件，不适合直接使用本函数处理。
-    参数
-        文件路径: 要检查的文本文件路径。
-        内容: 要判断是否存在的内容。
+    Args:
+        文件路径 (str): 要检查的文本文件路径。
+        内容 (str): 要判断是否存在的内容。
 
-    返回值
-        包含时返回 ``True``；不包含或失败时返回 ``False``。
+    Returns:
+        bool: 包含时返回 ``True``；不包含或失败时返回 ``False``。
+
+    Notes:
+        适用文件：
+            - 本函数按 UTF-8 普通文本方式读取或写入文件，不限制文件后缀。
+            - 常见可处理后缀包括 .txt、.csv、.tsv、.log、.json、.jsonl、.md、.ini、.conf、.yaml、.xml，以及 .py、.js、.html、.css 等代码文本文件。
+            - .docx、.xlsx、.pdf、图片、压缩包等非纯文本文件，不适合直接使用本函数处理。
     """
     try:
         if not isinstance(内容, str) or not 内容:

@@ -7,16 +7,16 @@ def 取是否置顶(窗口对象: Any) -> Optional[bool]:
     """获取父窗口当前是否置顶。
 
     功能说明:
-        - 这个函数用于判断父窗口是否保持在其他窗口上方。
-        - 返回 True 表示窗口置顶。
-        - 返回 False 表示窗口没有置顶。
-        - 窗口对象无效或读取失败时返回 None。
+        这个函数用于判断父窗口是否保持在其他窗口上方。
+        返回 True 表示窗口置顶。
+        返回 False 表示窗口没有置顶。
+        窗口对象无效或读取失败时返回 None。
 
-    参数
-        窗口对象: 父窗口.创建() 返回的窗口对象。
+    Args:
+        窗口对象 (tk.Tk | tk.Toplevel): 父窗口.创建() 返回的窗口对象。
 
-    返回值
-        成功时返回 True 或 False；失败时返回 None。
+    Returns:
+        bool | None: 成功时返回 True 或 False。失败时返回 None。
     """
     try:
         return bool(int(窗口对象.attributes("-topmost")))

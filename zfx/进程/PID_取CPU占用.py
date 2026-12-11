@@ -2,8 +2,7 @@ import psutil
 
 
 def PID_取CPU占用(pid: int | str, 间隔秒数: float = 0.0) -> float:
-    """
-    根据进程 PID 获取 CPU 占用率。
+    """根据进程 PID 获取 CPU 占用率。
 
     功能说明:
         - 返回值为百分比数值，例如 12.5 表示 12.5%。
@@ -11,11 +10,11 @@ def PID_取CPU占用(pid: int | str, 间隔秒数: float = 0.0) -> float:
         - 每次调用均新建进程对象，默认间隔 0.0 通常只能得到首次采样的 0.0。
         - 参数无效、进程不存在、无权限访问或发生异常时返回 0.0。
 
-    参数
+    Args:
         pid (int | str): 要查询的进程 PID。
         间隔秒数 (float): CPU 占用率采样间隔秒数，默认为 0.0。
 
-    返回值
+    Returns:
         float: 成功返回 CPU 占用百分比。0.0 也可能来自未完成首次采样或查询失败。
     """
     try:
