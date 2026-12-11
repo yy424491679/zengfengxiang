@@ -1,0 +1,55 @@
+from __future__ import annotations
+
+import re
+from typing import Any, List
+
+
+def 查询_字段全部值_按ID排序(
+    连接对象,
+    表名: str,
+    字段名: str,
+    *,
+    是否倒序: bool = False,
+) -> List[Any]:
+    """按照 id 字段排序，查询指定 MySQL 表中某个字段的全部值。
+
+    功能说明:
+        - 默认按照 id 字段升序排列（ASC）；
+        - 是否倒序=True 时，按照 id 字段降序排列（DESC）；
+        - 只返回指定字段的值列表，不包含 id 字段；
+        - 若表名/字段名非法、查询失败或发生异常，返回空列表；
+        - 游标在函数内部创建并自动释放。
+
+    参数：
+        连接对象: 已建立的 MySQL 连接对象。
+        表名 (str): 要查询的表名（仅允许字母、数字、下划线）。
+        字段名 (str): 要提取的字段名（仅允许字母、数字、下划线）。
+        是否倒序 (bool): False=按 id 升序；True=按 id 降序。
+
+    返回值：
+        list:
+            - 成功：返回按照 id 排序后的字段值列表。
+            - 失败或无数据：返回空列表。
+
+    使用说明：
+        - 本函数假设表中存在名为 `id` 的可排序字段。
+    """
+    try:
+        # 表名 / 字段名安全校验
+        if not re.fullmatch(r"[A-Za-z0-9_]+", 表名):
+            return []
+        if not re.fullmatch(r"[A-Za-z0-9_]+", 字段名):
+            return []
+
+        排序方向 = "DESC" if 是否倒序 else "ASC"
+        sql = f"SELECT `{字段名}` FROM `{表名}` ORDER BY `id` {排序方向}"
+
+        with 连接对象.cursor() as 游标:
+            游标.execute(sql)
+            结果 = 游标.fetchall() or []
+
+        # fetchall 返回 [(value,), ...]
+        return [行[0] for 行 in 结果]
+
+    except Exception:
+        return []

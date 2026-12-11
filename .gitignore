@@ -1,0 +1,16 @@
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+
+# 本地构建和打包产物
+/build/
+/dist/
+*.egg-info/
+
+# 本地环境与发布凭据
+/.venv/
+/.env
+/.pypirc
+
+# 本地版本审阅草稿
+/*-升级审阅清单.md
