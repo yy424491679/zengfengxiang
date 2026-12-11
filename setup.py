@@ -17,7 +17,7 @@ README路径 = 当前目录 / "README.md"
 
 setup(
     name="zfx",
-    version="2.0.156",
+    version="2.0.157",
     python_requires=">=3.10",
     packages=find_packages(),
     package_data={"zfx": ["__init__.pyi", "py.typed"], "zfx.窗口": ["__init__.pyi"]},

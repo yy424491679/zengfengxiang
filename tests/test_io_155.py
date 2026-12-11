@@ -288,7 +288,7 @@ class 线程回归(unittest.TestCase):
         线程 = threading.Thread(target=停止.wait)
         线程.start()
         try:
-            self.assertIsNone(多线程.等待线程结束_批量([线程], 超时时间=0))
+            self.assertFalse(多线程.等待多个线程结束([线程], 超时秒数=0))
             self.assertTrue(线程.is_alive())
         finally:
             停止.set()

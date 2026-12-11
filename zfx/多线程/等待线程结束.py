@@ -1,74 +1,68 @@
-import threading
-from typing import Optional
+from math import isfinite
+from threading import TIMEOUT_MAX, Thread
 
 
-def 等待线程结束(线程对象: threading.Thread, 超时时间: Optional[float] = None) -> None:
-    """
-    等待指定线程执行完毕。
-
-    功能说明:
-        主程序会在这里暂停，直到目标线程执行完成或达到超时时间。
-        守护线程和普通线程都可以等待。若需要确认任务完成，可在返回后用 is_alive() 检查。
+def 等待线程结束(线程对象: Thread, 超时秒数: float | None = None) -> bool:
+    """功能说明:
+        等待已启动的线程结束。可以限定等待时间，并通过返回值判断线程是否还在执行。
 
     参数：
-        线程对象 (threading.Thread):
-            要等待的线程对象。
-
-        超时时间 (float, 可选):
-            最长等待秒数，默认 None 表示一直等到线程结束。
-            若线程在超时前未结束，函数会直接返回，线程仍在后台运行。
-
+        线程对象：标准库 Thread 对象，也可以是“启动线程”返回的对象。
+        超时秒数：默认 None，等到线程结束。0 表示只检查当前状态，也可以使用非负小数。
     返回值：
-        None
-
-    注意事项：
-        - 该函数只等待，不会强制终止线程。
-        - 若线程执行中出现异常，异常会在线程内部输出，不会影响此函数。
-        - 若要依次等待多个线程，请使用 `等待线程结束_批量()`。
-
-    用法示例（非交互）：
-        t = 启动线程(任务函数, "下载A")
-        等待线程结束(t)  # 等待任务完成
+        已结束返回 True，等待到时仍在执行返回 False。等待超时不会停止线程。
+        True 只表示线程已结束，目标函数是否执行成功需要由任务结果或错误记录判断。
+    异常：
+        线程对象或秒数类型错误时抛出 TypeError。负数、非有限秒数或超过平台上限会抛出 ValueError。
+        等待尚未启动的线程或等待当前线程本身会抛出 RuntimeError。
     """
-    if isinstance(线程对象, threading.Thread):
-        线程对象.join(timeout=超时时间)
+    if not isinstance(线程对象, Thread):
+        raise TypeError("线程对象应为 threading.Thread")
+    if 超时秒数 is not None:
+        if isinstance(超时秒数, bool) or not isinstance(超时秒数, (int, float)):
+            raise TypeError("超时秒数应为整数、浮点数或 None")
+        if 超时秒数 < 0 or 超时秒数 > TIMEOUT_MAX or not isfinite(超时秒数):
+            raise ValueError("超时秒数应是平台允许范围内的非负有限数")
+    线程对象.join(timeout=超时秒数)
+    return not 线程对象.is_alive()
 
 
 if __name__ == "__main__":
-    from threading import Event, Thread
+    from threading import Event, current_thread
 
+    print("示例1：等到任务结束")
     完成 = Thread(target=lambda: None)
     完成.start()
-    完成.join()
-    print("示例1：等待已完成的作业")
-    print(等待线程结束(完成))
+    print(等待线程结束(完成, 2))
 
-    print("示例2：零秒检查")
+    print("示例2：已结束的线程可直接检查")
     print(等待线程结束(完成, 0))
 
-    print("示例3：忽略非线程对象")
-    print(等待线程结束(None))
-
-    print("示例4：模拟尚未完成的任务")
-    闸门 = Event()
-    作业 = Thread(target=闸门.wait, daemon=True)
+    print("示例3：超时后线程仍可继续")
+    放行 = Event()
+    作业 = Thread(target=放行.wait, args=(2,))
     作业.start()
     try:
-        等待线程结束(作业, 0)
-        print(作业.is_alive())
+        print("已结束", 等待线程结束(作业, 0))
     finally:
-        闸门.set()
-        作业.join()
+        放行.set()
+        作业.join(timeout=3)
 
-    print("示例5：未启动的线程会报错")
+    print("示例4：不能等待自身")
     try:
-        等待线程结束(Thread())
+        等待线程结束(current_thread(), 0)
     except RuntimeError as 错误:
         print(错误)
 
-    print("示例6：应用场景：核对打包清单是否已经生成")
-    清单 = []
-    报告 = Thread(target=清单.append, args=("日报.csv",))
-    报告.start()
-    等待线程结束(报告)
-    print("已生成", 清单)
+    print("示例5：未启动的线程不能等待")
+    try:
+        等待线程结束(Thread(), 0)
+    except RuntimeError as 错误:
+        print(错误)
+
+    print("示例6：应用场景：确认日报已经生成再读取结果")
+    日报 = []
+    生成 = Thread(target=日报.append, args=("收款 30 元",))
+    生成.start()
+    if 等待线程结束(生成, 超时秒数=2):
+        print("交接内容", 日报)

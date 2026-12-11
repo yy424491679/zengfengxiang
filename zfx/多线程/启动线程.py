@@ -1,83 +1,90 @@
-import threading
-from typing import Callable, Any
+from collections.abc import Callable
+from threading import Thread
+from typing import Any
 
 
-def 启动线程(目标函数: Callable[..., Any], *参数, 守护线程: bool = True) -> threading.Thread:
-    """
-    启动一个新的线程来执行指定函数。
-
-    功能说明:
-        帮你“开一个分身”去做事（下载、发请求、打印日志等）。
-        主程序不会等待它完成，会继续往下跑。
+def 启动线程(
+    目标函数: Callable[..., Any],
+    *参数,
+    名称: str | None = None,
+    守护: bool = False,
+    关键字参数: dict | None = None,
+) -> Thread:
+    """功能说明:
+        启动一个线程来执行指定函数，并返回线程对象。可用“等待线程结束”判断它是否已在预期时间内结束。
 
     参数：
-        目标函数 (Callable[..., Any]):
-            新线程里要执行的函数，例如 下载任务、打印日志 等。
-
-        *参数:
-            传给目标函数的位置参数。
-            示例：启动线程(下载任务, "https://example.com", 3)
-
-        守护线程 (bool):
-            是否让线程随主程序一起结束。
-            - True：主程序一结束，不管线程做完没做完，直接退出（适合后台监听/心跳这类非关键任务）。
-            - False：主程序会等待线程执行完再结束（适合必须完成的任务，如写文件、落库）。
-
+        目标函数：线程需要执行的函数本身。
+        参数：传给目标函数的位置参数，按调用顺序排列。
+        名称：线程在日志里使用的名称。默认 None，让 Python 生成。
+        守护：默认 False。普通线程未结束时，程序会等待它。显式设置为 True 时，
+            程序仅剩守护线程便可退出，所以这类线程的收尾工作可能被中断。
+        关键字参数：用字典传递目标函数的命名参数，例如 {"状态": "完成"}。
+            函数会复制该字典，字典中引用的对象仍与调用方共享。
     返回值：
-        threading.Thread:
-            已启动的线程对象，可用于：
-            - is_alive()：查看是否仍在运行
-            - join()：等待线程结束
-
-    注意事项：
-        - 守护线程=True 时，线程不会阻止程序退出，可能来不及执行 finally/with 收尾。
-        - 非守护线程里若写了死循环且没有退出条件，程序将一直不结束。
-        - 需要确保“必须完成”的操作（写盘/数据库）请设为守护线程=False，并在退出前 join()。
-
-    简要用法（非交互示例）：
-        def 打印编号(n):
-            print(f"线程 {n} 开始")
-            time.sleep(1)
-            print(f"线程 {n} 结束")
-
-        for i in range(3):
-            启动线程(打印编号, i)
-        # 主程序会继续往下执行，不会等待上面的线程结束
+        返回已经启动的 threading.Thread。目标函数可能在调用方拿到线程对象前就执行完毕。
+        目标函数自己的异常在线程内报告。要在调用方读取结果或捕获任务异常，可用线程池提交任务。
+    异常：
+        目标不可调用、名称或守护设置的类型错误、关键字参数格式错误时抛出 TypeError。
+        无法启动线程时，系统异常直接传给调用方。
     """
-    线程 = threading.Thread(target=目标函数, args=参数)
-    线程.daemon = 守护线程
+    if not callable(目标函数):
+        raise TypeError("目标函数必须可调用")
+    if 名称 is not None and not isinstance(名称, str):
+        raise TypeError("名称应为字符串或 None")
+    if not isinstance(守护, bool):
+        raise TypeError("守护应为布尔值")
+    if 关键字参数 is not None and not isinstance(关键字参数, dict):
+        raise TypeError("关键字参数应为字典或 None")
+    命名参数 = {} if 关键字参数 is None else 关键字参数.copy()
+    if any(not isinstance(键, str) for 键 in 命名参数):
+        raise TypeError("关键字参数的键应为字符串")
+    线程 = Thread(target=目标函数, args=参数, kwargs=命名参数, name=名称, daemon=守护)
     线程.start()
     return 线程
 
 
 if __name__ == "__main__":
-    结果 = []
-    print("示例1：无位置参数")
-    线程 = 启动线程(lambda: 结果.append("开始"))
-    线程.join()
-    print(结果)
+    from io import StringIO
+    from threading import Event, current_thread
 
-    print("示例2：传入一个参数")
-    线程 = 启动线程(结果.append, "收到订单")
-    线程.join()
-    print(结果[-1])
+    print("示例1：启动普通工作线程")
+    已开始 = Event()
+    作业 = 启动线程(已开始.set)
+    作业.join(timeout=2)
+    print("已经执行", 已开始.is_set(), "守护", 作业.daemon)
 
-    print("示例3：使用普通线程")
-    线程 = 启动线程(结果.append, "已保存", 守护线程=False)
-    线程.join()
-    print(线程.daemon)
+    print("示例2：同时传递位置参数和命名参数")
+    输出 = StringIO()
+    作业 = 启动线程(print, "日报", 12, 关键字参数={"sep": " / ", "file": 输出})
+    作业.join(timeout=2)
+    print(输出.getvalue().strip())
 
-    print("示例4：传入多个参数")
-    线程 = 启动线程(print, "订单", 12)
-    线程.join()
+    print("示例3：给日志使用的线程起名")
+    来源 = []
+    作业 = 启动线程(lambda: 来源.append(current_thread().name), 名称="月报生成")
+    作业.join(timeout=2)
+    print(来源)
 
-    print("示例5：检查线程是否已经结束")
-    线程 = 启动线程(结果.append, "结束")
-    线程.join()
-    print(线程.is_alive())
+    print("示例4：使用守护线程并主动通知其结束")
+    停止 = Event()
+    作业 = 启动线程(停止.wait, 2, 守护=True)
+    停止.set()
+    作业.join(timeout=3)
+    print("是守护线程", 作业.daemon)
 
-    print("示例6：应用场景：等待日报准备完毕再显示结果")
-    日报 = []
-    线程 = 启动线程(日报.extend, ["收款 10 元", "退款 2 元"], 守护线程=False)
-    线程.join()
-    print("日报", 日报)
+    print("示例5：关键字参数应当用字典传入")
+    try:
+        启动线程(print, 关键字参数=["sep", "/"])
+    except TypeError as 错误:
+        print(错误)
+
+    print("示例6：应用场景：生成交接清单，保留业务字段“名称”")
+    交接单 = {}
+
+    def 生成交接单(*, 名称, 份数):
+        交接单.update(名称=名称, 份数=份数)
+
+    作业 = 启动线程(生成交接单, 名称="导出工作线程", 关键字参数={"名称": "晚班交接", "份数": 2})
+    作业.join(timeout=2)
+    print(作业.name, 交接单)
